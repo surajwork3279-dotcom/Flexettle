@@ -1,0 +1,2017 @@
+[
+  {
+    "slug": "dlf-park-place",
+    "name": "DLF Park Place",
+    "url": "https://www.flexettle.com/property/dlf-park-place",
+    "category": "Residential",
+    "availability": [
+      "Rent",
+      "Buy",
+      "Managed"
+    ],
+    "address": "Sector 54, Golf Course Road, Gurgaon",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3508.213949643666!2d77.10469709956003!3d28.44296623417659!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1f4e8cd705dd%3A0xb82427dac4e4f821!2sDLF%20Park%20Place!5e0!3m2!1sen!2sin!4v1721834870563!5m2!1sen!2sin",
+    "startingPrice": "₹135000",
+    "cardSpecs": {
+      "bhk": "3BHK",
+      "area": "1900 sqft"
+    },
+    "units": [
+      {
+        "tab": "All",
+        "price": "₹1,35,000",
+        "bhk": "3BHK",
+        "area": "1900 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹1,45,000",
+        "bhk": "3BHK",
+        "area": "2200 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹1,70,000",
+        "bhk": "4BHK",
+        "area": "2700 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹1,65,000",
+        "bhk": "3BHK",
+        "area": "1900 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹1,75,000",
+        "bhk": "3BHK",
+        "area": "2200 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹2,15,000",
+        "bhk": "4BHK",
+        "area": "2700 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹5,75,00,000",
+        "bhk": "3BHK",
+        "area": "1900 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹6,75,00,000",
+        "bhk": "3BHK",
+        "area": "2200 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹8,00,00,000",
+        "bhk": "4BHK",
+        "area": "2700 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹1,90,000",
+        "bhk": "3BHK",
+        "area": "1900 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹2,00,000",
+        "bhk": "3BHK",
+        "area": "2200 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹2,40,000",
+        "bhk": "4BHK",
+        "area": "2700 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹1,30,000 Crore",
+        "bhk": "3 BHK",
+        "area": "1983 sq. ft."
+      }
+    ],
+    "amenities": [
+      "Building Age - 2014",
+      "Grade A Building",
+      "Power Backup",
+      "24*7 Water",
+      "Security Personal",
+      "CCTV Surveillance",
+      "Intercom Facility",
+      "Lift",
+      "Parking",
+      "Visitor Parking",
+      "Childrens Play Area",
+      "Club House",
+      "Swimming Pool",
+      "Gymnesium",
+      "Indoor Games",
+      "Food Court",
+      "Fire Safety"
+    ],
+    "seo": {
+      "title": "Office on Lease in DLF Cyber City Gurgaon | Grade A Spaces",
+      "description": "Find office on lease in DLF Cyber City Gurgaon with ready-to-move & bare shell Grade A workspaces, metro connectivity and premium amenities. Enquire today."
+    },
+    "images": [
+      {
+        "file": "images/01.webp",
+        "relativePath": "dlf-park-place/images/01.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/2981721835706.jpg"
+      },
+      {
+        "file": "images/02.webp",
+        "relativePath": "dlf-park-place/images/02.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/4331721835706.jpeg"
+      },
+      {
+        "file": "images/03.webp",
+        "relativePath": "dlf-park-place/images/03.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/4941721835706.jpg"
+      },
+      {
+        "file": "images/04.webp",
+        "relativePath": "dlf-park-place/images/04.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/6461721835706.jpg"
+      },
+      {
+        "file": "images/05.webp",
+        "relativePath": "dlf-park-place/images/05.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/3591721835706.jpg"
+      },
+      {
+        "file": "images/06.webp",
+        "relativePath": "dlf-park-place/images/06.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/5781721835706.jpg"
+      }
+    ],
+    "descriptionFile": "dlf-park-place/description.md"
+  },
+  {
+    "slug": "unitech-cyber-park",
+    "name": "Unitech Cyber Park",
+    "url": "https://www.flexettle.com/property/unitech-cyber-park",
+    "category": "Commercial / Office",
+    "availability": [
+      "Rent",
+      "Buy",
+      "Managed"
+    ],
+    "address": "Sector 39, Huda City Centre, Gurgaon",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1754.1043942195436!2d77.05616105!3d28.44312185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1861de9d7bb9%3A0xe403eb9336f57e45!2sUNITECH%20CYBER%20PARK%2C%20Durga%20Colony%2C%20Sector%2039%2C%20Gurugram%2C%20Haryana%20122003!5e0!3m2!1sen!2sin!4v1725443559019!5m2!1sen!2sin",
+    "startingPrice": "₹315000",
+    "cardSpecs": {
+      "bhk": null,
+      "area": "3500 sqft"
+    },
+    "units": [
+      {
+        "tab": "All",
+        "price": "₹2,45,000",
+        "bhk": null,
+        "area": "3500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹5,25,000",
+        "bhk": null,
+        "area": "7500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹10,50,000",
+        "bhk": null,
+        "area": "15000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹2,80,000",
+        "bhk": null,
+        "area": "3500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹6,00,000",
+        "bhk": null,
+        "area": "7500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹4,55,00,000",
+        "bhk": null,
+        "area": "3500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹9,75,00,000",
+        "bhk": null,
+        "area": "7500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,15,000",
+        "bhk": null,
+        "area": "3500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹6,75,000",
+        "bhk": null,
+        "area": "7500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹13,50,000",
+        "bhk": null,
+        "area": "15000 sqft"
+      }
+    ],
+    "amenities": [
+      "Building Age – 2008",
+      "Grade A Building",
+      "Power Backup",
+      "24*7 Water",
+      "Security Personal",
+      "CCTV",
+      "Surveillance",
+      "Intercom Facility",
+      "Lift",
+      "Parking",
+      "Visitor Parking",
+      "Food Court",
+      "Fire Safety"
+    ],
+    "seo": {
+      "title": "Office on Lease in Unitech Cyber Park Gurgaon | Ready Offices",
+      "description": "Find office on lease in Unitech Cyber Park Gurgaon with ready-to-move furnished & bare shell spaces. Prime location, modern amenities. Enquire now."
+    },
+    "images": [
+      {
+        "file": "images/01.webp",
+        "relativePath": "unitech-cyber-park/images/01.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/6491725444902.jpg"
+      },
+      {
+        "file": "images/02.webp",
+        "relativePath": "unitech-cyber-park/images/02.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/3301725444902.jpg"
+      },
+      {
+        "file": "images/03.webp",
+        "relativePath": "unitech-cyber-park/images/03.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/8331725444902.jpg"
+      },
+      {
+        "file": "images/04.webp",
+        "relativePath": "unitech-cyber-park/images/04.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/6891725444902.jpg"
+      },
+      {
+        "file": "images/05.webp",
+        "relativePath": "unitech-cyber-park/images/05.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/4951725444902.jpg"
+      },
+      {
+        "file": "images/06.webp",
+        "relativePath": "unitech-cyber-park/images/06.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/4911725444902.jpg"
+      },
+      {
+        "file": "images/07.webp",
+        "relativePath": "unitech-cyber-park/images/07.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/5521725444902.jpg"
+      },
+      {
+        "file": "images/08.webp",
+        "relativePath": "unitech-cyber-park/images/08.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/1731725444902.jpg"
+      }
+    ],
+    "descriptionFile": "unitech-cyber-park/description.md"
+  },
+  {
+    "slug": "dlf-cyber-city",
+    "name": "DLF Cyber City",
+    "url": "https://www.flexettle.com/property/dlf-cyber-city",
+    "category": "Commercial / Office",
+    "availability": [
+      "Rent",
+      "Managed"
+    ],
+    "address": "DLF Phase 2 & 3, Golf Course Road, Gurgaon",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3506.3859355647132!2d77.0900719!3d28.4980341!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d194823e055d7%3A0x81fe086c24cb20bc!2sDLF%20Cyber%20City%20(Gurugram%2C%20Haryana)!5e0!3m2!1sen!2sin!4v1725448548954!5m2!1sen!2sin",
+    "startingPrice": "₹700000",
+    "cardSpecs": {
+      "bhk": null,
+      "area": "5000 sqft"
+    },
+    "units": [
+      {
+        "tab": "All",
+        "price": "₹7,00,000",
+        "bhk": null,
+        "area": "5000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹14,00,000",
+        "bhk": null,
+        "area": "10000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹28,00,000",
+        "bhk": null,
+        "area": "20000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹8,00,000",
+        "bhk": null,
+        "area": "5000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹16,00,000",
+        "bhk": null,
+        "area": "10000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹8,50,000",
+        "bhk": null,
+        "area": "5000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹17,00,000",
+        "bhk": null,
+        "area": "10000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹34,00,000",
+        "bhk": null,
+        "area": "20000 sqft"
+      }
+    ],
+    "amenities": [
+      "Building Age – 2014",
+      "Grade A Building",
+      "Green Building",
+      "Environment Friendly",
+      "British Safety",
+      "Health-Safety",
+      "Power Backup",
+      "24*7 Water",
+      "Security Personal",
+      "CCTV",
+      "Surveillance",
+      "Intercom Facility",
+      "Lift",
+      "Parking",
+      "Visitor Parking",
+      "Food Court",
+      "Fire Safety"
+    ],
+    "seo": {
+      "title": "DLF Cyber City Gurgaon | Premium Office Space & IT Hub",
+      "description": "Lease premium office space in DLF Cyber City, Gurgaon. Located in the heart of the city with top-tier security and infrastructure. Inquire today!"
+    },
+    "images": [
+      {
+        "file": "images/01.webp",
+        "relativePath": "dlf-cyber-city/images/01.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/7631725454699.jpg"
+      },
+      {
+        "file": "images/02.webp",
+        "relativePath": "dlf-cyber-city/images/02.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/1731725454699.jpg"
+      },
+      {
+        "file": "images/03.webp",
+        "relativePath": "dlf-cyber-city/images/03.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/1971725454699.jpg"
+      },
+      {
+        "file": "images/04.webp",
+        "relativePath": "dlf-cyber-city/images/04.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/6101725454699.jpg"
+      },
+      {
+        "file": "images/05.webp",
+        "relativePath": "dlf-cyber-city/images/05.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/8341725454699.jpg"
+      },
+      {
+        "file": "images/06.webp",
+        "relativePath": "dlf-cyber-city/images/06.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/741725454699.jpg"
+      },
+      {
+        "file": "images/07.webp",
+        "relativePath": "dlf-cyber-city/images/07.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/1991725454699.jpg"
+      },
+      {
+        "file": "images/08.webp",
+        "relativePath": "dlf-cyber-city/images/08.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/5151725454699.jpg"
+      },
+      {
+        "file": "images/09.webp",
+        "relativePath": "dlf-cyber-city/images/09.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/4191725454699.jpg"
+      },
+      {
+        "file": "images/10.webp",
+        "relativePath": "dlf-cyber-city/images/10.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/6531725454699.jpg"
+      }
+    ],
+    "descriptionFile": "dlf-cyber-city/description.md"
+  },
+  {
+    "slug": "galaxy-magnum-global-park",
+    "name": "Galaxy Magnum Global Park",
+    "url": "https://www.flexettle.com/property/galaxy-magnum-global-park",
+    "category": "Commercial / Office",
+    "availability": [
+      "Rent",
+      "Buy",
+      "Managed"
+    ],
+    "address": "Sector 58, Golf Course Extension, Gurgaon",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3509.2620468275927!2d77.1046697!3d28.4113488!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d21574430835f%3A0x2418eeadee995606!2sMAGNUM%20GLOBAL%20PARK!5e0!3m2!1sen!2sin!4v1789212094030!5m2!1sen!2sin",
+    "startingPrice": "₹300000",
+    "cardSpecs": {
+      "bhk": null,
+      "area": "2700 sqft"
+    },
+    "units": [
+      {
+        "tab": "All",
+        "price": "₹3,00,000",
+        "bhk": null,
+        "area": "2700 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹6,00,000",
+        "bhk": null,
+        "area": "5400 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹12,00,000",
+        "bhk": null,
+        "area": "10800 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,50,000",
+        "bhk": null,
+        "area": "2700 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹7,00,000",
+        "bhk": null,
+        "area": "5400 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,75,000",
+        "bhk": null,
+        "area": "2700 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹7,50,000",
+        "bhk": null,
+        "area": "5400 sqft"
+      }
+    ],
+    "amenities": [
+      "Building Age - 2020",
+      "Efficiency 65%",
+      "Grade A Building",
+      "Power Backup 24*7",
+      "Water",
+      "Security Personal",
+      "Valet Car Park",
+      "CCTV Surveillance",
+      "Intercom Facility",
+      "High Speed Lift",
+      "Dedicated Parking",
+      "Visitor Parking",
+      "Food Court",
+      "Fire Safety"
+    ],
+    "seo": {
+      "title": "",
+      "description": ""
+    },
+    "images": [
+      {
+        "file": "images/01.webp",
+        "relativePath": "galaxy-magnum-global-park/images/01.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/3981789212867.png"
+      },
+      {
+        "file": "images/02.webp",
+        "relativePath": "galaxy-magnum-global-park/images/02.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/9881789212867.png"
+      },
+      {
+        "file": "images/03.webp",
+        "relativePath": "galaxy-magnum-global-park/images/03.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/1091789212867.png"
+      },
+      {
+        "file": "images/04.webp",
+        "relativePath": "galaxy-magnum-global-park/images/04.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/8671789212867.png"
+      },
+      {
+        "file": "images/05.webp",
+        "relativePath": "galaxy-magnum-global-park/images/05.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/9941789212867.png"
+      },
+      {
+        "file": "images/06.webp",
+        "relativePath": "galaxy-magnum-global-park/images/06.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/691789212867.png"
+      },
+      {
+        "file": "images/07.webp",
+        "relativePath": "galaxy-magnum-global-park/images/07.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/3971789212867.png"
+      }
+    ],
+    "descriptionFile": "galaxy-magnum-global-park/description.md"
+  },
+  {
+    "slug": "emaar-palm-springs-plaza",
+    "name": "Emaar Palm Springs Plaza",
+    "url": "https://www.flexettle.com/property/emaar-palm-springs-plaza",
+    "category": "Commercial / Office",
+    "availability": [
+      "Rent",
+      "Buy",
+      "Managed"
+    ],
+    "address": "Sector 54, Golf Course Road, Gurgaon",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3508.0713766287568!2d77.09814027549402!3d28.44726467576644!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d18b4eb59d5c9%3A0x6090fcda859b85c4!2sThe%20Palm%20Springs%2C%20Emaar%20The%20Palm%20Spring%20Plaza%2C%20Golf%20Course%20Rd%2C%20DLF%20City%2C%20Phase%20V%2C%20DLF%20Phase%205%2C%20Sector%2053%2C%20Gurugram%2C%20Haryana%20122009!5e0!3m2!1sen!2sin!4v1789213377736!5m2!1sen!2sin",
+    "startingPrice": "₹150000",
+    "cardSpecs": {
+      "bhk": null,
+      "area": "1200 sqft"
+    },
+    "units": [
+      {
+        "tab": "All",
+        "price": "₹1,50,000",
+        "bhk": null,
+        "area": "1200 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹4,20,000",
+        "bhk": null,
+        "area": "3300 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹8,40,000",
+        "bhk": null,
+        "area": "6500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹1,80,000",
+        "bhk": null,
+        "area": "1200 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹5,00,000",
+        "bhk": null,
+        "area": "3300 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹9,75,000",
+        "bhk": null,
+        "area": "6500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹5,40,000",
+        "bhk": null,
+        "area": "3300 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹10,70,000",
+        "bhk": null,
+        "area": "6500 sqft"
+      }
+    ],
+    "amenities": [
+      "Building Age - 2016",
+      "Efficiency 65%",
+      "Grade A Building",
+      "Power Backup 24*7",
+      "Water",
+      "Security Personal",
+      "CCTV Surveillance",
+      "Intercom Facility",
+      "High Speed Lift",
+      "Dedicated Parking",
+      "Visitor Parking",
+      "Food Court",
+      "Fire Safety"
+    ],
+    "seo": {
+      "title": "",
+      "description": ""
+    },
+    "images": [
+      {
+        "file": "images/01.webp",
+        "relativePath": "emaar-palm-springs-plaza/images/01.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/1331789213506.png"
+      },
+      {
+        "file": "images/02.webp",
+        "relativePath": "emaar-palm-springs-plaza/images/02.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/5741789213506.png"
+      },
+      {
+        "file": "images/03.webp",
+        "relativePath": "emaar-palm-springs-plaza/images/03.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/5181789213506.png"
+      },
+      {
+        "file": "images/04.webp",
+        "relativePath": "emaar-palm-springs-plaza/images/04.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/3301789213506.png"
+      },
+      {
+        "file": "images/05.webp",
+        "relativePath": "emaar-palm-springs-plaza/images/05.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/7291789213506.png"
+      },
+      {
+        "file": "images/06.webp",
+        "relativePath": "emaar-palm-springs-plaza/images/06.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/6651789213506.png"
+      }
+    ],
+    "descriptionFile": "emaar-palm-springs-plaza/description.md"
+  },
+  {
+    "slug": "galaxy-magnum-tower-gurgaon",
+    "name": "Galaxy Magnum Tower Gurgaon",
+    "url": "https://www.flexettle.com/property/galaxy-magnum-tower-gurgaon",
+    "category": "Commercial / Office",
+    "availability": [
+      "Rent",
+      "Buy",
+      "Managed"
+    ],
+    "address": "Sector 58, Golf Course Extension, Gurgaon",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3509.262033574614!2d77.10389588885495!3d28.4113492!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d21f3f7985915%3A0x7842fc32eac01c23!2sMAGNUM%20TOWERS!5e0!3m2!1sen!2sin!4v1789214416719!5m2!1sen!2sin",
+    "startingPrice": "₹120000",
+    "cardSpecs": {
+      "bhk": null,
+      "area": "1500 sqft"
+    },
+    "units": [
+      {
+        "tab": "All",
+        "price": "₹1,20,000",
+        "bhk": null,
+        "area": "1500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹2,40,000",
+        "bhk": null,
+        "area": "3000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹4,80,000",
+        "bhk": null,
+        "area": "6000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹1,35,000",
+        "bhk": null,
+        "area": "1500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹2,70,000",
+        "bhk": null,
+        "area": "3000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹5,40,000",
+        "bhk": null,
+        "area": "6000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹1,50,000",
+        "bhk": null,
+        "area": "1500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,00,000",
+        "bhk": null,
+        "area": "3000 sqft"
+      }
+    ],
+    "amenities": [
+      "Building Age - 2018",
+      "Efficiency 65%",
+      "Grade A",
+      "Building Power",
+      "Backup",
+      "24*7 Water",
+      "Security Personal",
+      "CCTV Surveillance",
+      "Intercom Facility",
+      "High Speed Lift",
+      "Reserved Parking",
+      "Visitor Parking",
+      "Food Court",
+      "Fire Safety"
+    ],
+    "seo": {
+      "title": "",
+      "description": ""
+    },
+    "images": [
+      {
+        "file": "images/01.webp",
+        "relativePath": "galaxy-magnum-tower-gurgaon/images/01.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/9261789303285.png"
+      },
+      {
+        "file": "images/02.webp",
+        "relativePath": "galaxy-magnum-tower-gurgaon/images/02.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/2651789303285.png"
+      },
+      {
+        "file": "images/03.webp",
+        "relativePath": "galaxy-magnum-tower-gurgaon/images/03.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/6181789303285.png"
+      },
+      {
+        "file": "images/04.webp",
+        "relativePath": "galaxy-magnum-tower-gurgaon/images/04.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/2361789303285.png"
+      },
+      {
+        "file": "images/05.webp",
+        "relativePath": "galaxy-magnum-tower-gurgaon/images/05.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/9491789303285.png"
+      },
+      {
+        "file": "images/06.webp",
+        "relativePath": "galaxy-magnum-tower-gurgaon/images/06.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/3251789303285.png"
+      },
+      {
+        "file": "images/07.webp",
+        "relativePath": "galaxy-magnum-tower-gurgaon/images/07.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/5641789303285.png"
+      }
+    ],
+    "descriptionFile": "galaxy-magnum-tower-gurgaon/description.md"
+  },
+  {
+    "slug": "emaar-digital-greens",
+    "name": "Emaar Digital Greens",
+    "url": "https://www.flexettle.com/property/emaar-digital-greens",
+    "category": "Commercial / Office",
+    "availability": [
+      "Rent",
+      "Buy",
+      "Managed"
+    ],
+    "address": "Sector 61, Golf Course Extension, Gurgaon",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3509.1551758763076!2d77.0939932!3d28.414574199999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d236bc8ba1ef5%3A0x9edc25704ef3f125!2sEmaar%20Digital%20Greens%20Tower%20B!5e0!3m2!1sen!2sin!4v1789299773230!5m2!1sen!2sin",
+    "startingPrice": "₹150000",
+    "cardSpecs": {
+      "bhk": null,
+      "area": "1500 sqft"
+    },
+    "units": [
+      {
+        "tab": "All",
+        "price": "₹1,50,000",
+        "bhk": null,
+        "area": "1500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,00,000",
+        "bhk": null,
+        "area": "3000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹6,00,000",
+        "bhk": null,
+        "area": "6000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹1,80,000",
+        "bhk": null,
+        "area": "1500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,60,000",
+        "bhk": null,
+        "area": "3000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹7,20,000",
+        "bhk": null,
+        "area": "6000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹1,95,000",
+        "bhk": null,
+        "area": "1500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,90,000",
+        "bhk": null,
+        "area": "3000 sqft"
+      }
+    ],
+    "amenities": [
+      "Building Age - 2016",
+      "Efficiency 65%",
+      "Grade A Building",
+      "Power Backup",
+      "24*7 Water",
+      "Security Personal",
+      "CCTV Surveillance",
+      "Intercom Facility",
+      "High Speed Lift",
+      "Reserved Parking",
+      "Visitor Parking",
+      "Food Court",
+      "Fire Safety"
+    ],
+    "seo": {
+      "title": "",
+      "description": ""
+    },
+    "images": [
+      {
+        "file": "images/01.webp",
+        "relativePath": "emaar-digital-greens/images/01.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/5351789304151.png"
+      },
+      {
+        "file": "images/02.webp",
+        "relativePath": "emaar-digital-greens/images/02.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/8861789304151.png"
+      },
+      {
+        "file": "images/03.webp",
+        "relativePath": "emaar-digital-greens/images/03.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/3411789304151.png"
+      },
+      {
+        "file": "images/04.webp",
+        "relativePath": "emaar-digital-greens/images/04.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/5091789304151.png"
+      },
+      {
+        "file": "images/05.webp",
+        "relativePath": "emaar-digital-greens/images/05.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/6171789304151.png"
+      },
+      {
+        "file": "images/06.webp",
+        "relativePath": "emaar-digital-greens/images/06.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/8631789304151.png"
+      },
+      {
+        "file": "images/07.webp",
+        "relativePath": "emaar-digital-greens/images/07.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/4481789304151.png"
+      }
+    ],
+    "descriptionFile": "emaar-digital-greens/description.md"
+  },
+  {
+    "slug": "udyog-vihar-gurgaon",
+    "name": "Udyog Vihar Gurgaon",
+    "url": "https://www.flexettle.com/property/udyog-vihar-gurgaon",
+    "category": "Commercial / Office",
+    "availability": [
+      "Rent",
+      "Buy",
+      "Managed"
+    ],
+    "address": "Udyog Vihar, Delhi Jaipur Highway, Gurgaon",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28049.70142798656!2d77.05859877883493!3d28.50324831117522!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d194117bb2f75%3A0xef8c15dcba753bdd!2sUdyog%20Vihar%2C%20Sector%2019%2C%20Gurugram%2C%20Haryana!5e0!3m2!1sen!2sin!4v1789652010668!5m2!1sen!2sin",
+    "startingPrice": "On Request",
+    "cardSpecs": {
+      "bhk": null,
+      "area": null
+    },
+    "units": [
+      {
+        "tab": "All",
+        "price": "₹75,000",
+        "bhk": "10 Wkstn",
+        "area": "700 sqft"
+      }
+    ],
+    "amenities": [],
+    "seo": {
+      "title": "",
+      "description": ""
+    },
+    "images": [
+      {
+        "file": "images/01.webp",
+        "relativePath": "udyog-vihar-gurgaon/images/01.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/9341789654302.png"
+      }
+    ],
+    "descriptionFile": "udyog-vihar-gurgaon/description.md"
+  },
+  {
+    "slug": "sector-32-gurgaon",
+    "name": "Sector 32 Gurgaon",
+    "url": "https://www.flexettle.com/property/sector-32-gurgaon",
+    "category": "Commercial / Office",
+    "availability": [
+      "Rent",
+      "Buy",
+      "Managed"
+    ],
+    "address": "Sector 32, Delhi Jaipur Highway, Gurgaon",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14032.429630781342!2d77.03103519088177!3d28.446178429387032!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1869df1dad77%3A0xd4986f2bddbe3953!2sSector%2032%2C%20Gurugram%2C%20Haryana!5e0!3m2!1sen!2sin!4v1789653252819!5m2!1sen!2sin",
+    "startingPrice": "On Request",
+    "cardSpecs": {
+      "bhk": null,
+      "area": null
+    },
+    "units": [],
+    "amenities": [],
+    "seo": {
+      "title": "",
+      "description": ""
+    },
+    "images": [
+      {
+        "file": "images/01.webp",
+        "relativePath": "sector-32-gurgaon/images/01.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/8291789654367.png"
+      }
+    ],
+    "descriptionFile": "sector-32-gurgaon/description.md"
+  },
+  {
+    "slug": "sector-44-gurgaon",
+    "name": "Sector 44 Gurgaon",
+    "url": "https://www.flexettle.com/property/sector-44-gurgaon",
+    "category": "Commercial / Office",
+    "availability": [
+      "Rent",
+      "Buy",
+      "Managed"
+    ],
+    "address": "Sector 44, Huda City, Gurgaon",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14031.58534309275!2d77.0626234408859!3d28.452541178195673!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d18ec6510bb99%3A0x972829f35973d440!2sSector%2044%2C%20Gurugram%2C%20Haryana!5e0!3m2!1sen!2sin!4v1789654850361!5m2!1sen!2sin",
+    "startingPrice": "On Request",
+    "cardSpecs": {
+      "bhk": null,
+      "area": null
+    },
+    "units": [],
+    "amenities": [],
+    "seo": {
+      "title": "",
+      "description": ""
+    },
+    "images": [
+      {
+        "file": "images/01.webp",
+        "relativePath": "sector-44-gurgaon/images/01.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/7541789655413.png"
+      }
+    ],
+    "descriptionFile": "sector-44-gurgaon/description.md"
+  },
+  {
+    "slug": "dlf-the-crest",
+    "name": "DLF The Crest",
+    "url": "https://www.flexettle.com/property/dlf-the-crest",
+    "category": "Residential",
+    "availability": [
+      "Rent",
+      "Buy",
+      "Managed"
+    ],
+    "address": "Sector 54, Golf Course Road, Gurgaon",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7016.631565354283!2d77.1050982!3d28.4398957!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1fa7670540e3%3A0x4995769233fc5a2c!2sDLF%20The%20Crest!5e0!3m2!1sen!2sin!4v1721834024712!5m2!1sen!2sin",
+    "startingPrice": "₹270000",
+    "cardSpecs": {
+      "bhk": "3BHK",
+      "area": "2700 sqft"
+    },
+    "units": [
+      {
+        "tab": "All",
+        "price": "₹2,70,000",
+        "bhk": "3BHK",
+        "area": "2700 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,10,000",
+        "bhk": "4BHK",
+        "area": "3100 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,35,000",
+        "bhk": "4BHK",
+        "area": "3500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,75,000",
+        "bhk": "4BHK",
+        "area": "4000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,20,000",
+        "bhk": "3BHK",
+        "area": "2700 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,70,000",
+        "bhk": "4BHK",
+        "area": "3100 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹4,00,000",
+        "bhk": "4BHK",
+        "area": "3500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹4,50,000",
+        "bhk": "4BHK",
+        "area": "4000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹10,50,00,000",
+        "bhk": "3BHK",
+        "area": "2700 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹12,50,00,000",
+        "bhk": "4BHK",
+        "area": "3100 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹14,00,00,000",
+        "bhk": "4BHK",
+        "area": "3500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹16,00,00,000",
+        "bhk": "4BHK",
+        "area": "4000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,50,000",
+        "bhk": "3BHK",
+        "area": "2700 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,90,000",
+        "bhk": "4BHK",
+        "area": "3100 sqft"
+      }
+    ],
+    "amenities": [
+      "Building Age - 2018",
+      "Grade A Building",
+      "Power Backup",
+      "24*7 Water",
+      "Security Personal",
+      "CCTV Surveillance",
+      "Intercom Facility",
+      "Lift",
+      "Parking",
+      "Visitor Parking",
+      "Childrens Play Area",
+      "Club House",
+      "Swimming Pool",
+      "Gymnesium",
+      "Indoor Games",
+      "Food Court",
+      "Fire Safety"
+    ],
+    "seo": {
+      "title": "DLF The Crest Sector 54 Gurgaon | Luxury 3 & 4 BHK Apartments",
+      "description": "DLF The Crest Sector 54 offers ready-to-move-in 3/4 BHK luxury flats in Gurgaon. Enjoy a private clubhouse, lush greens, and top-tier security"
+    },
+    "images": [
+      {
+        "file": "images/01.webp",
+        "relativePath": "dlf-the-crest/images/01.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/3801721835917.jpg"
+      },
+      {
+        "file": "images/02.webp",
+        "relativePath": "dlf-the-crest/images/02.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/4721721748846.jpg"
+      },
+      {
+        "file": "images/03.webp",
+        "relativePath": "dlf-the-crest/images/03.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/2911721748846.jpg"
+      },
+      {
+        "file": "images/04.webp",
+        "relativePath": "dlf-the-crest/images/04.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/91721748846.jpg"
+      },
+      {
+        "file": "images/05.webp",
+        "relativePath": "dlf-the-crest/images/05.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/1331721748846.jpg"
+      },
+      {
+        "file": "images/06.webp",
+        "relativePath": "dlf-the-crest/images/06.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/9161721748846.jpeg"
+      },
+      {
+        "file": "images/07.webp",
+        "relativePath": "dlf-the-crest/images/07.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/7391721748846.jpeg"
+      }
+    ],
+    "descriptionFile": "dlf-the-crest/description.md"
+  },
+  {
+    "slug": "suncity-platinum-towers",
+    "name": "Suncity Platinum Towers",
+    "url": "https://www.flexettle.com/property/suncity-platinum-towers",
+    "category": "Residential",
+    "availability": [
+      "Rent",
+      "Buy",
+      "Managed"
+    ],
+    "address": "Sector 28, MG Road, Gurgaon",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d112294.2531917721!2d76.98685833315632!3d28.413359892788964!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d19421f5bf073%3A0x8559b255c2eeebad!2sSuncity%20Platinum%20Tower%20Gurgaon!5e0!3m2!1sen!2sin!4v1721917036850!5m2!1sen!2sin",
+    "startingPrice": "₹200000",
+    "cardSpecs": {
+      "bhk": "3BHK",
+      "area": "2700 sqft"
+    },
+    "units": [
+      {
+        "tab": "All",
+        "price": "₹2,00,000",
+        "bhk": "3BHK",
+        "area": "2700 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹2,40,000",
+        "bhk": "4BHK",
+        "area": "3100 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹2,75,000",
+        "bhk": "4BHK",
+        "area": "4100 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹2,40,000",
+        "bhk": "3BHK",
+        "area": "2700 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹2,80,000",
+        "bhk": "4BHK",
+        "area": "3100 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,25,000",
+        "bhk": "4BHK",
+        "area": "4100 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹7,50,00,000",
+        "bhk": "3BHK",
+        "area": "2700 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹9,00,00,000",
+        "bhk": "4BHK",
+        "area": "3100 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹12,00,00,000",
+        "bhk": "4BHK",
+        "area": "4100 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹2,70,000",
+        "bhk": "3BHK",
+        "area": "2700 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,10,000",
+        "bhk": "4BHK",
+        "area": "3100 sqft"
+      }
+    ],
+    "amenities": [
+      "Building Age - 2023",
+      "Grade A Building",
+      "Power Backup",
+      "24*7 Water",
+      "Security Personal",
+      "CCTV Surveillance",
+      "Intercom Facility",
+      "Lift",
+      "Parking",
+      "Visitor Parking",
+      "Childrens Play Area",
+      "Club House",
+      "Swimming Pool",
+      "Gymnesium",
+      "Indoor Games",
+      "Food Court",
+      "Fire Safety"
+    ],
+    "seo": {
+      "title": "Apartment on Lease in Suncity Platinum Towers Gurgaon |",
+      "description": "Lease a premium apartment in Suncity Platinum Towers Gurgaon. Browse spacious 3 & 4 BHK semi & fully furnished homes with modern amenities, prime MG Road location"
+    },
+    "images": [
+      {
+        "file": "images/01.webp",
+        "relativePath": "suncity-platinum-towers/images/01.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/4311721917554.jpg"
+      },
+      {
+        "file": "images/02.webp",
+        "relativePath": "suncity-platinum-towers/images/02.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/7281721917554.jpg"
+      },
+      {
+        "file": "images/03.webp",
+        "relativePath": "suncity-platinum-towers/images/03.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/3491721917554.jpg"
+      },
+      {
+        "file": "images/04.webp",
+        "relativePath": "suncity-platinum-towers/images/04.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/4451721917554.jpeg"
+      },
+      {
+        "file": "images/05.webp",
+        "relativePath": "suncity-platinum-towers/images/05.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/7401721917554.jpg"
+      },
+      {
+        "file": "images/06.webp",
+        "relativePath": "suncity-platinum-towers/images/06.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/81721917554.jpg"
+      },
+      {
+        "file": "images/07.webp",
+        "relativePath": "suncity-platinum-towers/images/07.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/9951721917554.jpg"
+      },
+      {
+        "file": "images/08.webp",
+        "relativePath": "suncity-platinum-towers/images/08.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/1141721917554.jpg"
+      },
+      {
+        "file": "images/09.webp",
+        "relativePath": "suncity-platinum-towers/images/09.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/3571721917554.jpg"
+      },
+      {
+        "file": "images/10.webp",
+        "relativePath": "suncity-platinum-towers/images/10.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/1221721917554.jpg"
+      },
+      {
+        "file": "images/11.webp",
+        "relativePath": "suncity-platinum-towers/images/11.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/7521721917554.jpg"
+      }
+    ],
+    "descriptionFile": "suncity-platinum-towers/description.md"
+  },
+  {
+    "slug": "dlf-magnolias",
+    "name": "DLF Magnolias",
+    "url": "https://www.flexettle.com/property/dlf-magnolias",
+    "category": "Residential",
+    "availability": [
+      "Rent",
+      "Buy"
+    ],
+    "address": "Sector 42, Golf Course Road, Gurgaon",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.7874196115886!2d77.09439387345729!3d28.455823938534877!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d18b4559372c5%3A0x659557a21efb019a!2sDlf%20Magnolias!5e0!3m2!1sen!2sin!4v1721921180577!5m2!1sen!2sin",
+    "startingPrice": "₹700000",
+    "cardSpecs": {
+      "bhk": "4BHK",
+      "area": "6400 sqft"
+    },
+    "units": [
+      {
+        "tab": "All",
+        "price": "₹7,00,000",
+        "bhk": "4BHK",
+        "area": "6400 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹12,00,000",
+        "bhk": "5BHK",
+        "area": "11000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹8,00,000",
+        "bhk": "4BHK",
+        "area": "6400 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹40,00,00,000",
+        "bhk": "4BHK",
+        "area": "6400 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹55,00,00,000",
+        "bhk": "5BHK",
+        "area": "11000 sqft"
+      }
+    ],
+    "amenities": [
+      "Building Age - 2014",
+      "Uber Luxury",
+      "Grade A Building",
+      "Power Backup",
+      "24*7 Water",
+      "Security Personal",
+      "CCTV Surveillance",
+      "Intercom Facility",
+      "Lift",
+      "Parking",
+      "Visitor Parking",
+      "Childrens Play Area",
+      "Club House",
+      "Swimming Pool",
+      "Gymnesium",
+      "Indoor Games",
+      "Food Court",
+      "Fire Safety"
+    ],
+    "seo": {
+      "title": "DLF Magnolias Gurgaon | Ultra-Luxury 4 & 5 BHK Apartments",
+      "description": "Experience ultra-luxury at DLF The Magnolias, Sector 42, Gurgaon. Exquisite 4 & 5 BHK apartments overlooking the Golf Course. Live the elite life!"
+    },
+    "images": [
+      {
+        "file": "images/01.webp",
+        "relativePath": "dlf-magnolias/images/01.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/4131721922973.jpg"
+      },
+      {
+        "file": "images/02.webp",
+        "relativePath": "dlf-magnolias/images/02.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/2851721922973.jpg"
+      },
+      {
+        "file": "images/03.webp",
+        "relativePath": "dlf-magnolias/images/03.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/9681721922973.jpg"
+      },
+      {
+        "file": "images/04.webp",
+        "relativePath": "dlf-magnolias/images/04.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/2931721922973.jpg"
+      },
+      {
+        "file": "images/05.webp",
+        "relativePath": "dlf-magnolias/images/05.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/2061721922973.jpg"
+      },
+      {
+        "file": "images/06.webp",
+        "relativePath": "dlf-magnolias/images/06.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/3651721922973.jpeg"
+      },
+      {
+        "file": "images/07.webp",
+        "relativePath": "dlf-magnolias/images/07.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/5811721922973.jpg"
+      },
+      {
+        "file": "images/08.webp",
+        "relativePath": "dlf-magnolias/images/08.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/7351721922973.jpeg"
+      },
+      {
+        "file": "images/09.webp",
+        "relativePath": "dlf-magnolias/images/09.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/6661721922973.jpeg"
+      },
+      {
+        "file": "images/10.webp",
+        "relativePath": "dlf-magnolias/images/10.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/9101721922973.jpg"
+      }
+    ],
+    "descriptionFile": "dlf-magnolias/description.md"
+  },
+  {
+    "slug": "dlf-aralias",
+    "name": "DLF Aralias",
+    "url": "https://www.flexettle.com/property/dlf-aralias",
+    "category": "Residential",
+    "availability": [
+      "Rent",
+      "Buy"
+    ],
+    "address": "Sector 42, Golf Course Road, Gurgaon",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.7055794880866!2d77.1008256745657!3d28.45829039197369!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1f36c02d55d7%3A0x7ba9ae318f9fa1a3!2sDLF%20Aralias!5e0!3m2!1sen!2sin!4v1721923100275!5m2!1sen!2sin",
+    "startingPrice": "₹550000",
+    "cardSpecs": {
+      "bhk": "4BHK",
+      "area": "5800 sqft"
+    },
+    "units": [
+      {
+        "tab": "All",
+        "price": "₹5,50,000",
+        "bhk": "4BHK",
+        "area": "5800 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹10,00,000",
+        "bhk": "5BHK",
+        "area": "10000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹6,50,000",
+        "bhk": "4BHK",
+        "area": "5800 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹30,00,00,000",
+        "bhk": "4BHK",
+        "area": "5800 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹42,00,00,000",
+        "bhk": "5BHK",
+        "area": "10000 sqft"
+      }
+    ],
+    "amenities": [
+      "Building Age - 2010",
+      "Uber Luxury",
+      "Grade A Building",
+      "Power Backup",
+      "24*7 Water",
+      "Security Personal",
+      "CCTV Surveillance",
+      "Intercom Facility",
+      "Lift",
+      "Parking",
+      "Visitor Parking",
+      "Childrens Play Area",
+      "Club House",
+      "Swimming Pool",
+      "Gymnesium",
+      "Indoor Games",
+      "Food Court",
+      "Fire Safety"
+    ],
+    "seo": {
+      "title": "DLF The Aralias | 4 & 5 BHK Ultra-Luxury Homes Gurgaon",
+      "description": "Experience elite living at DLF The Aralias, Sector 42. Enjoy exclusive access to a private clubhouse, lush greenery, and unparalleled security in Gurgaon."
+    },
+    "images": [
+      {
+        "file": "images/01.webp",
+        "relativePath": "dlf-aralias/images/01.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/61721924360.jpg"
+      },
+      {
+        "file": "images/02.webp",
+        "relativePath": "dlf-aralias/images/02.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/3921721924360.jpeg"
+      },
+      {
+        "file": "images/03.webp",
+        "relativePath": "dlf-aralias/images/03.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/5861721924360.jpeg"
+      },
+      {
+        "file": "images/04.webp",
+        "relativePath": "dlf-aralias/images/04.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/6531721924360.jpg"
+      },
+      {
+        "file": "images/05.webp",
+        "relativePath": "dlf-aralias/images/05.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/5651721924360.jpg"
+      },
+      {
+        "file": "images/06.webp",
+        "relativePath": "dlf-aralias/images/06.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/3371721924360.jpg"
+      },
+      {
+        "file": "images/07.webp",
+        "relativePath": "dlf-aralias/images/07.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/8271721924360.jpg"
+      },
+      {
+        "file": "images/08.webp",
+        "relativePath": "dlf-aralias/images/08.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/1761721924360.jpg"
+      },
+      {
+        "file": "images/09.webp",
+        "relativePath": "dlf-aralias/images/09.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/1691721924360.jpeg"
+      },
+      {
+        "file": "images/10.webp",
+        "relativePath": "dlf-aralias/images/10.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/4021721924360.jpg"
+      }
+    ],
+    "descriptionFile": "dlf-aralias/description.md"
+  },
+  {
+    "slug": "unitech-global-business-park",
+    "name": "Unitech Global Business Park",
+    "url": "https://www.flexettle.com/property/unitech-global-business-park",
+    "category": "Commercial / Office",
+    "availability": [
+      "Rent",
+      "Buy",
+      "Managed"
+    ],
+    "address": "Sector 26, MG Road, Gurgaon",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28055.541803263808!2d77.08400725399552!3d28.481271460738483!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d192cac5485df%3A0xdeeb4ccbddfdd533!2sGlobal%20Business%20Park!5e0!3m2!1sen!2sin!4v1722005719325!5m2!1sen!2sin",
+    "startingPrice": "₹350000",
+    "cardSpecs": {
+      "bhk": null,
+      "area": "3500 sqft"
+    },
+    "units": [
+      {
+        "tab": "All",
+        "price": "₹3,50,000",
+        "bhk": null,
+        "area": "3500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹7,00,000",
+        "bhk": null,
+        "area": "7000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹13,00,000",
+        "bhk": null,
+        "area": "13000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,85,000",
+        "bhk": null,
+        "area": "3500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹7,70,000",
+        "bhk": null,
+        "area": "7000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹14,30,000",
+        "bhk": null,
+        "area": "13000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹7,00,00,000",
+        "bhk": null,
+        "area": "3500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹14,00,00,000",
+        "bhk": null,
+        "area": "7000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹28,00,00,000",
+        "bhk": null,
+        "area": "13000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹4,37,500",
+        "bhk": null,
+        "area": "3500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹8,75,000",
+        "bhk": null,
+        "area": "7000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹17,50,000",
+        "bhk": null,
+        "area": "13000 sqft"
+      }
+    ],
+    "amenities": [
+      "Building Age - 2008",
+      "Grade A Building",
+      "Power Backup",
+      "24*7 Water",
+      "Security Personal",
+      "CCTV Surveillance",
+      "Intercom Facility",
+      "Lift",
+      "Parking",
+      "Visitor Parking",
+      "Food Court",
+      "Fire Safety"
+    ],
+    "seo": {
+      "title": "Unitech Global Business Park Gurgaon | Premium Office Space",
+      "description": "Unitech Global Business Park Sector 26 offers modern office layouts, 24/7 security, and power backup. The ideal corporate address in Gurgaon."
+    },
+    "images": [
+      {
+        "file": "images/01.webp",
+        "relativePath": "unitech-global-business-park/images/01.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/6131722007490.jpg"
+      },
+      {
+        "file": "images/02.webp",
+        "relativePath": "unitech-global-business-park/images/02.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/3471722007490.jpeg"
+      },
+      {
+        "file": "images/03.webp",
+        "relativePath": "unitech-global-business-park/images/03.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/9731722007490.jpeg"
+      },
+      {
+        "file": "images/04.webp",
+        "relativePath": "unitech-global-business-park/images/04.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/5081722007490.jpg"
+      }
+    ],
+    "descriptionFile": "unitech-global-business-park/description.md"
+  },
+  {
+    "slug": "dlf-corporate-park",
+    "name": "DLF Corporate Park",
+    "url": "https://www.flexettle.com/property/dlf-corporate-park",
+    "category": "Commercial / Office",
+    "availability": [
+      "Rent",
+      "Buy",
+      "Managed"
+    ],
+    "address": "Sector 24, MG Road, Gurgaon",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.881833950192!2d77.10203937456679!3d28.483105090852387!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1ed3c642016d%3A0x56ed94151964d0a6!2sDLF%20Corporate%20Park!5e0!3m2!1sen!2sin!4v1722011322210!5m2!1sen!2sin",
+    "startingPrice": "₹300000",
+    "cardSpecs": {
+      "bhk": null,
+      "area": "3000 sqft"
+    },
+    "units": [
+      {
+        "tab": "All",
+        "price": "₹3,00,000",
+        "bhk": null,
+        "area": "3000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹6,00,000",
+        "bhk": null,
+        "area": "6000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹12,00,000",
+        "bhk": null,
+        "area": "12000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,30,000",
+        "bhk": null,
+        "area": "3000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹6,60,000",
+        "bhk": null,
+        "area": "6000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹13,20,000",
+        "bhk": null,
+        "area": "12000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹6,00,00,000",
+        "bhk": null,
+        "area": "3000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹12,00,00,000",
+        "bhk": null,
+        "area": "6000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹24,00,00,000",
+        "bhk": null,
+        "area": "12000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹3,75,000",
+        "bhk": null,
+        "area": "3000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹7,50,000",
+        "bhk": null,
+        "area": "6000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹15,00,000",
+        "bhk": null,
+        "area": "12000 sqft"
+      }
+    ],
+    "amenities": [
+      "Building Age - 2002",
+      "Grade A Building",
+      "Power Backup",
+      "24*7 Water",
+      "Security Personal",
+      "CCTV Surveillance",
+      "Intercom Facility",
+      "Lift",
+      "Parking",
+      "Visitor Parking",
+      "Food Court",
+      "Fire Safety"
+    ],
+    "seo": {
+      "title": "DLF Corporate Park | Ready to Move Office Space Gurgaon",
+      "description": "DLF Corporate Park in Gurgaon offers modern commercial spaces, lush green surroundings, and top-tier amenities. Perfect for global corporate headquarters."
+    },
+    "images": [
+      {
+        "file": "images/01.webp",
+        "relativePath": "dlf-corporate-park/images/01.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/8411722012173.jpg"
+      },
+      {
+        "file": "images/02.webp",
+        "relativePath": "dlf-corporate-park/images/02.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/1831722012173.jpg"
+      },
+      {
+        "file": "images/03.webp",
+        "relativePath": "dlf-corporate-park/images/03.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/611722012173.jpg"
+      },
+      {
+        "file": "images/04.webp",
+        "relativePath": "dlf-corporate-park/images/04.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/9161722012173.jpg"
+      },
+      {
+        "file": "images/05.webp",
+        "relativePath": "dlf-corporate-park/images/05.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/7211722012173.jpg"
+      },
+      {
+        "file": "images/06.webp",
+        "relativePath": "dlf-corporate-park/images/06.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/8371722012173.jpg"
+      }
+    ],
+    "descriptionFile": "dlf-corporate-park/description.md"
+  },
+  {
+    "slug": "dhoot-time-tower",
+    "name": "Dhoot Time Tower",
+    "url": "https://www.flexettle.com/property/dhoot-time-tower",
+    "category": "Commercial / Office",
+    "availability": [
+      "Rent",
+      "Buy",
+      "Managed"
+    ],
+    "address": "Sector 28, MG Road, Gurgaon",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56123.60967224546!2d77.01403217353784!3d28.457686906620292!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d19192c0cd36d%3A0x2fde9296c328b1!2sTime%20Tower!5e0!3m2!1sen!2sin!4v1722177645220!5m2!1sen!2sin",
+    "startingPrice": "₹225000",
+    "cardSpecs": {
+      "bhk": null,
+      "area": "1500 sqft"
+    },
+    "units": [
+      {
+        "tab": "All",
+        "price": "₹4,50,000",
+        "bhk": null,
+        "area": "3000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹9,00,000",
+        "bhk": null,
+        "area": "6000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹2,25,000",
+        "bhk": null,
+        "area": "1500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹2,40,000",
+        "bhk": null,
+        "area": "1500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹4,80,000",
+        "bhk": null,
+        "area": "3000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹9,60,000",
+        "bhk": null,
+        "area": "6000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹4,50,00,000",
+        "bhk": null,
+        "area": "1500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹9,00,00,000",
+        "bhk": null,
+        "area": "3000 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹2,70,000",
+        "bhk": null,
+        "area": "1500 sqft"
+      },
+      {
+        "tab": "All",
+        "price": "₹5,40,000",
+        "bhk": null,
+        "area": "3000 sqft"
+      }
+    ],
+    "amenities": [
+      "Building Age - 2011",
+      "Efficiency 65%",
+      "Grade A Building",
+      "Power Backup",
+      "24*7 Water",
+      "Security Personal",
+      "CCTV Surveillance",
+      "Intercom Facility",
+      "Lift",
+      "Parking",
+      "Visitor Parking",
+      "Food Court",
+      "Fire Safety"
+    ],
+    "seo": {
+      "title": "Dhoot Time Tower Gurgaon | Premium Office Space on MG Road",
+      "description": "Dhoot Time Tower offers Grade-A commercial offices in Gurgaon. Elevate your business presence with world-class amenities and a prime MG Road address."
+    },
+    "images": [
+      {
+        "file": "images/01.webp",
+        "relativePath": "dhoot-time-tower/images/01.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/5201722177944.jpg"
+      },
+      {
+        "file": "images/02.webp",
+        "relativePath": "dhoot-time-tower/images/02.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/2521722177944.jpg"
+      },
+      {
+        "file": "images/03.webp",
+        "relativePath": "dhoot-time-tower/images/03.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/2111722177944.jpg"
+      },
+      {
+        "file": "images/04.webp",
+        "relativePath": "dhoot-time-tower/images/04.webp",
+        "sourceUrl": "https://www.flexettle.com/media/img/property-img/1181722177944.jpg"
+      }
+    ],
+    "descriptionFile": "dhoot-time-tower/description.md"
+  }
+]

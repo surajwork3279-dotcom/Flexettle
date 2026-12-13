@@ -3,6 +3,7 @@ import { Instrument_Sans, Red_Hat_Text, Source_Code_Pro } from "next/font/google
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
 import { CurrencyProvider } from "@/components/CurrencyContext";
 import { getDailyFxRates } from "@/lib/fxRates";
 
@@ -57,6 +58,7 @@ export default async function RootLayout({
           <Header />
           {children}
           <Footer />
+          <FloatingWhatsAppButton />
         </CurrencyProvider>
       </body>
     </html>

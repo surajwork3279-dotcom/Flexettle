@@ -50,6 +50,10 @@ export function HeroPropertyCarousel({
           key={current.slug}
           src={current.heroImage.src}
           alt={current.heroImage.alt}
+          width={800}
+          height={540}
+          fetchPriority="high"
+          decoding="async"
           className="w-full h-80 lg:h-96 object-cover transition-opacity duration-surface-enter ease-surface-enter"
         />
       </Link>
@@ -74,7 +78,7 @@ export function HeroPropertyCarousel({
           <div
             role="tablist"
             aria-label="Featured hero properties"
-            className="flex items-center gap-1.5"
+            className="flex items-center -mr-1.5"
           >
             {heroProperties.map((prop, i) => {
               const active = i === index % heroProperties.length;
@@ -86,12 +90,16 @@ export function HeroPropertyCarousel({
                   aria-selected={active}
                   aria-label={`Show ${prop.name}`}
                   onClick={() => setIndex(i)}
-                  className={
-                    active
-                      ? "w-4 h-1.5 rounded-full bg-light-primary transition-all duration-state-change"
-                      : "w-1.5 h-1.5 rounded-full bg-light-outline-variant hover:bg-light-outline transition-all duration-state-change"
-                  }
-                />
+                  className="inline-flex items-center justify-center min-w-7 min-h-7 px-1 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+                >
+                  <span
+                    className={
+                      active
+                        ? "w-4 h-1.5 rounded-full bg-light-primary transition-all duration-state-change"
+                        : "w-1.5 h-1.5 rounded-full bg-light-outline-variant hover:bg-light-outline transition-all duration-state-change"
+                    }
+                  />
+                </button>
               );
             })}
           </div>

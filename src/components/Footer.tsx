@@ -225,7 +225,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Legal Bar (padded right on sm+ so FloatingContactWidget never overlaps Terms & Conditions) */}
-        <div className="pt-8 sm:pr-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-body text-body-sm text-light-on-surface-variant">
+        <div className="pt-8 sm:pr-24 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-body text-body-sm text-light-on-surface-variant">
           <span>
             © 2026 Flexettle ({SITE_INFO.legalEntity}). All rights reserved.
           </span>

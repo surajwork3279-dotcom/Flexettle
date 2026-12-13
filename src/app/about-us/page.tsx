@@ -43,6 +43,10 @@ export default function AboutUsPage() {
                   <img
                     src="/images/about-profile.webp"
                     alt="Flexettle Founder & Principal Advisor — Corporate Real Estate Advisory in Gurugram"
+                    width={800}
+                    height={704}
+                    fetchPriority="high"
+                    decoding="async"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>

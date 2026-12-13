@@ -213,7 +213,7 @@ export function PropertyPrice({
           <div
             role="group"
             aria-label="Select display currency"
-            className="inline-flex items-center gap-1"
+            className="inline-flex items-center gap-1.5"
           >
             {CURRENCIES.map((item) => {
               const active = currency === item.code;
@@ -227,8 +227,8 @@ export function PropertyPrice({
                   onClick={(e) => handleSelect(e, item.code)}
                   className={
                     active
-                      ? "px-1.5 py-0.5 rounded bg-light-primary text-light-on-primary font-label text-label-md leading-none transition-colors duration-state-change"
-                      : "px-1.5 py-0.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:border-light-primary hover:text-light-primary font-label text-label-md leading-none transition-colors duration-state-change"
+                      ? "min-w-8 min-h-8 px-2 py-1 inline-flex items-center justify-center rounded bg-light-primary text-light-on-primary font-label text-label-md leading-none transition-colors duration-state-change"
+                      : "min-w-8 min-h-8 px-2 py-1 inline-flex items-center justify-center rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:border-light-primary hover:text-light-primary font-label text-label-md leading-none transition-colors duration-state-change"
                   }
                 >
                   {item.symbol}

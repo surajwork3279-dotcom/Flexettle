@@ -64,6 +64,10 @@ export function BlogPostView({
               <img
                 src={post.coverImage}
                 alt={post.title}
+                width={1200}
+                height={675}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-72 lg:h-[420px] object-cover"
               />
             </div>

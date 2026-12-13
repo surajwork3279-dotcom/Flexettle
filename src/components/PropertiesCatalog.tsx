@@ -213,7 +213,7 @@ export function PropertiesCatalog({
           {/* Property Cards Grid */}
           {filtered.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
-              {filtered.map((property) => (
+              {filtered.map((property, idx) => (
                 <article
                   key={property.slug}
                   className="bg-light-surface border border-light-outline-variant hover:border-light-primary rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change"
@@ -223,6 +223,11 @@ export function PropertiesCatalog({
                       <img
                         src={property.heroImage.src}
                         alt={property.heroImage.alt}
+                        width={640}
+                        height={440}
+                        loading={idx < 3 ? "eager" : "lazy"}
+                        fetchPriority={idx === 0 ? "high" : undefined}
+                        decoding="async"
                         className="w-full h-64 sm:h-72 object-cover"
                       />
                     </Link>

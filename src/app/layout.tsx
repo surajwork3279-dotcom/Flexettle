@@ -28,15 +28,28 @@ const sourceCodePro = Source_Code_Pro({
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://flexettle.com";
+const SITE_TITLE =
+  "Flexettle — Corporate Real Estate & Japanese / Korean Expat Advisory";
+const SITE_DESCRIPTION =
+  "Corporate real estate advisory in Gurugram & Delhi NCR — Grade-A offices, luxury expat residences, and dedicated Japanese & Korean advisory desks.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "./",
   },
-  title: "Flexettle — Corporate Real Estate & Japanese / Korean Expat Advisory",
-  description:
-    "Looking for Corporate Real Estate Services in Gurugram? Explore premium Grade-A Corporate Workspaces, Executive Residences, and Dedicated Japanese & Korean Expat Advisory across Delhi NCR.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: "Flexettle",
+    type: "website",
+    images: ["/images/hero-cyber-city.webp"],
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default async function RootLayout({

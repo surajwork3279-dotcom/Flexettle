@@ -281,6 +281,10 @@ export function ExpatDesksSection() {
                 <img
                   src="/images/japan-desk-apartment.webp"
                   alt="Minimalist executive serviced apartment tailored for Japanese expatriates in Gurugram"
+                  width={800}
+                  height={540}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-72 lg:h-80 object-cover"
                 />
               </div>
@@ -358,7 +362,7 @@ export function ExpatDesksSection() {
               </div>
             </div>
 
-            <footer className="px-gutter-lg lg:px-gutter-xl py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div className="px-gutter-lg lg:px-gutter-xl py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
               <button
                 type="button"
                 onClick={() => handleSelectDesk("japanese", true)}
@@ -378,7 +382,7 @@ export function ExpatDesksSection() {
               >
                 Request Scouting
               </a>
-            </footer>
+            </div>
           </article>
 
           {/* Korean Corporate & Expat Desk */}
@@ -388,6 +392,10 @@ export function ExpatDesksSection() {
                 <img
                   src="/images/korea-desk-workspace.webp"
                   alt="Executive corporate workspace tailored for Korean multinational teams in Gurugram"
+                  width={800}
+                  height={540}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-72 lg:h-80 object-cover"
                 />
               </div>
@@ -465,7 +473,7 @@ export function ExpatDesksSection() {
               </div>
             </div>
 
-            <footer className="px-gutter-lg lg:px-gutter-xl py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div className="px-gutter-lg lg:px-gutter-xl py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
               <button
                 type="button"
                 onClick={() => handleSelectDesk("korean", true)}
@@ -485,7 +493,7 @@ export function ExpatDesksSection() {
               >
                 Request Scouting
               </a>
-            </footer>
+            </div>
           </article>
         </div>
 
@@ -894,6 +902,10 @@ export function FeaturedPropertiesSection({
                 <img
                   src={featuredSpotlight.heroImage.src}
                   alt={featuredSpotlight.heroImage.alt}
+                  width={800}
+                  height={540}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-64 object-cover"
                 />
               </Link>

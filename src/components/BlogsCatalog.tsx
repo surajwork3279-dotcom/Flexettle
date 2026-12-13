@@ -153,6 +153,10 @@ export function BlogsCatalog({ posts }: { posts: BlogPost[] }) {
                   <img
                     src={featured.coverImage}
                     alt={featured.title}
+                    width={800}
+                    height={540}
+                    fetchPriority="high"
+                    decoding="async"
                     className="w-full h-64 lg:h-full object-cover"
                   />
                 </div>
@@ -208,6 +212,10 @@ export function BlogsCatalog({ posts }: { posts: BlogPost[] }) {
                       <img
                         src={post.coverImage}
                         alt={post.title}
+                        width={640}
+                        height={400}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-48 object-cover border-b border-light-outline-variant"
                       />
                     )}

@@ -111,6 +111,10 @@ function ExpatDeskPage({ desk }: { desk: "japanese" | "korean" }) {
               <img
                 src={heroImage.src}
                 alt={heroImage.alt}
+                width={800}
+                height={540}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-80 object-cover"
               />
               <div className="p-gutter-md border-t border-light-outline-variant flex items-center justify-between">

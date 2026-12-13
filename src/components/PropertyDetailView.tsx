@@ -142,6 +142,10 @@ export function PropertyDetailView({ property }: { property: PropertyItem }) {
               <img
                 src={mainImage.src}
                 alt={mainImage.alt}
+                width={1200}
+                height={720}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-80 lg:h-[460px] object-cover group-hover:opacity-95 transition-opacity duration-state-change"
               />
               <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface shadow-ambient">
@@ -163,6 +167,10 @@ export function PropertyDetailView({ property }: { property: PropertyItem }) {
                   <img
                     src={mainImage.src}
                     alt={mainImage.alt}
+                    width={900}
+                    height={600}
+                    fetchPriority="high"
+                    decoding="async"
                     className="w-full h-80 lg:h-[460px] object-cover group-hover:opacity-95 transition-opacity duration-state-change"
                   />
                   <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface shadow-ambient">
@@ -185,6 +193,9 @@ export function PropertyDetailView({ property }: { property: PropertyItem }) {
                       <img
                         src={gallery[sideIndices[0]].src}
                         alt={gallery[sideIndices[0]].alt}
+                        width={600}
+                        height={400}
+                        decoding="async"
                         className="w-full h-40 lg:h-[222px] object-cover hover:opacity-95 transition-opacity duration-state-change"
                       />
                     </button>
@@ -202,6 +213,10 @@ export function PropertyDetailView({ property }: { property: PropertyItem }) {
                           <img
                             src={gallery[imgIdx].src}
                             alt={gallery[imgIdx].alt}
+                            width={400}
+                            height={300}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-40 lg:h-[222px] object-cover hover:opacity-95 transition-opacity duration-state-change"
                           />
                         </button>
@@ -231,6 +246,10 @@ export function PropertyDetailView({ property }: { property: PropertyItem }) {
                         <img
                           src={item.src}
                           alt={item.alt}
+                          width={96}
+                          height={64}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                       </button>
@@ -477,6 +496,9 @@ export function PropertyDetailView({ property }: { property: PropertyItem }) {
               <img
                 src={lightboxItem.src}
                 alt={lightboxItem.alt}
+                width={1200}
+                height={800}
+                decoding="async"
                 className="max-h-[72vh] w-full object-contain rounded-md"
               />
 
@@ -570,6 +592,10 @@ export function PropertyDetailView({ property }: { property: PropertyItem }) {
                 <img
                   src="/images/dlf-park-place-map.webp"
                   alt={`Map showing ${property.name} in ${property.location}`}
+                  width={800}
+                  height={500}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-72 object-cover rounded-md border border-light-outline-variant"
                 />
               )}

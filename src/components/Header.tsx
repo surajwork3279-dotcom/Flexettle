@@ -39,12 +39,12 @@ export function Header() {
               FLEXETTLE ECOSYSTEM:
             </span>
             <a
-              href="https://www.flexespaces.com"
+              href="https://flexespace.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
             >
-              <span>Coworking &amp; Coliving Spaces (Flexespaces.com)</span>
+              <span>Coworking &amp; Coliving Spaces (Flexespaces)</span>
               <span
                 className="material-symbols-outlined text-[13px]"
                 aria-hidden="true"
@@ -59,12 +59,12 @@ export function Header() {
               |
             </span>
             <a
-              href="https://www.flexesquare.com"
+              href="https://flexewealth.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
             >
-              <span>Portfolio Management (Flexesquare.com)</span>
+              <span>Portfolio Management (Flexwealth)</span>
               <span
                 className="material-symbols-outlined text-[13px]"
                 aria-hidden="true"

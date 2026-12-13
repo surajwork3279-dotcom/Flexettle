@@ -128,22 +128,22 @@ export function Footer() {
             <ul className="flex flex-col gap-3">
               <li>
                 <a
-                  href="https://www.flexespaces.com"
+                  href="https://flexespace.vercel.app/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change leading-relaxed"
                 >
-                  Managed Coworking &amp; Coliving — Flexespaces.com
+                  Managed Coworking &amp; Coliving — Flexespaces
                 </a>
               </li>
               <li>
                 <a
-                  href="https://www.flexesquare.com"
+                  href="https://flexewealth.vercel.app/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change leading-relaxed"
                 >
-                  Portfolio Management — Flexesquare.com
+                  Portfolio Management — Flexwealth
                 </a>
               </li>
             </ul>

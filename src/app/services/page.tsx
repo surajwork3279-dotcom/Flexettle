@@ -4,7 +4,7 @@ import { ALL_13_SERVICES } from "@/data/flexettle";
 import { VideoCallBooking } from "@/components/VideoCallBooking";
 
 export const metadata: Metadata = {
-  title: "Corporate Real Estate Services in Gurgaon | Flexettle",
+  title: "Corporate Real Estate Services in Gurugram | Flexettle",
   description:
     "Explore all 13 corporate real estate, workspace advisory, corporate housing, asset monetization, and dedicated Japanese & Korean property services offered by Flexettle.",
 };
@@ -45,7 +45,7 @@ export default function ServicesPage() {
     <main id="top" className="flex-1">
       {/* Header Band */}
       <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-lg">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-gutter-sm max-w-3xl">
             <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
               Institutional Advisory · 13 Specialized Services
@@ -55,7 +55,7 @@ export default function ServicesPage() {
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
               At Flexettle, we collaborate with Owners, Corporates, Developers,
-              Flex Space Operators, and Realtors across Gurgaon, Delhi, and the
+              Flex Space Operators, and Realtors across Gurugram, Delhi, and the
               NCR region—managing the entire lifecycle of Wealth Creation and
               Spatial Optimization with data-driven precision.
             </p>
@@ -81,7 +81,7 @@ export default function ServicesPage() {
 
       {/* Flagship International Desks Spotlight */}
       <section className="bg-light-surface-container-low border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm flex flex-col gap-gutter-lg">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-1">
             <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
               Featured Expat Desks
@@ -94,7 +94,7 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
             <Link
               href="/services/property-agent-for-japanese"
-              className="bg-light-surface border border-light-outline-variant hover:border-light-primary rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change"
+              className="bg-light-surface border border-light-outline-variant hover:border-light-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change"
             >
               <div className="flex flex-col gap-gutter-sm">
                 <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md w-fit">
@@ -119,7 +119,7 @@ export default function ServicesPage() {
 
             <Link
               href="/services/property-agent-for-koreans"
-              className="bg-light-surface border border-light-outline-variant hover:border-light-primary rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change"
+              className="bg-light-surface border border-light-outline-variant hover:border-light-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change"
             >
               <div className="flex flex-col gap-gutter-sm">
                 <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md w-fit">
@@ -147,7 +147,7 @@ export default function ServicesPage() {
 
       {/* Complete Directory of All 13 Services */}
       <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
           <div className="flex flex-col gap-gutter-sm max-w-2xl">
             <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
               Full Lifecycle Coverage

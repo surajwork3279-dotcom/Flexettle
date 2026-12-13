@@ -101,7 +101,7 @@ const HOME_SERVICE_CARDS = [
         href: "/services/property-agent-for-japanese",
       },
       {
-        label: "Japanese Business Centre Gurgaon",
+        label: "Japanese Business Centre Gurugram",
         href: "/services/property-agent-for-japanese",
       },
       {
@@ -124,7 +124,7 @@ const HOME_SERVICE_CARDS = [
         href: "/services/property-agent-for-koreans",
       },
       {
-        label: "Korean Business Centre Gurgaon",
+        label: "Korean Business Centre Gurugram",
         href: "/services/property-agent-for-koreans",
       },
       {
@@ -243,7 +243,7 @@ export function ExpatDesksSection() {
       id="expat-desks"
       className="bg-light-surface-container-low border-b border-light-outline-variant"
     >
-      <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
+      <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
           <div className="flex flex-col gap-gutter-sm max-w-2xl">
             <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
@@ -275,12 +275,12 @@ export function ExpatDesksSection() {
         {/* Two-Column Side-by-Side Flagship Desk Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
           {/* Japanese Corporate & Expat Desk */}
-          <article className="bg-light-surface border border-light-outline-variant rounded-xl overflow-hidden flex flex-col justify-between h-full">
+          <article className="bg-light-surface border border-light-outline-variant rounded-lg overflow-hidden flex flex-col justify-between h-full">
             <div>
               <div className="relative">
                 <img
                   src="/images/japan-desk-apartment.webp"
-                  alt="Minimalist executive serviced apartment tailored for Japanese expatriates in Gurgaon"
+                  alt="Minimalist executive serviced apartment tailored for Japanese expatriates in Gurugram"
                   className="w-full h-72 lg:h-80 object-cover"
                 />
               </div>
@@ -295,7 +295,7 @@ export function ExpatDesksSection() {
                     </span>
                   </span>
                   <span className="font-label text-label-sm text-light-on-surface-variant">
-                    GURGAON · NCR
+                    GURUGRAM · NCR
                   </span>
                 </div>
 
@@ -329,7 +329,7 @@ export function ExpatDesksSection() {
                       check_circle
                     </span>
                     <span className="font-body text-body-sm font-semibold text-light-on-surface">
-                      Japanese Business Centre Gurgaon
+                      Japanese Business Centre Gurugram
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
@@ -382,12 +382,12 @@ export function ExpatDesksSection() {
           </article>
 
           {/* Korean Corporate & Expat Desk */}
-          <article className="bg-light-surface border border-light-outline-variant rounded-xl overflow-hidden flex flex-col justify-between h-full">
+          <article className="bg-light-surface border border-light-outline-variant rounded-lg overflow-hidden flex flex-col justify-between h-full">
             <div>
               <div className="relative">
                 <img
                   src="/images/korea-desk-workspace.webp"
-                  alt="Executive corporate workspace tailored for Korean multinational teams in Gurgaon"
+                  alt="Executive corporate workspace tailored for Korean multinational teams in Gurugram"
                   className="w-full h-72 lg:h-80 object-cover"
                 />
               </div>
@@ -402,7 +402,7 @@ export function ExpatDesksSection() {
                     </span>
                   </span>
                   <span className="font-label text-label-sm text-light-on-surface-variant">
-                    GURGAON · NCR
+                    GURUGRAM · NCR
                   </span>
                 </div>
 
@@ -436,7 +436,7 @@ export function ExpatDesksSection() {
                       check_circle
                     </span>
                     <span className="font-body text-body-sm font-semibold text-light-on-surface">
-                      Korean Business Centre Gurgaon
+                      Korean Business Centre Gurugram
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
@@ -492,7 +492,7 @@ export function ExpatDesksSection() {
         {/* Interactive Desk Deep-Dive Tabs */}
         <div
           id="desk-details"
-          className="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg lg:p-gutter-xl"
+          className="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg lg:p-gutter-xl"
         >
           <div>
             <div
@@ -696,7 +696,7 @@ export function ServicesDirectorySection() {
       id="services"
       className="bg-light-surface border-b border-light-outline-variant"
     >
-      <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
+      <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
           <div className="flex flex-col gap-gutter-sm max-w-2xl">
             <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
@@ -708,7 +708,7 @@ export function ServicesDirectorySection() {
             <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
               From Grade-A office leasing and managed coworking to executive
               hospitality, turnkey interiors, and high-yield asset monetization
-              across Gurgaon and Delhi NCR.
+              across Gurugram and Delhi NCR.
             </p>
           </div>
           <button
@@ -845,7 +845,7 @@ export function FeaturedPropertiesSection({
       id="properties"
       className="bg-light-surface-container-low border-b border-light-outline-variant"
     >
-      <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
+      <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
           <div className="flex flex-col gap-gutter-sm max-w-2xl">
             <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
@@ -888,7 +888,7 @@ export function FeaturedPropertiesSection({
           id="property-grid"
           className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch"
         >
-          <article className="lg:col-span-6 bg-light-surface border border-light-outline-variant rounded-xl overflow-hidden flex flex-col justify-between">
+          <article className="lg:col-span-6 bg-light-surface border border-light-outline-variant rounded-lg overflow-hidden flex flex-col justify-between">
             <div>
               <Link href={`/properties/${featuredSpotlight.slug}`} className="block">
                 <img
@@ -963,7 +963,7 @@ export function FeaturedPropertiesSection({
         {/* Search Properties by Location */}
         <div className="pt-gutter-md flex flex-col gap-gutter-md">
           <h3 className="font-headline text-headline-sm text-light-on-surface">
-            Prime Gurgaon Corridors
+            Prime Gurugram Corridors
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
             {homeCorridors.map((corridor) => (

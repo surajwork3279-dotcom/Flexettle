@@ -6,6 +6,21 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 .material-symbols-outlined,
 .material-symbols-rounded,
 .material-symbols-sharp,
@@ -21,7 +36,7 @@ html {
   vertical-align: middle;
 }
 
-/* Rich Blog Content Styling — Flexettle Executive Blue tokens only */
+/* Rich Blog Content Styling — Flex Family Design System Contract v1.0 */
 .blog-prose h2 {
   font-family: var(--font-red-hat-text), "Red Hat Text", sans-serif;
   font-size: 28px;
@@ -35,7 +50,7 @@ html {
 
 .blog-prose h3 {
   font-family: var(--font-red-hat-text), "Red Hat Text", sans-serif;
-  font-size: 20px;
+  font-size: 22px;
   line-height: 28px;
   letter-spacing: -0.15px;
   font-weight: 600;
@@ -76,17 +91,49 @@ html {
 }
 
 .blog-prose blockquote {
-  border-left: 3px solid #1d4ed8;
   background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #1d4ed8;
+  border-radius: 6px;
   padding: 0.875rem 1.25rem;
   margin: 1.25rem 0;
   color: #0b1c30;
-  border-radius: 0 8px 8px 0;
 }
 
 .blog-prose a {
   color: #1d4ed8;
   text-decoration: underline;
+}
+
+.blog-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.blog-prose th {
+  background-color: #f8fafc;
+  color: #0b1c30;
+  font-weight: 600;
+  font-size: 13px;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.blog-prose td {
+  color: #505f76;
+  font-size: 14px;
+  line-height: 22px;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.blog-prose tr:last-child td {
+  border-bottom: none;
 }
 
 .blog-prose img {

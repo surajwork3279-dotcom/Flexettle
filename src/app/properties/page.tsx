@@ -6,9 +6,9 @@ import { getLiveCorridors, getLiveProperties } from "@/lib/cmsStore";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Properties in Gurgaon — Verified Residences & Commercial Hubs | Flexettle",
+  title: "Properties in Gurugram — Verified Residences & Commercial Hubs | Flexettle",
   description:
-    "Explore verified residential and commercial corporate real estate properties in Gurgaon across Golf Course Road, Cyber City, MG Road, and Sector 44.",
+    "Explore verified residential and commercial corporate real estate properties in Gurugram across Golf Course Road, Cyber City, MG Road, and Sector 44.",
 };
 
 export default async function PropertiesPage() {
@@ -21,7 +21,7 @@ export default async function PropertiesPage() {
     <Suspense
       fallback={
         <main className="flex-1 bg-light-surface">
-          <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-lg">
+          <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-lg">
             <p className="font-body text-body-md text-light-on-surface-variant">
               Loading verified property catalog...
             </p>

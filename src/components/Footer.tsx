@@ -3,14 +3,14 @@ import { SITE_INFO } from "@/data/flexettle";
 
 export function Footer() {
   return (
-    <footer className="bg-light-surface border-t border-light-outline-variant">
-      <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin pt-16 pb-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+    <footer className="bg-light-surface text-light-on-surface border-t border-light-outline-variant">
+      <div className="max-w-7xl mx-auto px-5 md:px-page-margin pt-16 pb-24 sm:pb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-12 border-b border-light-outline-variant">
           {/* Column 1: Associate With Us */}
           <div className="flex flex-col gap-3.5">
-            <span className="font-label text-label-md text-light-on-surface uppercase tracking-wider">
-              Associate With Us
-            </span>
+            <h3 className="font-label text-label-md tracking-wider uppercase text-light-on-surface">
+              ASSOCIATE WITH US
+            </h3>
             <ul className="flex flex-col gap-3">
               <li>
                 <Link
@@ -49,9 +49,9 @@ export function Footer() {
 
           {/* Column 2: Relevant Links */}
           <div className="flex flex-col gap-3.5">
-            <span className="font-label text-label-md text-light-on-surface uppercase tracking-wider">
-              Relevant Links
-            </span>
+            <h3 className="font-label text-label-md tracking-wider uppercase text-light-on-surface">
+              RELEVANT LINKS
+            </h3>
             <ul className="flex flex-col gap-3">
               <li>
                 <Link
@@ -122,18 +122,24 @@ export function Footer() {
 
           {/* Column 3: Other Verticals & Socials */}
           <div className="flex flex-col gap-3.5">
-            <span className="font-label text-label-md text-light-on-surface uppercase tracking-wider">
-              Other Verticals
-            </span>
+            <h3 className="font-label text-label-md tracking-wider uppercase text-light-on-surface">
+              OTHER VERTICALS
+            </h3>
             <ul className="flex flex-col gap-3">
               <li>
                 <a
                   href="https://flexespace.vercel.app/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change leading-relaxed"
+                  className="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change leading-relaxed"
                 >
-                  Managed Coworking &amp; Coliving — Flexespaces
+                  <span>Managed Coworking &amp; Coliving — Flexespaces</span>
+                  <span
+                    className="material-symbols-outlined text-[14px] shrink-0"
+                    aria-hidden="true"
+                  >
+                    open_in_new
+                  </span>
                 </a>
               </li>
               <li>
@@ -141,9 +147,15 @@ export function Footer() {
                   href="https://flexewealth.vercel.app/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change leading-relaxed"
+                  className="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change leading-relaxed"
                 >
-                  Portfolio Management — Flexwealth
+                  <span>Portfolio Management — Flexewealth</span>
+                  <span
+                    className="material-symbols-outlined text-[14px] shrink-0"
+                    aria-hidden="true"
+                  >
+                    open_in_new
+                  </span>
                 </a>
               </li>
             </ul>
@@ -153,7 +165,7 @@ export function Footer() {
                 href={SITE_INFO.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-label text-body-sm font-semibold text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
+                className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
               >
                 LinkedIn
               </a>
@@ -161,7 +173,7 @@ export function Footer() {
                 href={SITE_INFO.socials.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-label text-body-sm font-semibold text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
+                className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
               >
                 Facebook
               </a>
@@ -169,7 +181,7 @@ export function Footer() {
                 href={SITE_INFO.socials.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-label text-body-sm font-semibold text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
+                className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
               >
                 Instagram
               </a>
@@ -177,7 +189,7 @@ export function Footer() {
                 href={SITE_INFO.socials.twitter}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-label text-body-sm font-semibold text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
+                className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
               >
                 X
               </a>
@@ -186,9 +198,9 @@ export function Footer() {
 
           {/* Column 4: Office Addresses & Contact */}
           <div className="flex flex-col gap-3.5">
-            <span className="font-label text-label-md text-light-on-surface uppercase tracking-wider">
-              Office Addresses &amp; Contact
-            </span>
+            <h3 className="font-label text-label-md tracking-wider uppercase text-light-on-surface">
+              OFFICE ADDRESSES &amp; CONTACT
+            </h3>
             <p className="font-body text-body-sm text-light-on-surface-variant leading-relaxed">
               <strong className="font-semibold text-light-on-surface">
                 Corporate Office:
@@ -205,28 +217,28 @@ export function Footer() {
               href={SITE_INFO.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-label text-body-sm font-semibold text-light-primary hover:underline tabular-nums w-fit pt-1"
+              className="font-label text-label-md text-light-primary hover:text-light-primary-hover hover:underline tabular-nums w-fit pt-1 transition-colors duration-state-change"
             >
               WhatsApp: {SITE_INFO.phoneDisplay}
             </a>
           </div>
         </div>
 
-        {/* Bottom Hairline & Legal Bar */}
-        <div className="border-t border-light-outline-variant mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span className="font-body text-body-sm text-light-on-surface-variant">
+        {/* Bottom Legal Bar (padded right on sm+ so FloatingContactWidget never overlaps Terms & Conditions) */}
+        <div className="pt-8 sm:pr-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-body text-body-sm text-light-on-surface-variant">
+          <span>
             © 2026 Flexettle ({SITE_INFO.legalEntity}). All rights reserved.
           </span>
           <div className="flex items-center gap-6">
             <Link
               href="/privacy-policy"
-              className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+              className="hover:text-light-primary transition-colors duration-state-change"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms-and-conditions"
-              className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+              className="hover:text-light-primary transition-colors duration-state-change"
             >
               Terms &amp; Conditions
             </Link>

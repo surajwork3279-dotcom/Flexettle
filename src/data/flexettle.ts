@@ -104,13 +104,13 @@ export const SITE_INFO = {
     "https://api.whatsapp.com/send?phone=919899557876&text=Hi+there%2C+I+want+to+know+about+your+services%21",
   email: "advisory@flexettle.com",
   corporateOffice:
-    "1st Floor, Plot No 44, Sector 44, near HUDA City Centre, Gurgaon, Haryana 122003",
+    "1st Floor, Plot No 44, Sector 44, near HUDA City Centre, Gurugram, Haryana, India 122003",
   corporateOfficeFull:
-    "1st Floor, Plot No 44, Sector 44, near HUDA City Centre, Gurgaon, HARYANA, INDIA 122003",
+    "1st Floor, Plot No 44, Sector 44, near HUDA City Centre, Gurugram, Haryana, India 122003",
   registeredOffice:
-    "505, 5th Floor, Eros City Square, Sector 49, Rosewood City, Gurgaon, Haryana 122018",
+    "505, 5th Floor, Eros City Square, Sector 49, Rosewood City, Gurugram, Haryana, India 122018",
   registeredOfficeFull:
-    "505, 5th Floor, Eros City Square, Sector 49, Rosewood City, Gurgaon, HARYANA, INDIA 122018",
+    "505, 5th Floor, Eros City Square, Sector 49, Rosewood City, Gurugram, Haryana, India 122018",
   socials: {
     linkedin: "https://www.linkedin.com/company/flexettle",
     facebook: "https://www.facebook.com/flexettle",
@@ -126,7 +126,7 @@ export const CORRIDORS: CorridorItem[] = [
     count: 6,
     featuredOnHome: true,
     description:
-      "Gurgaon's premier luxury residential and Grade-A corporate corridor connecting DLF Cyber City to Sector 54.",
+      "Gurugram's premier luxury residential and Grade-A corporate corridor connecting DLF Cyber City to Sector 54.",
   },
   {
     name: "MG Road",
@@ -273,7 +273,7 @@ const PROPERTY_ENRICHMENT: Record<string, PropertyEnrichment> = {
     layouts: "Furnished & Managed Suites",
     areaRange: "3,500 – 13,000 sq. ft.",
     estateSummary: "4 Commercial Towers · MG Road",
-    shortDescription: "Sector 26, MG Road, Gurgaon · 3,500 sq. ft.",
+    shortDescription: "Sector 26, MG Road, Gurugram · 3,500 sq. ft.",
     mapLandmarkNote: "Walkable to Guru Dronacharya Metro · 10 min to Cyber City",
     featured: true,
   },
@@ -649,7 +649,7 @@ function extractModePrices(
 export const PROPERTIES: PropertyItem[] = (rawPropertiesJson as RawPropertyJson[]).map(
   (raw, idx) => {
     const enrichment = PROPERTY_ENRICHMENT[raw.slug] ?? {
-      corridor: "Gurgaon",
+      corridor: "Gurugram",
       corridorSlug: "golf-course-road",
       priceDisplay:
         raw.startingPrice === "On Request"
@@ -657,7 +657,7 @@ export const PROPERTIES: PropertyItem[] = (rawPropertiesJson as RawPropertyJson[
           : `${raw.startingPrice} / mo`,
       layouts: raw.category === "Residential" ? "3BHK & 4BHK" : "Grade-A Suites",
       areaRange: raw.cardSpecs?.area || "Custom Floor Plates",
-      estateSummary: "Verified Gurgaon Asset",
+      estateSummary: "Verified Gurugram Asset",
       shortDescription: raw.address,
       mapLandmarkNote: raw.address,
     };
@@ -674,13 +674,13 @@ export const PROPERTIES: PropertyItem[] = (rawPropertiesJson as RawPropertyJson[
       const webpFileName = rawFileName.replace(/\.(jpe?g|png)$/i, ".webp");
       return {
         src: `/images/properties/${raw.slug}/${webpFileName}`,
-        alt: `${raw.name} — Photo ${i + 1} (${raw.address})`,
+        alt: `${raw.name.replace(/\bGurgaon\b/g, "Gurugram")} — Photo ${i + 1} (${raw.address.replace(/\bGurgaon\b/g, "Gurugram")})`,
       };
     });
 
     const fallbackHero: PropertyGalleryItem = {
       src: "/images/hero-cyber-city.webp",
-      alt: `${raw.name} — ${raw.address}`,
+      alt: `${raw.name.replace(/\bGurgaon\b/g, "Gurugram")} — ${raw.address.replace(/\bGurgaon\b/g, "Gurugram")}`,
     };
 
     const specsParts = [raw.cardSpecs?.bhk, raw.cardSpecs?.area].filter(Boolean);
@@ -689,14 +689,17 @@ export const PROPERTIES: PropertyItem[] = (rawPropertiesJson as RawPropertyJson[
         ? specsParts.join(" · ")
         : enrichment.layouts;
 
+    const displayName = raw.name.replace(/\bGurgaon\b/g, "Gurugram");
+    const displayAddress = raw.address.replace(/\bGurgaon\b/g, "Gurugram");
+
     return {
       id: idx + 1,
       slug: raw.slug,
-      name: raw.name,
+      name: displayName,
       type: category,
       availability,
       availabilityLabel,
-      location: raw.address,
+      location: displayAddress,
       corridor: enrichment.corridor,
       corridorSlug: enrichment.corridorSlug,
       startingPriceInr: raw.startingPrice,
@@ -730,7 +733,7 @@ export const ALL_13_SERVICES: ServiceItem[] = [
     category: "expat",
     icon: "public",
     summary:
-      "Dedicated institutional-grade commercial and residential real estate advisory for Japanese MNCs, SMEs, and expatriates across Gurgaon and Delhi NCR.",
+      "Dedicated institutional-grade commercial and residential real estate advisory for Japanese MNCs, SMEs, and expatriates across Gurugram and Delhi NCR.",
     highlights: [
       "Office for Japanese Companies & Business Centres",
       "Apartments & Serviced Homes for Japanese Expats",
@@ -739,7 +742,7 @@ export const ALL_13_SERVICES: ServiceItem[] = [
     ],
     headings: [
       "Premier Real Estate Solutions for the Japanese Corporate, Expatriate & Business Community",
-      "Our Core Real Estate Services for Japanese Corporates & Expatriates in Gurgaon",
+      "Our Core Real Estate Services for Japanese Corporates & Expatriates in Gurugram",
       "Premium Housing: Residence, Serviced Apartments & Long-Stay Solutions",
     ],
   },
@@ -750,7 +753,7 @@ export const ALL_13_SERVICES: ServiceItem[] = [
     category: "expat",
     icon: "language",
     summary:
-      "Elite commercial workspaces and executive residential advisory for Korean enterprises, startups, and expatriate families in Gurgaon & Delhi NCR.",
+      "Elite commercial workspaces and executive residential advisory for Korean enterprises, startups, and expatriate families in Gurugram & Delhi NCR.",
     highlights: [
       "Korean Business Centre & High-Tech Workspaces",
       "Apartments & Serviced Stays for Korean Expats",
@@ -780,8 +783,8 @@ export const ALL_13_SERVICES: ServiceItem[] = [
     headings: [
       "Why Enterprise Expansion Demands a Specialized Commercial Real Estate Partner",
       "The Flexettle Framework: Built for Enterprise Growth",
-      "Comprehensive Portfolio: Office Space Leasing Gurgaon & NCR",
-      "4 Golden Rules for Choosing an Office Space on Lease in Gurgaon",
+      "Comprehensive Portfolio: Office Space Leasing Gurugram & NCR",
+      "4 Golden Rules for Choosing an Office Space on Lease in Gurugram",
       "Strategic Corridor Snapshot & Indicative Commercial Rentals",
     ],
   },
@@ -792,7 +795,7 @@ export const ALL_13_SERVICES: ServiceItem[] = [
     category: "housing",
     icon: "apartment",
     summary:
-      "Furnished apartments, executive residences, and company-leased homes for incoming leadership and multinational workforces across Gurgaon's gated communities.",
+      "Furnished apartments, executive residences, and company-leased homes for incoming leadership and multinational workforces across Gurugram's gated communities.",
     highlights: [
       "Highrise Executive Apartments & Villas",
       "Company-Leased & Fully Furnished Homes",
@@ -803,7 +806,7 @@ export const ALL_13_SERVICES: ServiceItem[] = [
       "Why Enterprise Mobility Demands a Specialized Housing Partner",
       "The Flexettle Framework: Built for Workforce Mobility",
       "Our Comprehensive Portfolio: Corporate Housing & Residential Leasing",
-      "4 Rules for Securing Corporate Housing in Gurgaon",
+      "4 Rules for Securing Corporate Housing in Gurugram",
       "Strategic Residential Corridor Snapshot & Indicative Rentals",
     ],
   },
@@ -823,8 +826,8 @@ export const ALL_13_SERVICES: ServiceItem[] = [
     ],
     headings: [
       "Just Come, Settle & Thrive: Why Modern Enterprises Pivot from Hotels",
-      "What Is a Serviced Apartment vs. Guest House at Gurgaon?",
-      "Location Strategy: Prime Residences Near Gurgaon's Corporate Hubs",
+      "What Is a Serviced Apartment vs. Guest House at Gurugram?",
+      "Location Strategy: Prime Residences Near Gurugram's Corporate Hubs",
       "What Flexettle Handles: Turnkey Hospitality Built for Speed",
     ],
   },
@@ -844,8 +847,8 @@ export const ALL_13_SERVICES: ServiceItem[] = [
     ],
     headings: [
       "Grade-A Offices, Zero CapEx: Managed Offices, Coworking & Flex Space",
-      "Managed Office vs. Coworking vs. Traditional Lease at Gurgaon",
-      "Prime Gurgaon Micro-Markets We Operate In",
+      "Managed Office vs. Coworking vs. Traditional Lease at Gurugram",
+      "Prime Gurugram Micro-Markets We Operate In",
       "The Flexettle Advantage for Enterprises",
     ],
   },
@@ -866,7 +869,7 @@ export const ALL_13_SERVICES: ServiceItem[] = [
     headings: [
       "Our Proprietary Velocity Framework & End-to-End Portfolio Management",
       "Our Wealth Management & Asset Monetization Services",
-      "Why Choose Flexettle for Real Estate Investment in Gurgaon?",
+      "Why Choose Flexettle for Real Estate Investment in Gurugram?",
     ],
   },
   {
@@ -884,8 +887,8 @@ export const ALL_13_SERVICES: ServiceItem[] = [
       "Lease Registration & Legal Advisory for NRIs",
     ],
     headings: [
-      "Property Management Services in Gurgaon: What We Handle",
-      "Tenant Management Company & Services in Gurgaon",
+      "Property Management Services in Gurugram: What We Handle",
+      "Tenant Management Company & Services in Gurugram",
       "Rental Property Management for NRI & Absentee Owners",
     ],
   },
@@ -904,9 +907,9 @@ export const ALL_13_SERVICES: ServiceItem[] = [
       "Home & Corporate Electric Appliance Rentals",
     ],
     headings: [
-      "Why Rent Furniture and Appliances Instead of Buying in Gurgaon",
+      "Why Rent Furniture and Appliances Instead of Buying in Gurugram",
       "Fully Furnished Rental Packages for Homes & Corporate Stays",
-      "Corporate Furniture Rental Solutions in Gurgaon",
+      "Corporate Furniture Rental Solutions in Gurugram",
     ],
   },
   {
@@ -925,28 +928,28 @@ export const ALL_13_SERVICES: ServiceItem[] = [
     ],
     headings: [
       "Fit-Out vs. Design, and Why the Difference Matters",
-      "What a Turnkey Office Interior Fit-Out in Gurgaon Covers",
+      "What a Turnkey Office Interior Fit-Out in Gurugram Covers",
       "Choosing an Interior Design Consultancy vs. Direct Contractor",
     ],
   },
   {
     slug: "invest-in-land-gurgaon-best-plots-to-invest-gurgaon",
-    title: "Invest in Land Gurgaon | Best Plots to Invest Gurgaon",
+    title: "Invest in Land Gurugram | Best Plots to Invest Gurugram",
     shortTitle: "Plots & Land Advisory",
     category: "investments",
     icon: "landscape",
     summary:
-      "Verified residential, commercial, and institutional land plots across Gurgaon and Sohna Road backed by clear title due diligence and transparent valuation advice.",
+      "Verified residential, commercial, and institutional land plots across Gurugram and Sohna Road backed by clear title due diligence and transparent valuation advice.",
     highlights: [
       "Verified Residential Plots & Builder Floor Plots",
       "Commercial & Institutional Land Parcels",
       "Title Verification, Zoning & Regulatory Checks",
-      "Buy & Sell Land Advisory Across Gurgaon",
+      "Buy & Sell Land Advisory Across Gurugram",
     ],
     headings: [
-      "Invest in Land Gurgaon: Verified Plots with Flexettle",
-      "Best Land to Invest Gurgaon: Top Areas to Consider",
-      "What to Check Before You Buy a Plot in Gurgaon",
+      "Invest in Land Gurugram: Verified Plots with Flexettle",
+      "Best Land to Invest Gurugram: Top Areas to Consider",
+      "What to Check Before You Buy a Plot in Gurugram",
     ],
   },
   {
@@ -956,7 +959,7 @@ export const ALL_13_SERVICES: ServiceItem[] = [
     category: "investments",
     icon: "verified",
     summary:
-      "High-yield pre-leased offices, retail shops, and bank premises in Gurgaon featuring vetted corporate tenants, long lock-in tenures, and immediate Day-1 cash flow.",
+      "High-yield pre-leased offices, retail shops, and bank premises in Gurugram featuring vetted corporate tenants, long lock-in tenures, and immediate Day-1 cash flow.",
     highlights: [
       "Pre-Leased Grade-A Offices & Retail Shops",
       "Pre-Leased Bank Branches & Institutional Assets",
@@ -964,7 +967,7 @@ export const ALL_13_SERVICES: ServiceItem[] = [
       "Lock-In Verification & Asset Guardrails",
     ],
     headings: [
-      "Why Choose Pre-Leased Real Estate in Gurgaon?",
+      "Why Choose Pre-Leased Real Estate in Gurugram?",
       "Pre-Leased Properties Investment vs. Vacant Properties",
       "Investment Guardrails & The Flexettle Edge",
     ],
@@ -984,9 +987,9 @@ export const ALL_13_SERVICES: ServiceItem[] = [
       "Dedicated Buy/Sell Advisory for Private Investors",
     ],
     headings: [
-      "Why Invest in Farms Near Gurgaon?",
-      "Where Are the Best Farms & Resorts Near Gurgaon?",
-      "What to Check Before You Buy a Farm Near Gurgaon",
+      "Why Invest in Farms Near Gurugram?",
+      "Where Are the Best Farms & Resorts Near Gurugram?",
+      "What to Check Before You Buy a Farm Near Gurugram",
     ],
   },
 ];
@@ -1017,34 +1020,34 @@ export const JAPANESE_DESK_CONTENT = {
     {
       title: "Premium Portfolio",
       description:
-        "Verified access to top-tier Grade-A commercial towers and gated executive residences across Gurgaon.",
+        "Verified access to top-tier Grade-A commercial towers and gated executive residences across Gurugram.",
     },
   ],
   commercialServices: [
     {
-      title: "Japanese Business Centre Gurgaon",
+      title: "Japanese Business Centre Gurugram",
       description:
         "Access premium, fully serviced plug-and-play offices designed to meet Japanese corporate standards—featuring high-speed internet, Japanese-style meeting rooms, bilingual reception, and administrative support.",
     },
     {
-      title: "Office Agents for Japanese Companies Gurgaon",
+      title: "Office Agents for Japanese Companies Gurugram",
       description:
         "Custom commercial space sourcing with specialized agents who manage corporate compliance, zoning audits, strict timelines, and precise workspace fit-out configurations.",
     },
   ],
   housingServices: [
     {
-      title: "Japanese Residence in Gurgaon",
+      title: "Japanese Residence in Gurugram",
       description:
         "Serene gated residential apartments and villas featuring modern amenities, 100% power backup, multi-functional bidets, deep bathtubs, water/air purifiers, and 24/7 security.",
     },
     {
-      title: "Serviced Apartment for Japanese in Gurgaon",
+      title: "Serviced Apartment for Japanese in Gurugram",
       description:
         "Move-in-ready long-stay homes close to commercial hubs, Japanese restaurants, international schools, and healthcare facilities.",
     },
     {
-      title: "Property Agents for Japanese in Gurgaon",
+      title: "Property Agents for Japanese in Gurugram",
       description:
         "Navigate the local leasing landscape with trusted advisors ensuring transparent documentation, smooth onboarding, and ongoing landlord coordination.",
     },
@@ -1077,37 +1080,37 @@ export const JAPANESE_DESK_CONTENT = {
   faqs: [
     {
       question:
-        "1. Why should our company choose a specialized Property Agent for Japanese Nationals in Gurgaon?",
+        "1. Why should our company choose a specialized Property Agent for Japanese Nationals in Gurugram?",
       answer:
-        "Navigating the Indian real estate market requires an understanding of specific corporate standards, safety expectations, and cultural preferences. As dedicated Property Agents for Japanese Nationals in Gurgaon, we handle complex lease compliance, ensure properties meet high-quality Japanese living standards, and bridge communication between Japanese tenants and Indian landlords seamlessly.",
+        "Navigating the Indian real estate market requires an understanding of specific corporate standards, safety expectations, and cultural preferences. As dedicated Property Agents for Japanese Nationals in Gurugram, we handle complex lease compliance, ensure properties meet high-quality Japanese living standards, and bridge communication between Japanese tenants and Indian landlords seamlessly.",
     },
     {
       question:
-        "2. What features are available at a Japanese Business Centre in Gurgaon?",
+        "2. What features are available at a Japanese Business Centre in Gurugram?",
       answer:
-        "A premium Japanese Business Centre in Gurgaon offers plug-and-play office solutions tailored to international corporate requirements—including dedicated high-speed internet, 100% power backup, 24/7 security, bilingual reception and administrative support, Japanese-style meeting rooms, comfortable business lounges, and complimentary green tea.",
+        "A premium Japanese Business Centre in Gurugram offers plug-and-play office solutions tailored to international corporate requirements—including dedicated high-speed internet, 100% power backup, 24/7 security, bilingual reception and administrative support, Japanese-style meeting rooms, comfortable business lounges, and complimentary green tea.",
     },
     {
       question:
-        "3. How do Office Agents for Japanese Companies Gurgaon assist with commercial setups?",
+        "3. How do Office Agents for Japanese Companies Gurugram assist with commercial setups?",
       answer:
-        "Specialized Office Agents for Japanese Companies in Gurgaon manage the entire commercial lifecycle from start to finish: rigorous compliance checks for commercial zoning and licensing, lease negotiations aligned with Japanese corporate legal frameworks, fit-out supervision meeting Japanese safety standards, and strategic mapping near major industrial hubs and expressways.",
+        "Specialized Office Agents for Japanese Companies in Gurugram manage the entire commercial lifecycle from start to finish: rigorous compliance checks for commercial zoning and licensing, lease negotiations aligned with Japanese corporate legal frameworks, fit-out supervision meeting Japanese safety standards, and strategic mapping near major industrial hubs and expressways.",
     },
     {
       question:
-        "4. Which residential areas are considered the best Japanese Residence Gurgaon options?",
+        "4. Which residential areas are considered the best Japanese Residence Gurugram options?",
       answer:
         "The most preferred Japanese Residence locations are along Golf Course Road, Golf Course Extension Road, and Sohna Road—offering 24/7 gated surveillance, immediate proximity to Japanese restaurants, supermarkets, and golf courses, uninterrupted power, clean water supply systems, and responsive maintenance teams.",
     },
     {
       question:
-        "5. What makes Housing for Japanese Expats Gurgaon distinct from standard leasing?",
+        "5. What makes Housing for Japanese Expats Gurugram distinct from standard leasing?",
       answer:
         "Premium Housing for Japanese Expats prioritizes essential structural and lifestyle features including multi-functional bidets, deep bathtubs in master bathrooms, advanced water purification systems for cooking and drinking water, and high-efficiency air purification units for optimal indoor air quality.",
     },
     {
       question:
-        "6. What are the benefits of choosing Japanese Community Housing Gurgaon?",
+        "6. What are the benefits of choosing Japanese Community Housing Gurugram?",
       answer:
         "Japanese Community Housing helps expatriate families adapt smoothly with a strong support network of fellow Japanese families, dedicated shuttle services to Japanese international schools, community celebrations of traditional festivals like Matsuri, and on-site staff familiar with basic Japanese etiquette.",
     },
@@ -1140,34 +1143,34 @@ export const KOREAN_DESK_CONTENT = {
     {
       title: "Verified Listings",
       description:
-        "100% authenticated commercial offices and gated luxury residences across Gurgaon's prime corridors.",
+        "100% authenticated commercial offices and gated luxury residences across Gurugram's prime corridors.",
     },
   ],
   commercialServices: [
     {
-      title: "Korean Business Centre in Gurgaon",
+      title: "Korean Business Centre in Gurugram",
       description:
         "Plug-and-play corporate hubs featuring institutional-grade infrastructure, advanced fiber connectivity, executive boardrooms, and seamless administrative support.",
     },
     {
-      title: "Office Agents for Korean Companies Gurgaon",
+      title: "Office Agents for Korean Companies Gurugram",
       description:
         "Dedicated commercial sourcing, fire safety & NOC compliance audits, lease negotiations, fit-out supervision, and consolidated tax-efficient corporate invoicing.",
     },
   ],
   housingServices: [
     {
-      title: "Korean Residence in Gurgaon",
+      title: "Korean Residence in Gurugram",
       description:
         "High-security luxury high-rise apartments featuring 100% power backup, multi-tier security, spacious modular kitchens for Korean appliances, and modern fitness centers.",
     },
     {
-      title: "Serviced Apartment for Koreans in Gurgaon",
+      title: "Serviced Apartment for Koreans in Gurugram",
       description:
         "Hassle-free long stays optimized for Korean expatriates with housekeeping, concierge support, and turnkey amenities.",
     },
     {
-      title: "Property Agents for Koreans in Gurgaon",
+      title: "Property Agents for Koreans in Gurugram",
       description:
         "Trusted advisors guiding transparent documentation and smooth placement near KoreaTown @ Foyer, Sector 43 Korean Church, Kim's Mart, and international schools.",
     },
@@ -1200,37 +1203,37 @@ export const KOREAN_DESK_CONTENT = {
   faqs: [
     {
       question:
-        "1. Why should corporate clients choose Flexettle as their primary Property Agents for Korean Nationals Gurgaon?",
+        "1. Why should corporate clients choose Flexettle as their primary Property Agents for Korean Nationals Gurugram?",
       answer:
         "Flexettle bridges language and cultural gaps for arriving expatriates with end-to-end relocation support—including localized home scouting, airtight lease drafting, corporate compliance checking, and swift FRRO registration assistance.",
     },
     {
       question:
-        "2. Can Flexettle help Korean corporations set up physical offices in Gurgaon?",
+        "2. Can Flexettle help Korean corporations set up physical offices in Gurugram?",
       answer:
-        "Yes. As specialized Office Agents for Korean Companies in Gurgaon, we secure strategic workspaces near major commercial hubs and the Korean Business Centre Gurgaon to keep your team connected to key corporate networks.",
+        "Yes. As specialized Office Agents for Korean Companies in Gurugram, we secure strategic workspaces near major commercial hubs and the Korean Business Centre Gurugram to keep your team connected to key corporate networks.",
     },
     {
       question:
-        "3. How does Flexettle support multinational corporations around the Korean Business Centre Gurgaon?",
+        "3. How does Flexettle support multinational corporations around the Korean Business Centre Gurugram?",
       answer:
         "We offer customized workspace solutions including fully managed offices, plug-and-play coworking setups, and independent corporate headquarters mapped near prime transit corridors to guarantee zero operational downtime.",
     },
     {
       question:
-        "4. What specialized services do you provide as Office Agents for Korean Companies Gurgaon?",
+        "4. What specialized services do you provide as Office Agents for Korean Companies Gurugram?",
       answer:
         "We act as an extension of your legal, procurement, and HR teams—sourcing off-market commercial spaces, running strict fire safety and NOC compliance audits, managing commercial zoning, and handling vendor billing via single, tax-efficient corporate invoicing.",
     },
     {
       question:
-        "5. Which premium neighborhoods are ideal for a secure Korean Residence Gurgaon?",
+        "5. Which premium neighborhoods are ideal for a secure Korean Residence Gurugram?",
       answer:
         "Modern luxury high-rises along Golf Course Road, Golf Course Extension Road, and Sohna Road offer direct connectivity to DLF Cyber City and undergo strict safety and amenities vetting prior to key handover.",
     },
     {
       question:
-        "6. What features are included in your dedicated Housing for Korean Expats Gurgaon?",
+        "6. What features are included in your dedicated Housing for Korean Expats Gurugram?",
       answer:
         "Our curated Housing for Korean Expats meets international residential standards:",
       bullets: [
@@ -1242,16 +1245,16 @@ export const KOREAN_DESK_CONTENT = {
     },
     {
       question:
-        "7. Can you help corporate families settle down inside a popular Korean Community Housing Gurgaon hub?",
+        "7. Can you help corporate families settle down inside a popular Korean Community Housing Gurugram hub?",
       answer:
-        "Yes. We proactively place families and executives in sought-after complexes such as M3M Heights (Sector 65) and Central Park—positioned near KoreaTown @ Foyer (Global Foyer Mall), the Gurgaon Korean Church (Sector 43), and expat groceries like Ichiba and Kim's Mart.",
+        "Yes. We proactively place families and executives in sought-after complexes such as M3M Heights (Sector 65) and Central Park—positioned near KoreaTown @ Foyer (Global Foyer Mall), the Gurugram Korean Church (Sector 43), and expat groceries like Ichiba and Kim's Mart.",
     },
   ] as FaqItem[],
 };
 
 export const ABOUT_CONTENT = {
   whoWeAre:
-    'Founded in 2022, FLEXETTLE: Your Hospitality + Real Estate Partner is built on a name that fuses "Flexibility" and "Settle-in," perfectly expressing our guiding spirit: "Settle + Scale with Flexibility." As a premier Corporate Real Estate Consultant in Gurgaon, we bridge the gap between business ambitions and physical workspaces with tailor-made property strategies. Our team of Corporate Property Experts in Delhi NCR provides data-driven advice for every Commercial Lease, Executive Relocation, and Investment Portfolio. Our full-lifecycle capabilities allow us to Acquire Real Estate, Transform the Infrastructure, Manage Daily Operations, and Market the Asset to convert traditional properties into high-yield, flexible managed solutions.',
+    'Founded in 2022, FLEXETTLE: Your Hospitality + Real Estate Partner is built on a name that fuses "Flexibility" and "Settle-in," perfectly expressing our guiding spirit: "Settle + Scale with Flexibility." As a premier Corporate Real Estate Consultant in Gurugram, we bridge the gap between business ambitions and physical workspaces with tailor-made property strategies. Our team of Corporate Property Experts in Delhi NCR provides data-driven advice for every Commercial Lease, Executive Relocation, and Investment Portfolio. Our full-lifecycle capabilities allow us to Acquire Real Estate, Transform the Infrastructure, Manage Daily Operations, and Market the Asset to convert traditional properties into high-yield, flexible managed solutions.',
   whoWeArePillars: [
     {
       title: "Empathic",
@@ -1267,7 +1270,7 @@ export const ABOUT_CONTENT = {
     },
   ],
   whatWeDoIntro:
-    "Whether you are a scaling startup, enterprise, or institutional investor, we act as your trusted Real Estate Advisor in Gurgaon—simplifying Commercial Property Acquisition, Leasing, and Portfolio Management.",
+    "Whether you are a scaling startup, enterprise, or institutional investor, we act as your trusted Real Estate Advisor in Gurugram—simplifying Commercial Property Acquisition, Leasing, and Portfolio Management.",
   whatWeDoItems: [
     {
       title: "Office Space Leasing",
@@ -1285,7 +1288,7 @@ export const ABOUT_CONTENT = {
   whatWeDoValues:
     "Guided by Continuous Innovation and Unwavering Commitment, we redefine Real Estate Advisory by delivering Enterprise Leasing, Corporate Housing, Asset Investments, and Monetization for everyone from freelancers to Fortune 500 MNCs.",
   whyChooseIntro:
-    "The Gurgaon commercial market moves fast. Businesses need strategic advisors who look beyond immediate transactions. Flexettle stands out through our client-centric methodology:",
+    "The Gurugram commercial market moves fast. Businesses need strategic advisors who look beyond immediate transactions. Flexettle stands out through our client-centric methodology:",
   whyChooseItems: [
     {
       icon: "analytics",
@@ -1310,28 +1313,28 @@ export const ABOUT_CONTENT = {
   ],
   howWeCanHelp: [
     {
-      title: "Book a Property Consultation Gurgaon",
+      title: "Book a Property Consultation Gurugram",
       description: "Schedule a strategic session aligning commercial or residential goals with verified market opportunities.",
     },
     {
-      title: "Talk to a Property Consultant Gurgaon",
+      title: "Talk to a Property Consultant Gurugram",
       description: "Connect directly with a local specialist for immediate market trends, rental benchmarks, and high-yield corridors.",
     },
     {
-      title: "Buy & Sell Property Services in Gurgaon",
+      title: "Buy & Sell Property Services in Gurugram",
       description: "Navigate institutional transactions with verified listings, legal due diligence, and accurate market valuations.",
     },
     {
-      title: "Lease & Rent Property Services in Gurgaon",
+      title: "Lease & Rent Property Services in Gurugram",
       description: "Secure Grade-A corporate offices or luxury executive residences tailored to MNC teams and families.",
     },
     {
-      title: "Get a Real Estate Quote Gurgaon",
+      title: "Get a Real Estate Quote Gurugram",
       description: "Receive transparent financial breakdowns, competitive project comparisons, and investment yield estimates.",
     },
     {
-      title: "Schedule a Site Visit Gurgaon",
-      description: "Arrange guided executive tours of Gurgaon's top commercial towers and gated residential estates.",
+      title: "Schedule a Site Visit Gurugram",
+      description: "Arrange guided executive tours of Gurugram's top commercial towers and gated residential estates.",
     },
   ],
 };
@@ -1349,10 +1352,10 @@ export const BLOGS: BlogSummary[] = [
   },
   {
     slug: "premium-office-space-lease-gurgaon-mg-golf-course-extension",
-    title: "Premium Office Space Lease Gurgaon MG Golf Course Extension",
-    category: "Gurgaon Real Estates",
+    title: "Premium Office Space Lease Gurugram MG Golf Course Extension",
+    category: "Gurugram Real Estates",
     excerpt:
-      "Explore Grade-A office space on lease in Gurgaon across MG Road, Golf Course Road, and Golf Course Extension corridors.",
+      "Explore Grade-A office space on lease in Gurugram across MG Road, Golf Course Road, and Golf Course Extension corridors.",
     readTime: "6 min read",
   },
   {
@@ -1365,23 +1368,23 @@ export const BLOGS: BlogSummary[] = [
   },
   {
     slug: "right-location-for-corporate-office-hubs-across-gurgaon",
-    title: "Right Location for Corporate Office Hubs across Gurgaon",
-    category: "Gurgaon Real Estates",
+    title: "Right Location for Corporate Office Hubs across Gurugram",
+    category: "Gurugram Real Estates",
     excerpt:
       "Comparing DLF Cyber City, Golf Course Road, Sector 44, MG Road, and Udyog Vihar for transit, talent access, and rental efficiency.",
     readTime: "7 min read",
   },
   {
     slug: "managed-office-vs-traditional-lease-for-business-in-gurgaon",
-    title: "Managed Office vs Traditional Lease for Business in Gurgaon",
+    title: "Managed Office vs Traditional Lease for Business in Gurugram",
     category: "Commercial Properties",
     excerpt:
-      "A CFO-ready comparison of lock-in periods, capital expenditure, fit-out timelines, and operational agility across Gurgaon hubs.",
+      "A CFO-ready comparison of lock-in periods, capital expenditure, fit-out timelines, and operational agility across Gurugram hubs.",
     readTime: "6 min read",
   },
   {
     slug: "checklist-for-large-corporate-office-space-leasing-gurgaon",
-    title: "Checklist for Large Corporate Office Space Leasing Gurgaon",
+    title: "Checklist for Large Corporate Office Space Leasing Gurugram",
     category: "MNC's and Corporates",
     excerpt:
       "Essential zoning, fire NOC, power backup, CAM transparency, and expansion right clauses for enterprise floors above 10,000 sq. ft.",
@@ -1389,15 +1392,15 @@ export const BLOGS: BlogSummary[] = [
   },
   {
     slug: "the-rise-of-flexible-workspaces-coworking-managed-offices-gurgaon",
-    title: "The Rise of Flexible Workspaces: Coworking & Managed Offices Gurgaon",
+    title: "The Rise of Flexible Workspaces: Coworking & Managed Offices Gurugram",
     category: "Property Monetization",
     excerpt:
-      "Discover why Fortune 500s and GCCs are choosing Coworking and Managed Offices in Gurgaon over traditional 9-year bare-shell leases.",
+      "Discover why Fortune 500s and GCCs are choosing Coworking and Managed Offices in Gurugram over traditional 9-year bare-shell leases.",
     readTime: "5 min read",
   },
   {
     slug: "gurgaon-office-leasing-market-growth-opportunities-emerging-hubs",
-    title: "Gurgaon Office Leasing Market: Growth Opportunities & Emerging Hubs",
+    title: "Gurugram Office Leasing Market: Growth Opportunities & Emerging Hubs",
     category: "Real Estate Investments",
     excerpt:
       "Tracking institutional absorption trends across Golf Course Extension, SPR, and Cyber City through 2026.",
@@ -1413,7 +1416,7 @@ export const BLOGS: BlogSummary[] = [
   },
   {
     slug: "lease-space-coworking-centre-gurgaon",
-    title: "Lease Space for a Coworking or Business Centre in Gurgaon",
+    title: "Lease Space for a Coworking or Business Centre in Gurugram",
     category: "Property Monetization",
     excerpt:
       "How property owners unlock higher yields by transforming idle commercial floors into managed coworking and business centres.",

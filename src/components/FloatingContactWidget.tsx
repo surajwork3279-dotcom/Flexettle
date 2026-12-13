@@ -51,7 +51,6 @@ export function FloatingContactWidget() {
     }
   };
 
-  // Cleanup timer on unmount, Escape key, or route change
   useEffect(() => {
     return () => clearTimer();
   }, [clearTimer]);
@@ -94,7 +93,7 @@ export function FloatingContactWidget() {
       onMouseLeave={() => {
         if (open) startAutoCollapse();
       }}
-      className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3"
+      className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3"
     >
       {/* Expanded Stacked Child Action Buttons */}
       <div
@@ -104,7 +103,7 @@ export function FloatingContactWidget() {
           open ? "pointer-events-auto" : "pointer-events-none"
         }`}
       >
-        {/* Child 1: WhatsApp (50ms stagger on open, immediate on close) */}
+        {/* Child 1: WhatsApp */}
         <a
           href={WHATSAPP_HREF}
           target="_blank"
@@ -118,10 +117,10 @@ export function FloatingContactWidget() {
               : "opacity-0 translate-y-3 scale-90 delay-0 pointer-events-none"
           }`}
         >
-          <span className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md shadow-sm group-hover:border-light-primary transition-colors duration-state-change">
+          <span className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md shadow-ambient group-hover:border-[#25D366] transition-colors duration-state-change">
             WhatsApp
           </span>
-          <span className="w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant group-hover:border-light-primary shadow-sm flex items-center justify-center text-[#25D366] transition-colors duration-state-change">
+          <span className="w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant group-hover:border-[#25D366] shadow-ambient flex items-center justify-center text-[#25D366] transition-colors duration-state-change">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 32 32"
@@ -133,7 +132,7 @@ export function FloatingContactWidget() {
           </span>
         </a>
 
-        {/* Child 2: Phone Call (immediate on open, 50ms stagger on close) */}
+        {/* Child 2: Phone Call */}
         <a
           href={TEL_HREF}
           tabIndex={open ? 0 : -1}
@@ -145,10 +144,10 @@ export function FloatingContactWidget() {
               : "opacity-0 translate-y-3 scale-90 delay-[50ms] pointer-events-none"
           }`}
         >
-          <span className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md shadow-sm group-hover:border-light-primary transition-colors duration-state-change">
+          <span className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md shadow-ambient group-hover:border-light-primary transition-colors duration-state-change">
             Call Us
           </span>
-          <span className="w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant group-hover:border-light-primary shadow-sm flex items-center justify-center text-light-primary transition-colors duration-state-change">
+          <span className="w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant group-hover:border-light-primary shadow-ambient flex items-center justify-center text-light-primary transition-colors duration-state-change">
             <span
               className="material-symbols-outlined text-[22px]"
               aria-hidden="true"
@@ -159,17 +158,17 @@ export function FloatingContactWidget() {
         </a>
       </div>
 
-      {/* Primary Trigger FAB (3-Dots -> Close) */}
+      {/* Primary Trigger FAB */}
       <button
         type="button"
         onClick={toggleOpen}
         aria-label="Contact options"
         aria-expanded={open}
         aria-controls="floating-contact-actions"
-        className="w-14 h-14 rounded-full bg-light-primary hover:bg-light-primary-hover text-light-on-primary shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary flex items-center justify-center transition-colors duration-state-change ease-state-change"
+        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-light-primary hover:bg-light-primary-hover text-light-on-primary shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary flex items-center justify-center transition-colors duration-state-change ease-state-change"
       >
         <span
-          className={`material-symbols-outlined text-[26px] transition-transform duration-state-change ease-state-change ${
+          className={`material-symbols-outlined text-[24px] transition-transform duration-state-change ease-state-change ${
             open ? "rotate-90" : "rotate-0"
           }`}
           aria-hidden="true"

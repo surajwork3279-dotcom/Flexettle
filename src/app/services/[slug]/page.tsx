@@ -23,7 +23,7 @@ export async function generateMetadata({
   const service = getServiceBySlug(slug);
   if (!service) return { title: "Service Not Found | Flexettle" };
   return {
-    title: `${service.title} | Flexettle Gurgaon`,
+    title: `${service.title} | Flexettle Gurugram`,
     description: service.summary,
   };
 }
@@ -34,11 +34,11 @@ function ExpatDeskPage({ desk }: { desk: "japanese" | "korean" }) {
   const heroImage = isJapanese
     ? {
         src: "/images/japan-desk-apartment.webp",
-        alt: "Minimalist executive serviced apartment tailored for Japanese expatriates in Gurgaon",
+        alt: "Minimalist executive serviced apartment tailored for Japanese expatriates in Gurugram",
       }
     : {
         src: "/images/korea-desk-workspace.webp",
-        alt: "Executive corporate workspace tailored for Korean multinational teams in Gurgaon",
+        alt: "Executive corporate workspace tailored for Korean multinational teams in Gurugram",
       };
   const nativeGreeting = isJapanese
     ? JAPANESE_DESK_CONTENT.greetingJp
@@ -51,7 +51,7 @@ function ExpatDeskPage({ desk }: { desk: "japanese" | "korean" }) {
     <main id="top" className="flex-1">
       {/* Hero */}
       <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm lg:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-7 flex flex-col gap-gutter-md">
             <Link
               href="/services"
@@ -85,33 +85,29 @@ function ExpatDeskPage({ desk }: { desk: "japanese" | "korean" }) {
             <div className="flex flex-wrap items-center gap-gutter-md pt-2">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover transition-colors duration-state-change"
+                className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change"
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   videocam
                 </span>
-                <span className="font-label text-label-lg">
-                  Book Desk Consultation
-                </span>
+                <span>Book Desk Consultation</span>
               </a>
               <a
                 href={SITE_INFO.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface text-light-primary border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change"
+                className="inline-flex items-center justify-center gap-2 rounded bg-light-surface hover:bg-light-primary-container text-light-primary border border-light-primary px-6 py-3 min-h-11 font-label text-label-lg tabular-nums transition-colors duration-state-change ease-state-change"
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   call
                 </span>
-                <span className="font-label text-label-lg tabular-nums">
-                  WhatsApp {SITE_INFO.phoneDisplay}
-                </span>
+                <span>WhatsApp {SITE_INFO.phoneDisplay}</span>
               </a>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="border border-light-outline-variant rounded-xl overflow-hidden bg-light-surface">
+            <div className="border border-light-outline-variant rounded-lg overflow-hidden bg-light-surface">
               <img
                 src={heroImage.src}
                 alt={heroImage.alt}
@@ -122,7 +118,7 @@ function ExpatDeskPage({ desk }: { desk: "japanese" | "korean" }) {
                   {content.title}
                 </span>
                 <span className="font-label text-label-sm text-light-primary uppercase">
-                  Gurgaon · Delhi NCR
+                  Gurugram · Delhi NCR
                 </span>
               </div>
             </div>
@@ -132,8 +128,8 @@ function ExpatDeskPage({ desk }: { desk: "japanese" | "korean" }) {
 
       {/* Bilingual Native Greeting & Why Choose */}
       <section className="bg-light-surface-container-low border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm flex flex-col gap-gutter-xl">
-          <div className="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-gutter-xl">
+          <div className="bg-light-surface border border-light-outline-variant rounded-lg p-6 lg:p-8 flex flex-col gap-gutter-md">
             <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
               {isJapanese
                 ? "日系企業・駐在員の皆様へ"
@@ -174,7 +170,7 @@ function ExpatDeskPage({ desk }: { desk: "japanese" | "korean" }) {
 
       {/* Commercial & Residential Solutions */}
       <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm lg:py-section-lg grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
           <div className="flex flex-col gap-gutter-md">
             <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
               Commercial &amp; Corporate Spaces
@@ -200,7 +196,7 @@ function ExpatDeskPage({ desk }: { desk: "japanese" | "korean" }) {
 
             <div className="pt-gutter-sm flex flex-col gap-gutter-sm">
               <span className="font-label text-label-md text-light-on-surface uppercase tracking-wider">
-                Office Space Solutions @ Gurgaon
+                Office Space Solutions @ Gurugram
               </span>
               <div className="flex flex-wrap gap-2">
                 {content.officeHubs.map((hub) => (
@@ -244,7 +240,7 @@ function ExpatDeskPage({ desk }: { desk: "japanese" | "korean" }) {
 
             <div className="pt-gutter-sm flex flex-col gap-gutter-sm">
               <span className="font-label text-label-md text-light-on-surface uppercase tracking-wider">
-                Living Space Solutions @ Gurgaon
+                Living Space Solutions @ Gurugram
               </span>
               <div className="flex flex-wrap gap-2">
                 {content.livingHubs.map((hub) => (
@@ -267,7 +263,7 @@ function ExpatDeskPage({ desk }: { desk: "japanese" | "korean" }) {
 
       {/* Bilingual Scope & Mission */}
       <section className="bg-light-surface-container-low border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
           <div className="lg:col-span-5 flex flex-col gap-gutter-sm">
             <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
               Full Advisory Scope
@@ -279,7 +275,7 @@ function ExpatDeskPage({ desk }: { desk: "japanese" | "korean" }) {
               {content.mission}
             </p>
           </div>
-          <div className="lg:col-span-7 bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg">
+          <div className="lg:col-span-7 bg-light-surface border border-light-outline-variant rounded-lg p-6">
             <ul className="flex flex-col gap-3">
               {content.bilingualScope.map((item) => (
                 <li
@@ -304,7 +300,7 @@ function ExpatDeskPage({ desk }: { desk: "japanese" | "korean" }) {
 
       {/* FAQs */}
       <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-lg">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-1 max-w-2xl">
             <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
               Frequently Asked Questions
@@ -380,7 +376,7 @@ export default async function ServiceDetailPage({
   return (
     <main id="top" className="flex-1">
       <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-lg">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-lg">
           <Link
             href="/services"
             className="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:text-light-primary-hover w-fit"
@@ -392,8 +388,8 @@ export default async function ServiceDetailPage({
           </Link>
 
           <div className="flex flex-col gap-gutter-sm max-w-3xl">
-            <div className="w-11 h-11 rounded bg-light-primary-container text-light-primary flex items-center justify-center">
-              <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
+            <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
                 {service.icon}
               </span>
             </div>
@@ -408,7 +404,7 @@ export default async function ServiceDetailPage({
           <div className="flex flex-wrap items-center gap-gutter-md">
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover font-label text-label-lg transition-colors duration-state-change"
+              className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change"
             >
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                 videocam
@@ -417,7 +413,7 @@ export default async function ServiceDetailPage({
             </a>
             <Link
               href="/properties"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-surface text-light-primary border border-light-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change"
+              className="inline-flex items-center justify-center gap-2 rounded bg-light-surface hover:bg-light-primary-container text-light-primary border border-light-primary px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change"
             >
               <span>Browse Verified Properties</span>
             </Link>
@@ -426,8 +422,8 @@ export default async function ServiceDetailPage({
       </section>
 
       <section className="bg-light-surface-container-low border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
-          <div className="lg:col-span-6 bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div className="lg:col-span-6 bg-light-surface border border-light-outline-variant rounded-lg p-6 flex flex-col gap-gutter-md">
             <h2 className="font-headline text-headline-sm text-light-on-surface">
               Key Capabilities &amp; Deliverables
             </h2>
@@ -448,7 +444,7 @@ export default async function ServiceDetailPage({
             </ul>
           </div>
 
-          <div className="lg:col-span-6 bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div className="lg:col-span-6 bg-light-surface border border-light-outline-variant rounded-lg p-6 flex flex-col gap-gutter-md">
             <h2 className="font-headline text-headline-sm text-light-on-surface">
               Advisory Framework &amp; Coverage
             </h2>
@@ -462,7 +458,7 @@ export default async function ServiceDetailPage({
                     className="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0"
                     aria-hidden="true"
                   >
-                    chevron_right
+                    verified
                   </span>
                   <span className="font-body text-body-sm text-light-on-surface-variant">
                     {h}
@@ -475,7 +471,7 @@ export default async function ServiceDetailPage({
       </section>
 
       <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm flex flex-col gap-gutter-md">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-gutter-md">
           <h2 className="font-headline text-headline-sm text-light-on-surface">
             Related Advisory Services
           </h2>

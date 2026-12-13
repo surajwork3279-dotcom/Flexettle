@@ -76,6 +76,9 @@ const config: Config = {
         "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.3px", fontWeight: "600" }],
         "label-sm": ["11px", { lineHeight: "16px", letterSpacing: "0.4px", fontWeight: "500" }],
       },
+      boxShadow: {
+        ambient: "0 8px 24px -8px rgba(11, 28, 48, 0.08)",
+      },
       transitionDuration: {
         "state-change": "150ms",
         "surface-enter": "240ms",

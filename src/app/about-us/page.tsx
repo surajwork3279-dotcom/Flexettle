@@ -4,9 +4,9 @@ import { ABOUT_CONTENT, SITE_INFO } from "@/data/flexettle";
 import { VideoCallBooking } from "@/components/VideoCallBooking";
 
 export const metadata: Metadata = {
-  title: "About Us — Corporate Real Estate Consultant in Gurgaon | Flexettle",
+  title: "About Us — Corporate Real Estate Consultant in Gurugram | Flexettle",
   description:
-    "Founded in 2022, Flexettle delivers institutional corporate office leasing, executive expat housing, asset monetization, and advisory across Gurgaon and Delhi NCR.",
+    "Founded in 2022, Flexettle delivers institutional corporate office leasing, executive expat housing, asset monetization, and advisory across Gurugram and Delhi NCR.",
 };
 
 export default function AboutUsPage() {
@@ -14,7 +14,7 @@ export default function AboutUsPage() {
     <main id="top" className="flex-1">
       {/* Executive Intro */}
       <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm lg:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
           <div className="lg:col-span-7 flex flex-col gap-gutter-md">
             <span
               role="status"
@@ -55,7 +55,7 @@ export default function AboutUsPage() {
 
       {/* What We Do */}
       <section className="bg-light-surface-container-low border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
           <div className="flex flex-col gap-gutter-sm max-w-3xl">
             <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
               Advisory Scope
@@ -72,7 +72,7 @@ export default function AboutUsPage() {
             {ABOUT_CONTENT.whatWeDoItems.map((item) => (
               <div
                 key={item.title}
-                className="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-2.5"
+                className="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-2.5"
               >
                 <span className="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">
                   check_circle
@@ -87,7 +87,7 @@ export default function AboutUsPage() {
             ))}
           </div>
 
-          <div className="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div className="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
             <p className="font-body text-body-md text-light-on-surface max-w-3xl">
               {ABOUT_CONTENT.whatWeDoValues}
             </p>
@@ -106,7 +106,7 @@ export default function AboutUsPage() {
 
       {/* Why Choose Us */}
       <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
           <div className="flex flex-col gap-gutter-sm max-w-3xl">
             <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
               The Flexettle Standard
@@ -144,7 +144,7 @@ export default function AboutUsPage() {
 
       {/* How We Can Help & Offices */}
       <section className="bg-light-surface-container-low border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
           <div className="flex flex-col gap-gutter-sm max-w-2xl">
             <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
               Direct Advisory Touchpoints
@@ -172,7 +172,7 @@ export default function AboutUsPage() {
 
           {/* Offices & Direct Contact */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg pt-gutter-md">
-            <div className="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-2">
+            <div className="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-2">
               <span className="font-label text-label-md text-light-primary uppercase">
                 Corporate Office
               </span>
@@ -192,7 +192,7 @@ export default function AboutUsPage() {
               </a>
             </div>
 
-            <div className="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-2">
+            <div className="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-2">
               <span className="font-label text-label-md text-light-primary uppercase">
                 Registered Office
               </span>
@@ -215,7 +215,7 @@ export default function AboutUsPage() {
               </a>
             </div>
 
-            <div className="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-3">
+            <div className="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-3">
               <span className="font-label text-label-md text-light-primary uppercase">
                 Direct Advisory &amp; Socials
               </span>

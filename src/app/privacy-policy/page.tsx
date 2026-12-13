@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
   return (
     <main id="top" className="flex-1 bg-light-surface">
       <section className="border-b border-light-outline-variant">
-        <div className="max-w-4xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm flex flex-col gap-3">
+        <div className="max-w-4xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-3">
           <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
             {SITE_INFO.legalEntity}
           </span>
@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
         </div>
       </section>
 
-      <section className="max-w-4xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm flex flex-col gap-8">
+      <section className="max-w-4xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-8">
         <div className="flex flex-col gap-2">
           <h2 className="font-headline text-headline-sm text-light-on-surface">
             1. Information We Collect

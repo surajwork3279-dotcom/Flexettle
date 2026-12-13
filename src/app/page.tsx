@@ -19,7 +19,7 @@ export default async function HomePage() {
     <main id="top" className="flex-1">
       {/* Executive Hero Section */}
       <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm lg:py-section-lg">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
             <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
               <div className="flex items-center gap-gutter-sm">
@@ -28,7 +28,7 @@ export default async function HomePage() {
                   className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container"
                 >
                   <span className="font-label text-label-md">
-                    Gurgaon &amp; Delhi NCR · Est. 2022
+                    Gurugram &amp; Delhi NCR · Est. 2022
                   </span>
                 </span>
               </div>
@@ -48,13 +48,13 @@ export default async function HomePage() {
                   Korean
                 </strong>{" "}
                 corporate teams for Grade-A workspaces and executive residences
-                across Gurgaon.
+                across Gurugram.
               </p>
 
               <div className="flex flex-wrap items-center gap-gutter-md pt-2">
                 <a
                   href="#expat-desks"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change"
+                  className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
                 >
                   <span
                     className="material-symbols-outlined text-[18px]"
@@ -62,18 +62,14 @@ export default async function HomePage() {
                   >
                     public
                   </span>
-                  <span className="font-label text-label-lg">
-                    Explore Japan &amp; Korea Desks
-                  </span>
+                  <span>Explore Japan &amp; Korea Desks</span>
                 </a>
 
                 <a
                   href="#properties"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface text-light-primary border border-light-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change"
+                  className="inline-flex items-center justify-center gap-2 rounded bg-light-surface hover:bg-light-primary-container text-light-primary border border-light-primary px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
                 >
-                  <span className="font-label text-label-lg">
-                    View Verified Properties
-                  </span>
+                  <span>View Verified Properties</span>
                 </a>
               </div>
 
@@ -119,7 +115,7 @@ export default async function HomePage() {
       {/* Full Corporate Services Directory */}
       <ServicesDirectorySection />
 
-      {/* Featured Properties & Gurgaon Corridors */}
+      {/* Featured Properties & Gurugram Corridors */}
       <FeaturedPropertiesSection
         properties={properties}
         corridors={corridors}

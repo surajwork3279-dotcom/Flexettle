@@ -48,14 +48,14 @@ export function PropertiesCatalog({
     <main id="top" className="flex-1">
       {/* Page Hero */}
       <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm flex flex-col gap-gutter-md">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-gutter-md">
           <div className="flex items-center gap-gutter-sm">
             <span
               role="status"
               className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container"
             >
               <span className="font-label text-label-md tabular-nums">
-                {properties.length} Verified Gurgaon Listings
+                {properties.length} Verified Gurugram Listings
               </span>
             </span>
           </div>
@@ -90,9 +90,9 @@ export function PropertiesCatalog({
 
       {/* Filter Bar & Grid */}
       <section className="bg-light-surface-container-low border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm flex flex-col gap-gutter-xl">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-gutter-xl">
           {/* Controls */}
-          <div className="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div className="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
             <div className="flex flex-wrap items-center justify-between gap-gutter-md">
               {/* Availability Filter */}
               <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Availability filter">
@@ -193,7 +193,7 @@ export function PropertiesCatalog({
             <span className="font-body text-body-md text-light-on-surface-variant tabular-nums">
               Showing <strong className="text-light-on-surface">{filtered.length}</strong>{" "}
               {filtered.length === 1 ? "property" : "properties"}
-              {activeCorridorObj ? ` in ${activeCorridorObj.name}` : " across Gurgaon"}
+              {activeCorridorObj ? ` in ${activeCorridorObj.name}` : " across Gurugram"}
             </span>
             {(availability !== "all" || category !== "all" || corridor !== "all") && (
               <button
@@ -216,7 +216,7 @@ export function PropertiesCatalog({
               {filtered.map((property) => (
                 <article
                   key={property.slug}
-                  className="bg-light-surface border border-light-outline-variant hover:border-light-primary rounded-xl overflow-hidden flex flex-col justify-between transition-colors duration-state-change"
+                  className="bg-light-surface border border-light-outline-variant hover:border-light-primary rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change"
                 >
                   <div>
                     <Link href={`/properties/${property.slug}`} className="block">
@@ -282,7 +282,7 @@ export function PropertiesCatalog({
               ))}
             </div>
           ) : (
-            <div className="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+            <div className="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
               <div className="w-12 h-12 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center">
                 <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
                   location_searching
@@ -294,7 +294,7 @@ export function PropertiesCatalog({
                 </h2>
                 <p className="font-body text-body-md text-light-on-surface-variant">
                   {activeCorridorObj
-                    ? `${activeCorridorObj.name} currently has private off-market commercial and residential mandates managed directly by our Gurgaon advisory desk.`
+                    ? `${activeCorridorObj.name} currently has private off-market commercial and residential mandates managed directly by our Gurugram advisory desk.`
                     : "No properties match the selected filter combination."}
                 </p>
               </div>

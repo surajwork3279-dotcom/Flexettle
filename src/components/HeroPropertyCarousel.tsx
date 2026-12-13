@@ -41,7 +41,7 @@ export function HeroPropertyCarousel({
 
   return (
     <div
-      className="bg-light-surface border border-light-outline-variant rounded-xl overflow-hidden"
+      className="bg-light-surface border border-light-outline-variant rounded-lg overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >

@@ -31,7 +31,7 @@ export interface BlogPost {
 
 export const BLOG_CATEGORIES = [
   "Commercial Properties",
-  "Gurgaon Real Estates",
+  "Gurugram Real Estates",
   "MNC's and Corporates",
   "Property Monetization",
   "Real Estate Investments",
@@ -81,4 +81,40 @@ export function slugify(input: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 96);
+}
+
+const MONTHS_SHORT = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+] as const;
+
+export function formatDisplayDate(dateStr?: string | null): string {
+  if (!dateStr) return "";
+  const match = dateStr.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (match) {
+    const year = match[1];
+    const monthIdx = Number(match[2]) - 1;
+    const day = match[3];
+    if (monthIdx >= 0 && monthIdx < 12) {
+      return `${day} ${MONTHS_SHORT[monthIdx]} ${year}`;
+    }
+  }
+  const parsed = new Date(dateStr);
+  if (!Number.isNaN(parsed.getTime())) {
+    const day = String(parsed.getUTCDate()).padStart(2, "0");
+    const month = MONTHS_SHORT[parsed.getUTCMonth()];
+    const year = parsed.getUTCFullYear();
+    return `${day} ${month} ${year}`;
+  }
+  return dateStr;
 }

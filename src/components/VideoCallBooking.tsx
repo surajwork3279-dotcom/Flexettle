@@ -58,8 +58,8 @@ export function VideoCallBooking({ id = "contact" }: { id?: string }) {
 
   return (
     <section id={id} className="bg-light-surface">
-      <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm lg:py-section-lg">
-        <div className="border border-light-outline-variant rounded-xl p-gutter-xl lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg">
+        <div className="border border-light-outline-variant rounded-lg p-gutter-xl lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
           <div className="lg:col-span-5 flex flex-col gap-gutter-sm">
             <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
               15-Minute Advisory Video Call
@@ -145,7 +145,7 @@ export function VideoCallBooking({ id = "contact" }: { id?: string }) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change"
+                  className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary disabled:opacity-60 px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
                 >
                   <span
                     className="material-symbols-outlined text-[18px]"
@@ -153,7 +153,7 @@ export function VideoCallBooking({ id = "contact" }: { id?: string }) {
                   >
                     calendar_today
                   </span>
-                  <span className="font-label text-label-lg">
+                  <span>
                     {submitting
                       ? "Submitting Request..."
                       : "Book 15-Minute Video Call"}

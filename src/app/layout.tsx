@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, Red_Hat_Text, Source_Code_Pro } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { FloatingContactWidget } from "@/components/FloatingContactWidget";
+import { SiteChrome } from "@/components/SiteChrome";
 import { CurrencyProvider } from "@/components/CurrencyContext";
 import { getDailyFxRates } from "@/lib/fxRates";
 
@@ -23,7 +21,7 @@ const instrumentSans = Instrument_Sans({
 
 const sourceCodePro = Source_Code_Pro({
   subsets: ["latin"],
-  weight: ["500"],
+  weight: ["500", "600"],
   variable: "--font-source-code-pro",
   display: "swap",
 });
@@ -31,7 +29,7 @@ const sourceCodePro = Source_Code_Pro({
 export const metadata: Metadata = {
   title: "Flexettle — Corporate Real Estate & Japanese / Korean Expat Advisory",
   description:
-    "Looking for Corporate Real Estate Services in Gurgaon? Explore premium Grade-A Corporate Workspaces, Executive Residences, and Dedicated Japanese & Korean Expat Advisory across Delhi NCR.",
+    "Looking for Corporate Real Estate Services in Gurugram? Explore premium Grade-A Corporate Workspaces, Executive Residences, and Dedicated Japanese & Korean Expat Advisory across Delhi NCR.",
 };
 
 export default async function RootLayout({
@@ -49,16 +47,13 @@ export default async function RootLayout({
     >
       <head>
         <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+      <body className="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col selection:bg-light-primary-container selection:text-light-on-primary-container">
         <CurrencyProvider initialFx={initialFx}>
-          <Header />
-          {children}
-          <Footer />
-          <FloatingContactWidget />
+          <SiteChrome>{children}</SiteChrome>
         </CurrencyProvider>
       </body>
     </html>

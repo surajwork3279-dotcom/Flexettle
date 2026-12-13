@@ -3,9 +3,9 @@ import { ABOUT_CONTENT, SITE_INFO } from "@/data/flexettle";
 import { VideoCallBooking } from "@/components/VideoCallBooking";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Real Estate Consultant in Gurgaon | Flexettle",
+  title: "Contact Us — Real Estate Consultant in Gurugram | Flexettle",
   description:
-    "Connect with Flexettle (Gangaur Realtech and Relocations Pvt Ltd) in Gurgaon for corporate office leasing, executive expat residences, and real estate investment advisory.",
+    "Connect with Flexettle (Gangaur Realtech and Relocations Pvt Ltd) in Gurugram for corporate office leasing, executive expat residences, and real estate investment advisory.",
 };
 
 export default function ContactPage() {
@@ -13,16 +13,16 @@ export default function ContactPage() {
     <main id="top" className="flex-1">
       {/* Header Band */}
       <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm flex flex-col gap-gutter-sm">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-gutter-sm">
           <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
-            {SITE_INFO.legalEntity} · Gurgaon, Delhi NCR
+            {SITE_INFO.legalEntity} · Gurugram, Delhi NCR
           </span>
           <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
             Contact Our Corporate Real Estate Desk
           </h1>
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-3xl text-pretty">
             Whether you are securing Grade-A workspaces, relocating Japanese or
-            Korean executives, or monetizing commercial real estate in Gurgaon,
+            Korean executives, or monetizing commercial real estate in Gurugram,
             our advisory team responds within 24 business hours.
           </p>
         </div>
@@ -33,9 +33,9 @@ export default function ContactPage() {
 
       {/* Offices & Direct Channels */}
       <section className="bg-light-surface-container-low border-t border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm flex flex-col gap-gutter-xl">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-gutter-xl">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
-            <div className="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-2">
+            <div className="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-2">
               <span className="font-label text-label-md text-light-primary uppercase">
                 Corporate Office
               </span>
@@ -58,7 +58,7 @@ export default function ContactPage() {
               </a>
             </div>
 
-            <div className="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-2">
+            <div className="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-2">
               <span className="font-label text-label-md text-light-primary uppercase">
                 Registered Office
               </span>
@@ -81,7 +81,7 @@ export default function ContactPage() {
               </a>
             </div>
 
-            <div className="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-3">
+            <div className="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-3">
               <span className="font-label text-label-md text-light-primary uppercase">
                 Direct Advisory &amp; Socials
               </span>

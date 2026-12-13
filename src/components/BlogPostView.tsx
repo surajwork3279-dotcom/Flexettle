@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { BlogPost } from "@/lib/cmsTypes";
+import { formatDisplayDate, type BlogPost } from "@/lib/cmsTypes";
 import { VideoCallBooking } from "@/components/VideoCallBooking";
 
 export function BlogPostView({
@@ -12,7 +12,7 @@ export function BlogPostView({
   return (
     <article className="flex-1">
       <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-5xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-md">
+        <div className="max-w-5xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-md">
           {!isPreview && (
             <Link
               href="/blogs"
@@ -24,12 +24,12 @@ export function BlogPostView({
               >
                 arrow_back
               </span>
-              <span>Back to All Blogs</span>
+              <span>Back to Flexettle Journal</span>
             </Link>
           )}
 
           <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">
               {post.category}
             </span>
             {post.readTime && (
@@ -38,8 +38,8 @@ export function BlogPostView({
               </span>
             )}
             {post.publishDate && (
-              <span className="font-label text-label-sm text-light-on-surface-variant tabular-nums">
-                {post.publishDate}
+              <span className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                {formatDisplayDate(post.publishDate)}
               </span>
             )}
             {post.author && (
@@ -60,7 +60,7 @@ export function BlogPostView({
           )}
 
           {post.coverImage && (
-            <div className="mt-2 border border-light-outline-variant rounded-xl overflow-hidden bg-light-surface-container-low">
+            <div className="mt-2 border border-light-outline-variant rounded-lg overflow-hidden bg-light-surface-container-low">
               <img
                 src={post.coverImage}
                 alt={post.title}
@@ -74,7 +74,7 @@ export function BlogPostView({
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant"
+                  className="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface-variant"
                 >
                   {tag}
                 </span>
@@ -86,7 +86,7 @@ export function BlogPostView({
 
       {/* Main Rich Content */}
       <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-5xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm">
+        <div className="max-w-5xl mx-auto px-5 md:px-page-margin py-section-sm">
           <div
             className="blog-prose"
             dangerouslySetInnerHTML={{ __html: post.contentHtml }}
@@ -97,12 +97,12 @@ export function BlogPostView({
       {/* Optional Comparison Table */}
       {post.comparisonRows && post.comparisonRows.length > 0 && (
         <section className="bg-light-surface-container-low border-b border-light-outline-variant">
-          <div className="max-w-5xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm flex flex-col gap-gutter-lg">
+          <div className="max-w-5xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-gutter-lg">
             <h2 className="font-headline text-headline-md text-light-on-surface">
               Side-by-Side Comparison
             </h2>
 
-            <div className="overflow-x-auto bg-light-surface border border-light-outline-variant rounded-xl">
+            <div className="overflow-x-auto bg-light-surface border border-light-outline-variant rounded-lg">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-light-outline-variant bg-light-surface-container-low">
@@ -150,7 +150,7 @@ export function BlogPostView({
       {/* Optional FAQs */}
       {post.faqs && post.faqs.length > 0 && (
         <section className="bg-light-surface border-b border-light-outline-variant">
-          <div className="max-w-5xl mx-auto px-gutter-lg lg:px-page-margin py-section-sm flex flex-col gap-gutter-md">
+          <div className="max-w-5xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-gutter-md">
             <h2 className="font-headline text-headline-md text-light-on-surface">
               Frequently Asked Questions
             </h2>
@@ -158,7 +158,7 @@ export function BlogPostView({
               {post.faqs.map((faq, idx) => (
                 <div
                   key={`${faq.question}-${idx}`}
-                  className="border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-2"
+                  className="border border-light-outline-variant rounded-md p-6 flex flex-col gap-2"
                 >
                   <h3 className="font-title text-title-md text-light-on-surface">
                     {faq.question}

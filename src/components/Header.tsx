@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { label: "Services", href: "/services" },
   { label: "Properties", href: "/properties" },
   { label: "About Us", href: "/about-us" },
+  { label: "Blogs", href: "/blogs" },
 ];
 
 export function Header() {
@@ -30,71 +31,10 @@ export function Header() {
   };
 
   return (
-    <>
-      {/* Ecosystem Top Utility Bar */}
-      <div className="bg-light-surface-container-low border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-2 flex flex-wrap items-center justify-between gap-x-gutter-lg gap-y-1">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="font-mono text-label-sm text-light-on-surface-variant tracking-wider uppercase">
-              FLEXETTLE ECOSYSTEM:
-            </span>
-            <a
-              href="https://flexespace.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-            >
-              <span>Coworking &amp; Coliving Spaces (Flexespaces)</span>
-              <span
-                className="material-symbols-outlined text-[13px]"
-                aria-hidden="true"
-              >
-                open_in_new
-              </span>
-            </a>
-            <span
-              className="hidden sm:inline text-light-outline-variant select-none"
-              aria-hidden="true"
-            >
-              |
-            </span>
-            <a
-              href="https://flexewealth.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-            >
-              <span>Portfolio Management (Flexwealth)</span>
-              <span
-                className="material-symbols-outlined text-[13px]"
-                aria-hidden="true"
-              >
-                open_in_new
-              </span>
-            </a>
-          </div>
-
-          <a
-            href={SITE_INFO.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-mono text-label-sm text-light-primary hover:text-light-primary-hover tracking-wider uppercase tabular-nums transition-colors duration-state-change shrink-0"
-          >
-            <span
-              className="material-symbols-outlined text-[14px]"
-              aria-hidden="true"
-            >
-              chat
-            </span>
-            <span>WHATSAPP: {SITE_INFO.phoneDisplay}</span>
-          </a>
-        </div>
-      </div>
-
-      <header className="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
-      <div className="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
-        <Link href="/" className="flex items-center gap-3 shrink-0">
-          <div className="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary">
+    <header className="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div className="max-w-7xl mx-auto px-5 md:px-page-margin h-20 flex items-center justify-between gap-4 lg:gap-6">
+        <Link href="/" className="flex items-center gap-3 shrink-0 min-w-0">
+          <div className="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
             <span
               className="material-symbols-outlined text-[20px]"
               aria-hidden="true"
@@ -102,11 +42,11 @@ export function Header() {
               domain
             </span>
           </div>
-          <div className="flex flex-col">
-            <span className="font-headline text-title-lg text-light-on-surface tracking-tight leading-none">
+          <div className="flex flex-col min-w-0">
+            <span className="font-headline text-title-lg font-semibold tracking-tight leading-none text-light-on-surface">
               {SITE_INFO.brandName}
             </span>
-            <span className="font-label text-label-sm text-light-on-surface-variant tracking-wider uppercase">
+            <span className="hidden sm:block font-label text-label-sm text-light-on-surface-variant tracking-wider uppercase leading-tight mt-0.5">
               {SITE_INFO.tagline}
             </span>
           </div>
@@ -114,7 +54,7 @@ export function Header() {
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-gutter-xl"
+          className="hidden lg:flex items-center gap-7 shrink-0"
         >
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.href);
@@ -125,7 +65,7 @@ export function Header() {
                 className={
                   active
                     ? "font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1"
-                    : "font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change py-1"
+                    : "font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change"
                 }
               >
                 {item.label}
@@ -134,24 +74,28 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-gutter-md shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <Link
             href={ctaHref}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change"
+            className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-3.5 sm:px-5 py-2.5 min-h-10 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
           >
-            <span className="font-label text-label-lg">
-              Schedule Consultation
-            </span>
+            <span className="sm:hidden">Consult</span>
+            <span className="hidden sm:inline">Schedule Consultation</span>
           </Link>
 
           <button
             type="button"
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              mobileOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change shrink-0"
           >
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+            <span
+              className="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+            >
               {mobileOpen ? "close" : "menu"}
             </span>
           </button>
@@ -159,10 +103,10 @@ export function Header() {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-light-outline-variant bg-light-surface">
+        <div className="lg:hidden border-t border-light-outline-variant bg-light-surface px-5 py-4">
           <nav
             aria-label="Mobile Navigation"
-            className="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-col gap-2"
+            className="max-w-7xl mx-auto flex flex-col gap-1.5"
           >
             {NAV_ITEMS.map((item) => {
               const active = isActive(item.href);
@@ -181,10 +125,26 @@ export function Header() {
                 </Link>
               );
             })}
+
+            <div className="pt-3 mt-2 border-t border-light-outline-variant">
+              <a
+                href={SITE_INFO.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded bg-light-surface hover:border-light-primary hover:text-light-primary text-light-on-surface border border-light-outline-variant px-4 py-2.5 min-h-10 font-label text-label-lg tabular-nums transition-colors duration-state-change"
+              >
+                <span
+                  className="material-symbols-outlined text-[18px] text-light-primary"
+                  aria-hidden="true"
+                >
+                  chat
+                </span>
+                <span>WhatsApp Direct ({SITE_INFO.phoneDisplay})</span>
+              </a>
+            </div>
           </nav>
         </div>
       )}
     </header>
-    </>
   );
 }

@@ -51,7 +51,7 @@ function buildInitialBlogs(): BlogPost[] {
 
   return BLOGS.map((b, idx) => {
     const isFeaturedPost = b.slug === FEATURED_BLOG_POST.slug;
-    const defaultContent = `<p>${b.excerpt}</p><h2>Executive Advisory Perspective</h2><p>Flexettle advises multinational enterprises, scaling startups, and Japanese &amp; Korean corporate teams across Gurgaon's key Grade-A commercial and executive residential corridors. Speak with our advisory desk for tailored benchmarks, compliance checklists, and current availability.</p>`;
+    const defaultContent = `<p>${b.excerpt}</p><h2>Executive Advisory Perspective</h2><p>Flexettle advises multinational enterprises, scaling startups, and Japanese &amp; Korean corporate teams across Gurugram's key Grade-A commercial and executive residential corridors. Speak with our advisory desk for tailored benchmarks, compliance checklists, and current availability.</p>`;
 
     return {
       slug: b.slug,
@@ -65,7 +65,7 @@ function buildInitialBlogs(): BlogPost[] {
           : "/images/japan-desk-apartment.webp",
       author: "Flexettle Advisory Desk",
       category: b.category,
-      tags: [b.category, "Gurgaon", "Corporate Real Estate"],
+      tags: [b.category, "Gurugram", "Corporate Real Estate"],
       readTime: b.readTime,
       publishDate: `2026-0${Math.max(1, 9 - Math.floor(idx / 2))}-${String(18 - idx).padStart(2, "0")}`,
       status: "published" as const,

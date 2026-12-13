@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CORRIDORS, PROPERTIES, type AvailabilityMode } from "@/data/flexettle";
+import {
+  CORRIDORS,
+  PROPERTIES,
+  type AvailabilityMode,
+  type CorridorItem,
+  type PropertyItem,
+} from "@/data/flexettle";
 import { PropertyPrice } from "@/components/CurrencyContext";
 
 type DeskTab = "japanese" | "korean";
@@ -799,16 +805,33 @@ const FEATURED_BY_MODE: Record<
   },
 };
 
-export function FeaturedPropertiesSection() {
+export function FeaturedPropertiesSection({
+  properties = PROPERTIES,
+  corridors = CORRIDORS,
+}: {
+  properties?: PropertyItem[];
+  corridors?: CorridorItem[];
+}) {
   const [filterMode, setFilterMode] = useState<AvailabilityMode>("rent");
 
   const modeConfig = FEATURED_BY_MODE[filterMode];
+  const eligible = properties.filter((p) => p.availability.includes(filterMode));
+  const pool = eligible.length > 0 ? eligible : properties;
+
   const featuredSpotlight =
-    PROPERTIES.find((p) => p.slug === modeConfig.spotlight) ?? PROPERTIES[0];
-  const visibleSide = modeConfig.side
-    .map((slug) => PROPERTIES.find((p) => p.slug === slug))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
-  const homeCorridors = CORRIDORS.filter((c) => c.featuredOnHome);
+    pool.find((p) => p.slug === modeConfig.spotlight) ?? pool[0];
+
+  const preferredSide = modeConfig.side
+    .map((slug) => pool.find((p) => p.slug === slug))
+    .filter((p): p is PropertyItem => Boolean(p && p.slug !== featuredSpotlight?.slug));
+
+  const fallbackSide = pool.filter(
+    (p) =>
+      p.slug !== featuredSpotlight?.slug &&
+      !preferredSide.some((s) => s.slug === p.slug)
+  );
+  const visibleSide = [...preferredSide, ...fallbackSide].slice(0, 3);
+  const homeCorridors = corridors.filter((c) => c.featuredOnHome && c.count > 0);
 
   const modeLabel =
     filterMode === "rent"

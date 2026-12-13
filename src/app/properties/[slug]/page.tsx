@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PropertyDetailView } from "@/components/PropertyDetailView";
-import { PROPERTIES, getPropertyBySlug } from "@/data/flexettle";
+import { getLivePropertyBySlug } from "@/lib/cmsStore";
 
-export function generateStaticParams() {
-  return PROPERTIES.map((property) => ({ slug: property.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -13,7 +11,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const property = getPropertyBySlug(slug);
+  const property = await getLivePropertyBySlug(slug);
   if (!property) {
     return { title: "Property Not Found | Flexettle" };
   }
@@ -29,7 +27,7 @@ export default async function PropertyDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const property = getPropertyBySlug(slug);
+  const property = await getLivePropertyBySlug(slug);
   if (!property) notFound();
 
   return <PropertyDetailView property={property} />;

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { PROPERTIES } from "@/data/flexettle";
+import { PROPERTIES, type PropertyItem } from "@/data/flexettle";
 
 const HERO_SLUGS = [
   "dlf-cyber-city",
@@ -13,23 +13,31 @@ const HERO_SLUGS = [
   "dlf-magnolias",
 ];
 
-const HERO_PROPERTIES = HERO_SLUGS.map((slug) =>
-  PROPERTIES.find((p) => p.slug === slug)
-).filter((p): p is NonNullable<typeof p> => Boolean(p));
+export function HeroPropertyCarousel({
+  properties = PROPERTIES,
+}: {
+  properties?: PropertyItem[];
+}) {
+  const heroProperties = (() => {
+    const preferred = HERO_SLUGS.map((slug) =>
+      properties.find((p) => p.slug === slug)
+    ).filter((p): p is PropertyItem => Boolean(p));
+    return preferred.length > 0 ? preferred : properties.slice(0, 6);
+  })();
 
-export function HeroPropertyCarousel() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (paused || HERO_PROPERTIES.length <= 1) return;
+    if (paused || heroProperties.length <= 1) return;
     const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % HERO_PROPERTIES.length);
+      setIndex((prev) => (prev + 1) % heroProperties.length);
     }, 3000);
     return () => clearInterval(timer);
-  }, [paused]);
+  }, [paused, heroProperties.length]);
 
-  const current = HERO_PROPERTIES[index];
+  const current = heroProperties[index % heroProperties.length];
+  if (!current) return null;
 
   return (
     <div
@@ -68,8 +76,8 @@ export function HeroPropertyCarousel() {
             aria-label="Featured hero properties"
             className="flex items-center gap-1.5"
           >
-            {HERO_PROPERTIES.map((prop, i) => {
-              const active = i === index;
+            {heroProperties.map((prop, i) => {
+              const active = i === index % heroProperties.length;
               return (
                 <button
                   key={prop.slug}

@@ -20,3 +20,92 @@ html {
   direction: ltr;
   vertical-align: middle;
 }
+
+/* Rich Blog Content Styling — Flexettle Executive Blue tokens only */
+.blog-prose h2 {
+  font-family: var(--font-red-hat-text), "Red Hat Text", sans-serif;
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.25px;
+  font-weight: 600;
+  color: #0b1c30;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.blog-prose h3 {
+  font-family: var(--font-red-hat-text), "Red Hat Text", sans-serif;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.15px;
+  font-weight: 600;
+  color: #0b1c30;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.blog-prose p {
+  font-size: 16px;
+  line-height: 28px;
+  color: #505f76;
+  margin-bottom: 1rem;
+}
+
+.blog-prose strong {
+  color: #0b1c30;
+  font-weight: 600;
+}
+
+.blog-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+  color: #505f76;
+}
+
+.blog-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+  color: #505f76;
+}
+
+.blog-prose li {
+  margin-bottom: 0.4rem;
+  line-height: 26px;
+}
+
+.blog-prose blockquote {
+  border-left: 3px solid #1d4ed8;
+  background-color: #f8fafc;
+  padding: 0.875rem 1.25rem;
+  margin: 1.25rem 0;
+  color: #0b1c30;
+  border-radius: 0 8px 8px 0;
+}
+
+.blog-prose a {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.blog-prose img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  margin: 1.5rem 0;
+}
+
+.ProseMirror:focus {
+  outline: none;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #68788f;
+  pointer-events: none;
+  height: 0;
+}

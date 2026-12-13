@@ -7,11 +7,19 @@ import {
   CORRIDORS,
   PROPERTIES,
   type AvailabilityMode,
+  type CorridorItem,
   type PropertyCategory,
+  type PropertyItem,
 } from "@/data/flexettle";
 import { PropertyPrice } from "@/components/CurrencyContext";
 
-export function PropertiesCatalog() {
+export function PropertiesCatalog({
+  properties = PROPERTIES,
+  corridors = CORRIDORS,
+}: {
+  properties?: PropertyItem[];
+  corridors?: CorridorItem[];
+}) {
   const searchParams = useSearchParams();
   const initialCorridor = searchParams.get("corridor") || "all";
 
@@ -20,7 +28,7 @@ export function PropertiesCatalog() {
   const [corridor, setCorridor] = useState<string>(initialCorridor);
 
   const filtered = useMemo(() => {
-    return PROPERTIES.filter((p) => {
+    return properties.filter((p) => {
       if (availability !== "all" && !p.availability.includes(availability)) {
         return false;
       }
@@ -32,9 +40,9 @@ export function PropertiesCatalog() {
       }
       return true;
     });
-  }, [availability, category, corridor]);
+  }, [properties, availability, category, corridor]);
 
-  const activeCorridorObj = CORRIDORS.find((c) => c.slug === corridor);
+  const activeCorridorObj = corridors.find((c) => c.slug === corridor);
 
   return (
     <main id="top" className="flex-1">
@@ -47,7 +55,7 @@ export function PropertiesCatalog() {
               className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container"
             >
               <span className="font-label text-label-md tabular-nums">
-                17 Verified Gurgaon Listings
+                {properties.length} Verified Gurgaon Listings
               </span>
             </span>
           </div>
@@ -158,9 +166,9 @@ export function PropertiesCatalog() {
                     : "px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:border-light-primary font-label text-label-md transition-colors duration-state-change"
                 }
               >
-                All Locations (17)
+                All Locations ({properties.length})
               </button>
-              {CORRIDORS.filter((c) => c.count > 0).map((c) => {
+              {corridors.filter((c) => c.count > 0).map((c) => {
                 const active = corridor === c.slug;
                 return (
                   <button
@@ -306,7 +314,7 @@ export function PropertiesCatalog() {
                   }}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-primary font-label text-label-lg"
                 >
-                  View All 17 Listings
+                  View All {properties.length} Listings
                 </button>
               </div>
             </div>

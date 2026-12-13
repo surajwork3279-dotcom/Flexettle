@@ -5,8 +5,16 @@ import {
 } from "@/components/HomeInteractiveSections";
 import { HeroPropertyCarousel } from "@/components/HeroPropertyCarousel";
 import { VideoCallBooking } from "@/components/VideoCallBooking";
+import { getLiveCorridors, getLiveProperties } from "@/lib/cmsStore";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const [properties, corridors] = await Promise.all([
+    getLiveProperties(),
+    getLiveCorridors(),
+  ]);
+
   return (
     <main id="top" className="flex-1">
       {/* Executive Hero Section */}
@@ -81,7 +89,7 @@ export default function HomePage() {
                 </div>
                 <div className="flex flex-col gap-1">
                   <span className="font-headline text-headline-md text-light-on-surface tabular-nums">
-                    17+
+                    {properties.length}+
                   </span>
                   <span className="font-body text-body-sm text-light-on-surface-variant">
                     Verified Commercial &amp; Living Hubs
@@ -99,7 +107,7 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-5">
-              <HeroPropertyCarousel />
+              <HeroPropertyCarousel properties={properties} />
             </div>
           </div>
         </div>
@@ -112,7 +120,10 @@ export default function HomePage() {
       <ServicesDirectorySection />
 
       {/* Featured Properties & Gurgaon Corridors */}
-      <FeaturedPropertiesSection />
+      <FeaturedPropertiesSection
+        properties={properties}
+        corridors={corridors}
+      />
 
       {/* Book a 15-Minute Video Call Section */}
       <VideoCallBooking id="contact" />

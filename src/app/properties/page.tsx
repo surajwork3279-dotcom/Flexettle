@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PropertiesCatalog } from "@/components/PropertiesCatalog";
+import { getLiveCorridors, getLiveProperties } from "@/lib/cmsStore";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Properties in Gurgaon — Verified Residences & Commercial Hubs | Flexettle",
   description:
-    "Explore all 17 verified residential and commercial corporate real estate properties in Gurgaon across Golf Course Road, Cyber City, MG Road, and Sector 44.",
+    "Explore verified residential and commercial corporate real estate properties in Gurgaon across Golf Course Road, Cyber City, MG Road, and Sector 44.",
 };
 
-export default function PropertiesPage() {
+export default async function PropertiesPage() {
+  const [properties, corridors] = await Promise.all([
+    getLiveProperties(),
+    getLiveCorridors(),
+  ]);
+
   return (
     <Suspense
       fallback={
@@ -21,7 +29,7 @@ export default function PropertiesPage() {
         </main>
       }
     >
-      <PropertiesCatalog />
+      <PropertiesCatalog properties={properties} corridors={corridors} />
     </Suspense>
   );
 }

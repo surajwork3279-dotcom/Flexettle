@@ -25,6 +25,7 @@ yarn-error.log*
 
 # env files
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -33,5 +34,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local runtime booking logs
+# local runtime booking & cms data
 /data/
+/public/images/uploads/

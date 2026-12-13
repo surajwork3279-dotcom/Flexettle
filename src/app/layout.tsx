@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CurrencyProvider } from "@/components/CurrencyContext";
+import { getDailyFxRates } from "@/lib/fxRates";
 
 const redHatText = Red_Hat_Text({
   subsets: ["latin"],
@@ -32,11 +33,13 @@ export const metadata: Metadata = {
     "Looking for Corporate Real Estate Services in Gurgaon? Explore premium Grade-A Corporate Workspaces, Executive Residences, and Dedicated Japanese & Korean Expat Advisory across Delhi NCR.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const initialFx = await getDailyFxRates();
+
   return (
     <html
       lang="en"
@@ -50,7 +53,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
-        <CurrencyProvider>
+        <CurrencyProvider initialFx={initialFx}>
           <Header />
           {children}
           <Footer />

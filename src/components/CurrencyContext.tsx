@@ -8,8 +8,14 @@ import {
   type ReactNode,
 } from "react";
 import type { AvailabilityMode, PropertyItem } from "@/data/flexettle";
+import {
+  FALLBACK_FX_RATES,
+  type CurrencyCode,
+  type FxRatesMap,
+  type FxRatesPayload,
+} from "@/lib/fxRates";
 
-export type CurrencyCode = "INR" | "JPY" | "KRW" | "USD" | "AED";
+export type { CurrencyCode };
 
 export const CURRENCIES: { code: CurrencyCode; symbol: string; label: string }[] = [
   { code: "INR", symbol: "₹", label: "Indian Rupee (INR)" },
@@ -19,29 +25,41 @@ export const CURRENCIES: { code: CurrencyCode; symbol: string; label: string }[]
   { code: "AED", symbol: "د.إ", label: "UAE Dirham (AED)" },
 ];
 
-const FX_RATES: Record<CurrencyCode, number> = {
-  INR: 1,
-  JPY: 1.815,
-  KRW: 16.65,
-  USD: 0.012,
-  AED: 0.044,
-};
-
 interface CurrencyContextValue {
   currency: CurrencyCode;
   setCurrency: (code: CurrencyCode) => void;
+  rates: FxRatesMap;
+  updatedAt: string;
+  source: "live" | "fallback";
 }
 
 const CurrencyContext = createContext<CurrencyContextValue>({
   currency: "INR",
   setCurrency: () => {},
+  rates: FALLBACK_FX_RATES,
+  updatedAt: "Cached reference rate",
+  source: "fallback",
 });
 
-export function CurrencyProvider({ children }: { children: ReactNode }) {
+export function CurrencyProvider({
+  children,
+  initialFx,
+}: {
+  children: ReactNode;
+  initialFx?: FxRatesPayload;
+}) {
   const [currency, setCurrency] = useState<CurrencyCode>("INR");
 
   return (
-    <CurrencyContext.Provider value={{ currency, setCurrency }}>
+    <CurrencyContext.Provider
+      value={{
+        currency,
+        setCurrency,
+        rates: initialFx?.rates ?? FALLBACK_FX_RATES,
+        updatedAt: initialFx?.updatedAt ?? "Cached reference rate",
+        source: initialFx?.source ?? "fallback",
+      }}
+    >
       {children}
     </CurrencyContext.Provider>
   );
@@ -51,18 +69,29 @@ export function useCurrency() {
   return useContext(CurrencyContext);
 }
 
-function formatCompactPurchase(amountInr: number, currency: CurrencyCode): string {
+function getSymbol(currency: CurrencyCode): string {
+  return CURRENCIES.find((c) => c.code === currency)?.symbol ?? "";
+}
+
+function formatCompactPurchase(
+  amountInr: number,
+  currency: CurrencyCode,
+  rates: FxRatesMap
+): string {
   if (currency === "INR") {
     if (amountInr >= 10_000_000) {
       const cr = amountInr / 10_000_000;
-      const formatted = Number.isInteger(cr) ? String(cr) : cr.toFixed(2).replace(/\.?0+$/, "");
+      const formatted = Number.isInteger(cr)
+        ? String(cr)
+        : cr.toFixed(2).replace(/\.?0+$/, "");
       return `₹${formatted} Cr`;
     }
     return `₹${amountInr.toLocaleString("en-IN")}`;
   }
 
-  const converted = amountInr * FX_RATES[currency];
-  const sym = CURRENCIES.find((c) => c.code === currency)?.symbol ?? "";
+  const rate = rates[currency] || FALLBACK_FX_RATES[currency];
+  const converted = amountInr * rate;
+  const sym = getSymbol(currency);
 
   if (converted >= 1_000_000_000) {
     return `${sym}${(converted / 1_000_000_000).toFixed(2).replace(/\.?0+$/, "")}B`;
@@ -76,26 +105,35 @@ function formatCompactPurchase(amountInr: number, currency: CurrencyCode): strin
   return `${sym}${Math.round(converted).toLocaleString("en-US")}`;
 }
 
-function formatMonthlyAmount(amountInr: number, currency: CurrencyCode): string {
+function formatMonthlyAmount(
+  amountInr: number,
+  currency: CurrencyCode,
+  rates: FxRatesMap
+): string {
   if (currency === "INR") {
     return `₹${amountInr.toLocaleString("en-IN")}`;
   }
-  const raw = amountInr * FX_RATES[currency];
-  const sym = CURRENCIES.find((c) => c.code === currency)?.symbol ?? "";
-  // Clean executive rounding
-  const rounded =
-    raw >= 100_000
-      ? Math.round(raw / 1_000) * 1_000
-      : raw >= 10_000
-        ? Math.round(raw / 500) * 500
-        : Math.round(raw / 10) * 10;
+
+  const rate = rates[currency] || FALLBACK_FX_RATES[currency];
+  const raw = amountInr * rate;
+  const sym = getSymbol(currency);
+
+  // Clean real-estate rounding per currency
+  let step = 10;
+  if (currency === "JPY") step = 1_000;
+  else if (currency === "KRW") step = 10_000;
+  else if (currency === "AED") step = 50;
+  else if (currency === "USD") step = 10;
+
+  const rounded = Math.max(step, Math.round(raw / step) * step);
   return `${sym}${rounded.toLocaleString("en-US")}`;
 }
 
 export function getFormattedPropertyPrice(
   property: PropertyItem,
   currency: CurrencyCode,
-  mode: AvailabilityMode = "rent"
+  mode: AvailabilityMode = "rent",
+  rates: FxRatesMap = FALLBACK_FX_RATES
 ): { display: string; convertible: boolean } {
   const hasFromPrefix = property.priceDisplay.startsWith("From ");
   const prefix = hasFromPrefix ? "From " : "";
@@ -106,7 +144,7 @@ export function getFormattedPropertyPrice(
       return { display: "Price on Request", convertible: false };
     }
     return {
-      display: `${prefix}${formatCompactPurchase(buyAmount, currency)}`,
+      display: `${prefix}${formatCompactPurchase(buyAmount, currency, rates)}`,
       convertible: true,
     };
   }
@@ -117,41 +155,20 @@ export function getFormattedPropertyPrice(
       return { display: "Price on Request", convertible: false };
     }
     return {
-      display: `${prefix}${formatMonthlyAmount(managedAmount, currency)} / mo`,
+      display: `${prefix}${formatMonthlyAmount(managedAmount, currency, rates)} / mo`,
       convertible: true,
     };
   }
 
-  // Rent mode: preserve exact curated multiCurrency strings when available
-  if (!property.multiCurrency || property.startingPriceInr === "On Request") {
-    const rentAmount = property.modePrices.rent;
-    if (!rentAmount) {
-      return { display: property.priceDisplay, convertible: false };
-    }
-    return {
-      display: `${prefix}${formatMonthlyAmount(rentAmount, currency)} / mo`,
-      convertible: true,
-    };
+  // Rent mode: always compute dynamically from INR single source of truth
+  const rentAmount = property.modePrices.rent;
+  if (!rentAmount) {
+    return { display: property.priceDisplay, convertible: false };
   }
-
-  if (currency === "INR") {
-    return { display: property.priceDisplay, convertible: true };
-  }
-
-  const parts = property.multiCurrency.split(" · ");
-  const map: Record<Exclude<CurrencyCode, "INR">, string | undefined> = {
-    JPY: parts[0],
-    KRW: parts[1],
-    USD: parts[2],
-    AED: parts[3],
+  return {
+    display: `${prefix}${formatMonthlyAmount(rentAmount, currency, rates)} / mo`,
+    convertible: true,
   };
-
-  const converted = map[currency];
-  if (!converted) {
-    return { display: property.priceDisplay, convertible: true };
-  }
-  const suffix = property.priceDisplay.endsWith(" / mo") ? " / mo" : "";
-  return { display: `${prefix}${converted}${suffix}`, convertible: true };
 }
 
 interface PropertyPriceProps {
@@ -167,11 +184,12 @@ export function PropertyPrice({
   priceClassName = "font-headline text-title-lg text-light-on-surface tabular-nums",
   align = "left",
 }: PropertyPriceProps) {
-  const { currency, setCurrency } = useCurrency();
+  const { currency, setCurrency, rates } = useCurrency();
   const { display, convertible } = getFormattedPropertyPrice(
     property,
     currency,
-    mode
+    mode,
+    rates
   );
 
   const handleSelect = (
@@ -191,35 +209,44 @@ export function PropertyPrice({
     >
       <span className={priceClassName}>{display}</span>
       {convertible ? (
-        <div
-          role="group"
-          aria-label="Select display currency"
-          className="inline-flex items-center gap-1"
-        >
-          {CURRENCIES.map((item) => {
-            const active = currency === item.code;
-            return (
-              <button
-                key={item.code}
-                type="button"
-                title={item.label}
-                aria-label={item.label}
-                aria-pressed={active}
-                onClick={(e) => handleSelect(e, item.code)}
-                className={
-                  active
-                    ? "px-1.5 py-0.5 rounded bg-light-primary text-light-on-primary font-label text-label-md leading-none transition-colors duration-state-change"
-                    : "px-1.5 py-0.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:border-light-primary hover:text-light-primary font-label text-label-md leading-none transition-colors duration-state-change"
-                }
-              >
-                {item.symbol}
-              </button>
-            );
-          })}
-        </div>
+        <>
+          <div
+            role="group"
+            aria-label="Select display currency"
+            className="inline-flex items-center gap-1"
+          >
+            {CURRENCIES.map((item) => {
+              const active = currency === item.code;
+              return (
+                <button
+                  key={item.code}
+                  type="button"
+                  title={item.label}
+                  aria-label={item.label}
+                  aria-pressed={active}
+                  onClick={(e) => handleSelect(e, item.code)}
+                  className={
+                    active
+                      ? "px-1.5 py-0.5 rounded bg-light-primary text-light-on-primary font-label text-label-md leading-none transition-colors duration-state-change"
+                      : "px-1.5 py-0.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:border-light-primary hover:text-light-primary font-label text-label-md leading-none transition-colors duration-state-change"
+                  }
+                >
+                  {item.symbol}
+                </button>
+              );
+            })}
+          </div>
+          {currency !== "INR" && (
+            <span className="font-body text-[11px] leading-4 text-light-on-surface-variant">
+              Indicative daily conversion · {mode === "buy" ? "Priced in INR" : "Leases billed in INR"}
+            </span>
+          )}
+        </>
       ) : (
         <span className="font-body text-body-sm text-light-on-surface-variant">
-          {mode === "buy" ? "Outright Purchase · On Request" : "Custom Institutional Quote"}
+          {mode === "buy"
+            ? "Outright Purchase · On Request"
+            : "Custom Institutional Quote"}
         </span>
       )}
     </div>

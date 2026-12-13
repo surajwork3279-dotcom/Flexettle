@@ -26,7 +26,14 @@ const sourceCodePro = Source_Code_Pro({
   display: "swap",
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://flexettle.com";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "./",
+  },
   title: "Flexettle — Corporate Real Estate & Japanese / Korean Expat Advisory",
   description:
     "Looking for Corporate Real Estate Services in Gurugram? Explore premium Grade-A Corporate Workspaces, Executive Residences, and Dedicated Japanese & Korean Expat Advisory across Delhi NCR.",

@@ -14,28 +14,62 @@ export default function AboutUsPage() {
     <main id="top" className="flex-1">
       {/* Executive Intro */}
       <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-          <div className="lg:col-span-7 flex flex-col gap-gutter-md">
-            <span
-              role="status"
-              className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container w-fit"
-            >
-              <span className="font-label text-label-md">
-                Est. 2022 · Settle + Scale with Flexibility
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div className="lg:col-span-7 flex flex-col gap-gutter-md">
+              <span
+                role="status"
+                className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container w-fit"
+              >
+                <span className="font-label text-label-md">
+                  Est. 2022 · Settle + Scale with Flexibility
+                </span>
               </span>
-            </span>
-            <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
-              Who We Are
-            </h1>
-            <p className="font-label text-label-lg text-light-primary">
-              Operated by {SITE_INFO.legalEntity}
-            </p>
-            <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-              {ABOUT_CONTENT.whoWeAre}
-            </p>
+              <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+                Who We Are
+              </h1>
+              <p className="font-label text-label-lg text-light-primary">
+                Operated by {SITE_INFO.legalEntity}
+              </p>
+              <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                {ABOUT_CONTENT.whoWeAre}
+              </p>
+            </div>
+
+            <div className="lg:col-span-5">
+              <figure className="rounded-lg border border-light-outline-variant bg-light-surface overflow-hidden">
+                <div className="aspect-[8/7] w-full bg-light-surface-container-low overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/about-profile.webp"
+                    alt="Flexettle Founder & Principal Advisor — Corporate Real Estate Advisory in Gurugram"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <figcaption className="p-5 bg-light-surface border-t border-light-outline-variant flex items-center justify-between gap-4">
+                  <div className="flex flex-col gap-0.5">
+                    <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
+                      Founder &amp; Principal Advisor
+                    </span>
+                    <span className="font-body text-body-sm text-light-on-surface-variant">
+                      Flexettle · Gurugram &amp; Delhi NCR
+                    </span>
+                  </div>
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:text-light-primary-hover shrink-0"
+                  >
+                    <span>Book Call</span>
+                    <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                      arrow_forward
+                    </span>
+                  </a>
+                </figcaption>
+              </figure>
+            </div>
           </div>
 
-          <div className="lg:col-span-5 grid grid-cols-1 gap-gutter-md">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
             {ABOUT_CONTENT.whoWeArePillars.map((pillar) => (
               <div
                 key={pillar.title}

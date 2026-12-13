@@ -4,7 +4,7 @@ import { getLiveBlogs, getLiveProperties } from "@/lib/cmsStore";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://flexettle.vercel.app";
+  "https://flexettle.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

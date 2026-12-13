@@ -1,0 +1,60 @@
+# Flexettle
+
+> Corporate Real Estate Advisory & Dedicated Japanese and Korean Expat Desks in Gurugram & Delhi NCR, India. Operated by Gangaur Realtech and Relocations Pvt Ltd (Est. 2022).
+
+Flexettle helps multinational corporations, Japanese and Korean corporate teams, expatriate executives, and institutional investors lease, buy, and manage Grade-A commercial workspaces, executive residences, serviced apartments, and land assets across Gurugram's prime corridors (Golf Course Road, DLF Cyber City, MG Road, Golf Course Extension, HUDA City Centre, Udyog Vihar, and NH-48).
+
+## Core Pages
+
+- [Home](https://flexettle.com/): Overview of corporate real estate advisory, Japan & Korea desks, featured properties, and 15-minute video call booking.
+- [Services](https://flexettle.com/services): Full catalog of 13 corporate real estate, relocation, workspace, and investment advisory pillars.
+- [Verified Properties](https://flexettle.com/properties): 17+ verified Grade-A offices and luxury expat residences across Gurugram with Rent, Buy, and Managed options and multi-currency indicative pricing (INR, JPY, KRW, USD, AED).
+- [About Us](https://flexettle.com/about-us): Company background, Gangaur Realtech and Relocations Pvt Ltd legal profile, and leadership approach.
+- [Flexettle Journal (Blogs)](https://flexettle.com/blogs): Research guides on Gurugram office leasing, coworking vs. managed offices, expat housing, and commercial real estate investments.
+- [Contact & Consultation](https://flexettle.com/contact): Schedule a 15-minute advisory video call or reach our Gurugram advisory desk directly.
+
+## Dedicated Expat Desks & Key Services
+
+- [Property Agent for Japanese](https://flexettle.com/services/property-agent-for-japanese): Dedicated Japan Desk for Japanese MNCs, SMEs, and expatriate families in Gurugram & Delhi NCR.
+- [Property Agent for Koreans](https://flexettle.com/services/property-agent-for-koreans): Dedicated Korea Desk for Korean corporates, startups, and expat community housing in Gurugram & Delhi NCR.
+- [Corporate Office Leasing & Workspace Advisory](https://flexettle.com/services/corporate-office-leasing-workspace-advisory): Grade-A headquarters, bare-shell, warm-shell, and fitted commercial office spaces.
+- [Corporate Apartment Leasing & Housing Advisory](https://flexettle.com/services/corporate-apartment-leasing-housing-advisory): Gated luxury residential leases tailored for multinational expatriates and leadership teams.
+- [Serviced Apartments & Guesthouse](https://flexettle.com/services/serviced-apartments-guesthouse): Short- and mid-term serviced corporate stays across Golf Course Road and central Gurugram.
+- [Managed Offices & Coworking](https://flexettle.com/services/managed-offices-coworking): Turnkey plug-and-play managed workspaces and enterprise flexible seating.
+- [Real Estate Investments & Monetization](https://flexettle.com/services/real-estate-investments-monetization): Institutional yield advisory, asset monetization, and portfolio structuring.
+- [Property Management Services](https://flexettle.com/services/property-management-services): End-to-end tenancy, maintenance, and asset lifecycle management for owners and NRIs.
+- [Pre-Leased Properties](https://flexettle.com/services/pre-leased-properties): Income-generating commercial assets with corporate tenants across Delhi NCR.
+- [Plots & Land Investment in Gurugram](https://flexettle.com/services/invest-in-land-gurgaon-best-plots-to-invest-gurgaon): Verified land parcels and plotted development advisory.
+- [Farms & Resorts Buy / Sell](https://flexettle.com/services/farms-resorts-buy-sell): Luxury farmhouses, retreats, and hospitality land transactions.
+- [Furniture & Appliances Renting](https://flexettle.com/services/furniture-appliances-renting): Corporate fit-out and residential appliance rental packages for relocating teams.
+- [Interior & Construction Services](https://flexettle.com/services/interior-construction-services): Design-and-build commercial fit-outs and residential turnkey interiors.
+
+## Featured Verified Properties
+
+- [DLF Cyber City](https://flexettle.com/properties/dlf-cyber-city): Premier Grade-A multinational IT/corporate office hub in DLF Phase 2 & 3, Gurugram.
+- [DLF Park Place](https://flexettle.com/properties/dlf-park-place): Executive gated residences on Golf Course Road preferred by Japanese and Korean families.
+- [DLF The Crest](https://flexettle.com/properties/dlf-the-crest): Luxury 3BHK & 4BHK expat residences in Sector 54, Golf Course Road.
+- [DLF Magnolias](https://flexettle.com/properties/dlf-magnolias): Ultra-luxury golf-facing residences on Golf Course Road, Sector 42.
+- [DLF Aralias](https://flexettle.com/properties/dlf-aralias): Exclusive luxury residential enclave along DLF Golf & Country Club.
+- [Unitech Global Business Park](https://flexettle.com/properties/unitech-global-business-park): Grade-A corporate offices on MG Road, Sector 26, Gurugram.
+- [Suncity Platinum Towers](https://flexettle.com/properties/suncity-platinum-towers): Modern luxury apartments in Sector 28, MG Road corridor.
+
+## Contact & Offices
+
+- **Legal Entity:** Gangaur Realtech and Relocations Pvt Ltd
+- **Phone / WhatsApp:** +91 98995 57876 (`https://wa.me/919899557876`)
+- **Corporate Office:** 1st Floor, Plot No 44, Sector 44, near HUDA City Centre, Gurugram, Haryana, India 122003
+- **Registered Office:** 505, 5th Floor, Eros City Square, Sector 49, Rosewood City, Gurugram, Haryana, India 122018
+- **Social:** [LinkedIn](https://www.linkedin.com/company/flexettle) | [Facebook](https://www.facebook.com/flexettle) | [Instagram](https://www.instagram.com/flexettle) | [X](https://www.twitter.com/flexettle)
+
+## Flex Ecosystem — Sister Verticals
+
+- [Flexespaces](https://flexespace.vercel.app/): Managed coworking offices and modern coliving spaces.
+- [Flexewealth](https://flexewealth.vercel.app/): Real estate portfolio management and wealth advisory.
+
+## Policies & Machine-Readable Endpoints
+
+- [Sitemap](https://flexettle.com/sitemap.xml)
+- [Robots](https://flexettle.com/robots.txt)
+- [Privacy Policy](https://flexettle.com/privacy-policy)
+- [Terms & Conditions](https://flexettle.com/terms-and-conditions)

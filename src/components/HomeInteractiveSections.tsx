@@ -228,16 +228,6 @@ const HOME_SERVICE_CARDS = [
 ];
 
 export function ExpatDesksSection() {
-  const [activeDesk, setActiveDesk] = useState<DeskTab>("japanese");
-
-  const handleSelectDesk = (desk: DeskTab, shouldScroll = false) => {
-    setActiveDesk(desk);
-    if (shouldScroll) {
-      const el = document.getElementById("desk-details");
-      el?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-  };
-
   return (
     <section
       id="expat-desks"
@@ -258,18 +248,6 @@ export function ExpatDesksSection() {
               multinational headquarters in Delhi NCR.
             </p>
           </div>
-          <a
-            href="#desk-details"
-            className="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:text-light-primary-hover shrink-0"
-          >
-            <span>Compare Desk Capabilities &amp; FAQs</span>
-            <span
-              className="material-symbols-outlined text-[18px]"
-              aria-hidden="true"
-            >
-              arrow_downward
-            </span>
-          </a>
         </div>
 
         {/* Two-Column Side-by-Side Flagship Desk Cards */}
@@ -363,9 +341,8 @@ export function ExpatDesksSection() {
             </div>
 
             <div className="px-gutter-lg lg:px-gutter-xl py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
-              <button
-                type="button"
-                onClick={() => handleSelectDesk("japanese", true)}
+              <Link
+                href="/services/property-agent-for-japanese"
                 className="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change"
               >
                 <span>View Japanese Desk Details</span>
@@ -375,7 +352,7 @@ export function ExpatDesksSection() {
                 >
                   arrow_forward
                 </span>
-              </button>
+              </Link>
               <a
                 href="#contact"
                 className="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface"
@@ -474,9 +451,8 @@ export function ExpatDesksSection() {
             </div>
 
             <div className="px-gutter-lg lg:px-gutter-xl py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
-              <button
-                type="button"
-                onClick={() => handleSelectDesk("korean", true)}
+              <Link
+                href="/services/property-agent-for-koreans"
                 className="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:text-light-primary-hover transition-colors duration-state-change"
               >
                 <span>View Korean Desk Details</span>
@@ -486,7 +462,7 @@ export function ExpatDesksSection() {
                 >
                   arrow_forward
                 </span>
-              </button>
+              </Link>
               <a
                 href="#contact"
                 className="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface"
@@ -495,197 +471,6 @@ export function ExpatDesksSection() {
               </a>
             </div>
           </article>
-        </div>
-
-        {/* Interactive Desk Deep-Dive Tabs */}
-        <div
-          id="desk-details"
-          className="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg lg:p-gutter-xl"
-        >
-          <div>
-            <div
-              role="tablist"
-              aria-label="Bilingual Expat Desk Details"
-              className="flex flex-wrap items-center gap-gutter-xl border-b border-light-outline-variant"
-            >
-              <button
-                type="button"
-                role="tab"
-                id="tab-japanese"
-                aria-selected={activeDesk === "japanese"}
-                aria-controls="panel-japanese"
-                tabIndex={activeDesk === "japanese" ? 0 : -1}
-                onClick={() => handleSelectDesk("japanese")}
-                className={
-                  activeDesk === "japanese"
-                    ? "pb-3.5 border-b-2 border-light-primary text-light-primary font-label text-label-lg transition-colors duration-state-change"
-                    : "pb-3.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change"
-                }
-              >
-                <span>Japanese Desk · 日系企業・駐在員向け</span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                id="tab-korean"
-                aria-selected={activeDesk === "korean"}
-                aria-controls="panel-korean"
-                tabIndex={activeDesk === "korean" ? 0 : -1}
-                onClick={() => handleSelectDesk("korean")}
-                className={
-                  activeDesk === "korean"
-                    ? "pb-3.5 border-b-2 border-light-primary text-light-primary font-label text-label-lg transition-colors duration-state-change"
-                    : "pb-3.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change"
-                }
-              >
-                <span>Korean Desk · 한국 기업·주재원 전담</span>
-              </button>
-            </div>
-
-            {activeDesk === "japanese" ? (
-              <div
-                role="tabpanel"
-                id="panel-japanese"
-                aria-labelledby="tab-japanese"
-                tabIndex={0}
-                className="pt-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl"
-              >
-                <div className="lg:col-span-5 flex flex-col gap-gutter-md">
-                  <h3 className="font-headline text-headline-sm text-light-on-surface">
-                    Message for Japanese Corporate Clients
-                  </h3>
-                  <p className="font-body text-body-sm text-light-on-surface-variant leading-relaxed">
-                    こんにちは。私たちは2022年、「FLEXETTLE：ホスピタリティと不動産のパートナー」を設立しました。デリーNCR地域において、日系企業、駐在員、およびビジネスプロフェッショナルの皆様に、企業向け住宅・オフィスリース、物件管理、家具・家電レンタル、内装工事サービスを提供しています。
-                  </p>
-                  <div className="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded-lg flex flex-col gap-2">
-                    <span className="font-label text-label-md text-light-primary">
-                      Specialized Japanese Scope
-                    </span>
-                    <p className="font-body text-body-sm text-light-on-surface-variant">
-                      企業住宅とオフィス賃貸 · サービスアパートメント ·
-                      マネージドオフィス · 不動産管理 · 家具・家電レンタル ·
-                      内装工事サービス
-                    </p>
-                  </div>
-                </div>
-                <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-                  <div className="p-gutter-md border border-light-outline-variant rounded-lg flex flex-col gap-2">
-                    <span className="font-title text-title-md text-light-on-surface">
-                      Commercial Setup &amp; Compliance
-                    </span>
-                    <p className="font-body text-body-sm text-light-on-surface-variant">
-                      Rigorous commercial zoning checks, lease negotiations
-                      tailored to Japanese corporate legal frameworks, and
-                      fit-out supervision meeting Japanese safety standards.
-                    </p>
-                  </div>
-                  <div className="p-gutter-md border border-light-outline-variant rounded-lg flex flex-col gap-2">
-                    <span className="font-title text-title-md text-light-on-surface">
-                      Expat Housing Standards
-                    </span>
-                    <p className="font-body text-body-sm text-light-on-surface-variant">
-                      Curated residences featuring multi-functional bidets, deep
-                      bathtubs, advanced water purification, and high-efficiency
-                      air purification units.
-                    </p>
-                  </div>
-                  <div className="p-gutter-md border border-light-outline-variant rounded-lg flex flex-col gap-2">
-                    <span className="font-title text-title-md text-light-on-surface">
-                      Community &amp; School Access
-                    </span>
-                    <p className="font-body text-body-sm text-light-on-surface-variant">
-                      Placement near Japanese restaurants, supermarkets, golf
-                      courses, and international school shuttle routes along
-                      Golf Course Road &amp; Sohna Road.
-                    </p>
-                  </div>
-                  <div className="p-gutter-md border border-light-outline-variant rounded-lg flex flex-col gap-2">
-                    <span className="font-title text-title-md text-light-on-surface">
-                      Single-Point Advisory
-                    </span>
-                    <p className="font-body text-body-sm text-light-on-surface-variant">
-                      Bridging communication between Japanese tenants and Indian
-                      landlords from property scouting to lease registration and
-                      ongoing maintenance.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <div
-                role="tabpanel"
-                id="panel-korean"
-                aria-labelledby="tab-korean"
-                tabIndex={0}
-                className="pt-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl"
-              >
-                <div className="lg:col-span-5 flex flex-col gap-gutter-md">
-                  <h3 className="font-headline text-headline-sm text-light-on-surface">
-                    Message for Korean Corporate Clients
-                  </h3>
-                  <p className="font-body text-body-sm text-light-on-surface-variant leading-relaxed">
-                    안녕하세요. 저희는 2022년에 ‘FLEXETTLE: 귀하의 호스피탈리티
-                    및 부동산 파트너’를 설립했습니다. 델리 NCR 지역에서 한국
-                    기업, 한국 주재원, 그리고 사업가들을 대상으로 기업용 주택 및
-                    사무실 임대, 자산 관리, 가구·가전 대여 및 인테리어 시공
-                    서비스를 제공합니다.
-                  </p>
-                  <div className="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded-lg flex flex-col gap-2">
-                    <span className="font-label text-label-md text-light-primary">
-                      Specialized Korean Scope
-                    </span>
-                    <p className="font-body text-body-sm text-light-on-surface-variant">
-                      기업 주택 및 사무실 임대 · 서비스 아파트 · 관리형 사무실 ·
-                      부동산 투자 · 자산 관리 · 가구 및 가전제품 임대 · 인테리어
-                      건설
-                    </p>
-                  </div>
-                </div>
-                <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-                  <div className="p-gutter-md border border-light-outline-variant rounded-lg flex flex-col gap-2">
-                    <span className="font-title text-title-md text-light-on-surface">
-                      Korean Business Centre Hubs
-                    </span>
-                    <p className="font-body text-body-sm text-light-on-surface-variant">
-                      Off-market commercial sourcing, fire safety &amp; NOC
-                      compliance audits, and consolidated tax-efficient
-                      corporate billing for Korean enterprises.
-                    </p>
-                  </div>
-                  <div className="p-gutter-md border border-light-outline-variant rounded-lg flex flex-col gap-2">
-                    <span className="font-title text-title-md text-light-on-surface">
-                      KoreaTown &amp; Community Living
-                    </span>
-                    <p className="font-body text-body-sm text-light-on-surface-variant">
-                      Executive placements in M3M Heights (Sector 65) and
-                      Central Park near KoreaTown @ Foyer, Sector 43 Korean
-                      Church, and Kim’s Mart.
-                    </p>
-                  </div>
-                  <div className="p-gutter-md border border-light-outline-variant rounded-lg flex flex-col gap-2">
-                    <span className="font-title text-title-md text-light-on-surface">
-                      FRRO &amp; Legal Clarity
-                    </span>
-                    <p className="font-body text-body-sm text-light-on-surface-variant">
-                      Transparent expat-friendly lease agreements compliant with
-                      Indian law and corporate policies, paired with swift FRRO
-                      registration assistance.
-                    </p>
-                  </div>
-                  <div className="p-gutter-md border border-light-outline-variant rounded-lg flex flex-col gap-2">
-                    <span className="font-title text-title-md text-light-on-surface">
-                      Turnkey Move-In Readiness
-                    </span>
-                    <p className="font-body text-body-sm text-light-on-surface-variant">
-                      100% power backup, high-speed Wi-Fi setup, spacious
-                      modular kitchens for Korean appliances, and flexible
-                      furniture rental packages.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
         </div>
       </div>
     </section>

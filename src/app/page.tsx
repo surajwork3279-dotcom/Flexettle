@@ -147,11 +147,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Flagship Focus: Dedicated Japanese & Korean Advisory Desks */}
-      <ExpatDesksSection />
-
       {/* Full Corporate Services Directory */}
       <ServicesDirectorySection />
+
+      {/* Flagship Focus: Dedicated Japanese & Korean Advisory Desks */}
+      <ExpatDesksSection />
 
       {/* Featured Properties & Gurugram Corridors */}
       <FeaturedPropertiesSection

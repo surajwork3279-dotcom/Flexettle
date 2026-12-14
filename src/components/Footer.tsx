@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE_INFO } from "@/data/flexettle";
+import { PartnerInquiryTrigger } from "@/components/PartnerInquiryModal";
 
 export function Footer() {
   return (
@@ -13,12 +14,7 @@ export function Footer() {
             </h3>
             <ul className="flex flex-col gap-3">
               <li>
-                <Link
-                  href="/contact"
-                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                >
-                  Partner With Us (Owners &amp; Developers)
-                </Link>
+                <PartnerInquiryTrigger label="Partner With Us (Owners & Developers)" />
               </li>
               <li>
                 <Link

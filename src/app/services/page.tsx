@@ -2,12 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ALL_13_SERVICES } from "@/data/flexettle";
 import { VideoCallBooking } from "@/components/VideoCallBooking";
+import { JsonLdScripts } from "@/components/seo/JsonLdScripts";
+import { PageSectionsRenderer } from "@/components/sections/PageSectionsRenderer";
+import { getAllSettings, getPageBySlug } from "@/lib/db/repositories";
+import { buildMetadataFromPageRecord } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Corporate Real Estate Services in Gurugram | Flexettle",
-  description:
-    "Explore all 13 corporate real estate, workspace advisory, corporate housing, asset monetization, and dedicated Japanese & Korean property services offered by Flexettle.",
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [page, settings] = await Promise.all([
+    getPageBySlug("/services"),
+    getAllSettings(),
+  ]);
+  if (page) {
+    return buildMetadataFromPageRecord(page, settings.site_global, settings.tracking);
+  }
+  return {
+    title: "Corporate Real Estate Services in Gurugram | Flexettle",
+  };
+}
 
 const INSTITUTIONAL_PILLARS = [
   {
@@ -40,9 +53,15 @@ const INSTITUTIONAL_PILLARS = [
   },
 ];
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const [page, settings] = await Promise.all([
+    getPageBySlug("/services"),
+    getAllSettings(),
+  ]);
+
   return (
     <main id="top" className="flex-1">
+      <JsonLdScripts schemas={page?.schemas} />
       {/* Header Band */}
       <section className="bg-light-surface border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-lg">
@@ -220,6 +239,14 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <PageSectionsRenderer
+        sections={page?.content.sections || []}
+        globalTestimonials={settings.global_testimonials}
+        globalFaqs={settings.global_faqs}
+        whatsappHref={settings.site_global.whatsappHref}
+        phoneDisplay={settings.site_global.phoneDisplay}
+      />
 
       <VideoCallBooking id="contact" />
     </main>

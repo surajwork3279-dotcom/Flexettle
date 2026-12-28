@@ -2,10 +2,13 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
 import sharp from "sharp";
-import { requireAdminSession } from "@/lib/adminAuth";
-import { slugify } from "@/lib/cmsTypes";
+import { requirePermission } from "@/lib/adminAuth";
+import { slugify, type MediaAsset } from "@/lib/cmsTypes";
+import { getUploadsDir } from "@/lib/db/client";
+import { createEntityId } from "@/lib/db/password";
+import { upsertMedia } from "@/lib/db/repositories";
 
-const MAX_UPLOAD_BYTES = 15 * 1024 * 1024; // 15 MB
+const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
 const ALLOWED_MIME = new Set([
   "image/jpeg",
   "image/jpg",
@@ -13,10 +16,11 @@ const ALLOWED_MIME = new Set([
   "image/webp",
   "image/avif",
   "image/gif",
+  "image/svg+xml",
 ]);
 
 export async function POST(request: Request) {
-  const auth = await requireAdminSession();
+  const auth = await requirePermission("media.write");
   if (!auth.ok) return auth.response;
 
   try {
@@ -46,119 +50,82 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           ok: false,
-          error: "Unsupported image format. Please upload JPG, PNG, or WebP.",
+          error: "Unsupported image format. Please upload JPG, PNG, WebP, or SVG.",
         },
         { status: 400 }
       );
     }
 
     const inputBuffer = Buffer.from(await file.arrayBuffer());
-
-    // Automatically optimize & convert to high-quality WebP (max width 1400px)
-    const { data: webpBuffer, info } = await sharp(inputBuffer)
-      .rotate()
-      .resize({ width: 1400, withoutEnlargement: true })
-      .webp({ quality: 80, effort: 5 })
-      .toBuffer({ resolveWithObject: true });
-
     const baseName = slugify(file.name.replace(/\.[^.]+$/, "")) || "image";
-    const fileName = `${Date.now()}-${baseName}.webp`;
+    const isSvg = file.type === "image/svg+xml";
 
-    // 1. Vercel Blob (Production when BLOB_READ_WRITE_TOKEN is set)
-    if (process.env.BLOB_READ_WRITE_TOKEN) {
-      const blobRes = await fetch(
-        `https://blob.vercel-storage.com/${folder}/${fileName}`,
-        {
-          method: "PUT",
-          headers: {
-            Authorization: `Bearer ${process.env.BLOB_READ_WRITE_TOKEN}`,
-            "Content-Type": "image/webp",
-            "x-api-version": "7",
-            "x-content-type": "image/webp",
-          },
-          body: new Uint8Array(webpBuffer),
-        }
-      );
+    let outBuffer: Buffer;
+    let fileName: string;
+    let width: number | null = null;
+    let height: number | null = null;
+    let mimeType = "image/webp";
 
-      if (!blobRes.ok) {
-        const msg = await blobRes.text().catch(() => "");
-        throw new Error(`Vercel Blob upload failed (${blobRes.status}): ${msg}`);
-      }
-
-      const blobJson = (await blobRes.json()) as { url: string };
-      return NextResponse.json({
-        ok: true,
-        url: blobJson.url,
-        width: info.width,
-        height: info.height,
-        sizeBytes: webpBuffer.byteLength,
-        format: "webp",
-        storage: "vercel-blob",
-      });
+    if (isSvg) {
+      outBuffer = inputBuffer;
+      fileName = `${Date.now()}-${baseName}.svg`;
+      mimeType = "image/svg+xml";
+    } else {
+      const processed = await sharp(inputBuffer)
+        .rotate()
+        .resize({ width: 1400, withoutEnlargement: true })
+        .webp({ quality: 80, effort: 5 })
+        .toBuffer({ resolveWithObject: true });
+      outBuffer = processed.data;
+      width = processed.info.width;
+      height = processed.info.height;
+      fileName = `${Date.now()}-${baseName}.webp`;
     }
 
-    // 2. Supabase Storage (Production when SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY are set)
-    if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
-      const supabaseUrl = process.env.SUPABASE_URL.replace(/\/$/, "");
-      const bucket = process.env.SUPABASE_STORAGE_BUCKET || "flexettle-media";
-      const objectPath = `${folder}/${fileName}`;
+    // Write into persistent Docker / local volume (/app/data/uploads or ./data/uploads)
+    const uploadsDir = getUploadsDir();
+    await mkdir(/*turbopackIgnore: true*/ uploadsDir, { recursive: true });
+    await writeFile(/*turbopackIgnore: true*/ path.join(uploadsDir, fileName), outBuffer);
 
-      const uploadRes = await fetch(
-        `${supabaseUrl}/storage/v1/object/${bucket}/${objectPath}`,
-        {
-          method: "POST",
-          headers: {
-            apikey: process.env.SUPABASE_SERVICE_ROLE_KEY,
-            Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
-            "Content-Type": "image/webp",
-            "x-upsert": "true",
-          },
-          body: new Uint8Array(webpBuffer),
-        }
-      );
-
-      if (!uploadRes.ok) {
-        const msg = await uploadRes.text().catch(() => "");
-        throw new Error(
-          `Supabase Storage upload failed (${uploadRes.status}): ${msg}`
-        );
-      }
-
-      const publicUrl = `${supabaseUrl}/storage/v1/object/public/${bucket}/${objectPath}`;
-      return NextResponse.json({
-        ok: true,
-        url: publicUrl,
-        width: info.width,
-        height: info.height,
-        sizeBytes: webpBuffer.byteLength,
-        format: "webp",
-        storage: "supabase-storage",
-      });
-    }
-
-    // 3. Local Development Fallback -> public/images/uploads/ served via /api/uploads/
-    const uploadsDir = path.join(process.cwd(), "public", "images", "uploads");
-    await mkdir(uploadsDir, { recursive: true });
-    await writeFile(path.join(uploadsDir, fileName), webpBuffer);
+    const url = `/api/uploads/${fileName}`;
+    const now = new Date().toISOString();
+    const asset: MediaAsset = {
+      id: createEntityId("med"),
+      filename: fileName,
+      originalName: file.name,
+      url,
+      mimeType,
+      sizeBytes: outBuffer.byteLength,
+      width,
+      height,
+      altText: "",
+      caption: "",
+      title: baseName.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+      isFeatured: false,
+      folder,
+      uploadedBy: auth.username,
+      createdAt: now,
+      updatedAt: now,
+    };
+    await upsertMedia(asset);
 
     return NextResponse.json({
       ok: true,
-      url: `/api/uploads/${fileName}`,
-      width: info.width,
-      height: info.height,
-      sizeBytes: webpBuffer.byteLength,
-      format: "webp",
-      storage: "local-public",
+      url,
+      mediaId: asset.id,
+      width: width ?? 0,
+      height: height ?? 0,
+      sizeBytes: outBuffer.byteLength,
+      format: isSvg ? "svg" : "webp",
+      storage: "docker-volume",
     });
   } catch (err) {
-    const code = (err as NodeJS.ErrnoException)?.code;
-    const message =
-      code === "EROFS" || code === "EACCES"
-        ? "Read-only filesystem on Vercel. Set BLOB_READ_WRITE_TOKEN or SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY to enable cloud image uploads."
-        : err instanceof Error
-          ? err.message
-          : "Image upload failed.";
-
-    return NextResponse.json({ ok: false, error: message }, { status: 500 });
+    return NextResponse.json(
+      {
+        ok: false,
+        error: err instanceof Error ? err.message : "Image upload failed.",
+      },
+      { status: 500 }
+    );
   }
 }

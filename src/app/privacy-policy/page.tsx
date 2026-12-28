@@ -1,15 +1,32 @@
 import type { Metadata } from "next";
 import { SITE_INFO } from "@/data/flexettle";
+import { JsonLdScripts } from "@/components/seo/JsonLdScripts";
+import { PageSectionsRenderer } from "@/components/sections/PageSectionsRenderer";
+import { getAllSettings, getPageBySlug } from "@/lib/db/repositories";
+import { buildMetadataFromPageRecord } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Flexettle",
-  description:
-    "Privacy Policy for Flexettle.com, operated by Gangaur Realtech and Relocations Pvt Ltd.",
-};
+export const dynamic = "force-dynamic";
 
-export default function PrivacyPolicyPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const [page, settings] = await Promise.all([
+    getPageBySlug("/privacy-policy"),
+    getAllSettings(),
+  ]);
+  if (page) {
+    return buildMetadataFromPageRecord(page, settings.site_global, settings.tracking);
+  }
+  return { title: "Privacy Policy | Flexettle" };
+}
+
+export default async function PrivacyPolicyPage() {
+  const [page, settings] = await Promise.all([
+    getPageBySlug("/privacy-policy"),
+    getAllSettings(),
+  ]);
+
   return (
     <main id="top" className="flex-1 bg-light-surface">
+      <JsonLdScripts schemas={page?.schemas} />
       <section className="border-b border-light-outline-variant">
         <div className="max-w-4xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-3">
           <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
@@ -103,6 +120,14 @@ export default function PrivacyPolicyPage() {
           </p>
         </div>
       </section>
+
+      <PageSectionsRenderer
+        sections={page?.content.sections || []}
+        globalTestimonials={settings.global_testimonials}
+        globalFaqs={settings.global_faqs}
+        whatsappHref={settings.site_global.whatsappHref}
+        phoneDisplay={settings.site_global.phoneDisplay}
+      />
     </main>
   );
 }

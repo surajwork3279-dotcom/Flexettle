@@ -1,11 +1,22 @@
 import type { Metadata } from "next";
 import { SITE_INFO } from "@/data/flexettle";
+import { JsonLdScripts } from "@/components/seo/JsonLdScripts";
+import { PageSectionsRenderer } from "@/components/sections/PageSectionsRenderer";
+import { getAllSettings, getPageBySlug } from "@/lib/db/repositories";
+import { buildMetadataFromPageRecord } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions | Flexettle",
-  description:
-    "Terms and Conditions governing use of Flexettle.com, operated by Gangaur Realtech and Relocations Pvt Ltd.",
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [page, settings] = await Promise.all([
+    getPageBySlug("/terms-and-conditions"),
+    getAllSettings(),
+  ]);
+  if (page) {
+    return buildMetadataFromPageRecord(page, settings.site_global, settings.tracking);
+  }
+  return { title: "Terms & Conditions | Flexettle" };
+}
 
 const TERMS_SECTIONS = [
   {
@@ -38,9 +49,15 @@ const TERMS_SECTIONS = [
   },
 ];
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const [page, settings] = await Promise.all([
+    getPageBySlug("/terms-and-conditions"),
+    getAllSettings(),
+  ]);
+
   return (
     <main id="top" className="flex-1 bg-light-surface">
+      <JsonLdScripts schemas={page?.schemas} />
       <section className="border-b border-light-outline-variant">
         <div className="max-w-4xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-3">
           <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
@@ -82,6 +99,14 @@ export default function TermsPage() {
           .
         </p>
       </section>
+
+      <PageSectionsRenderer
+        sections={page?.content.sections || []}
+        globalTestimonials={settings.global_testimonials}
+        globalFaqs={settings.global_faqs}
+        whatsappHref={settings.site_global.whatsappHref}
+        phoneDisplay={settings.site_global.phoneDisplay}
+      />
     </main>
   );
 }

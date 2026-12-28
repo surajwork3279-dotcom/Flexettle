@@ -9,23 +9,41 @@ import {
   getServiceBySlug,
 } from "@/data/flexettle";
 import { VideoCallBooking } from "@/components/VideoCallBooking";
+import { JsonLdScripts } from "@/components/seo/JsonLdScripts";
+import { PageSectionsRenderer } from "@/components/sections/PageSectionsRenderer";
+import { getAllSettings, getPageBySlug } from "@/lib/db/repositories";
+import {
+  buildMetadataFromPageRecord,
+  buildPageMetadata,
+} from "@/lib/seo/metadata";
 
-export function generateStaticParams() {
-  return ALL_13_SERVICES.map((service) => ({ slug: service.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
-  const service = getServiceBySlug(slug);
-  if (!service) return { title: "Service Not Found | Flexettle" };
-  return {
-    title: `${service.title} | Flexettle Gurugram`,
-    description: service.summary,
-  };
+  const [{ slug }, settings] = await Promise.all([params, getAllSettings()]);
+  const [service, page] = await Promise.all([
+    Promise.resolve(getServiceBySlug(slug)),
+    getPageBySlug(`/services/${slug}`),
+  ]);
+  if (!service) {
+    return { title: "Service Not Found | Flexettle", robots: { index: false, follow: false } };
+  }
+  if (page) {
+    return buildMetadataFromPageRecord(page, settings.site_global, settings.tracking);
+  }
+  return buildPageMetadata(
+    {
+      slugPath: `/services/${slug}`,
+      fallbackTitle: `${service.title} | Flexettle Gurugram`,
+      fallbackDescription: service.summary,
+    },
+    settings.site_global,
+    settings.tracking
+  );
 }
 
 function ExpatDeskPage({ desk }: { desk: "japanese" | "korean" }) {
@@ -360,13 +378,38 @@ export default async function ServiceDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await params;
+  const [{ slug }, settings] = await Promise.all([params, getAllSettings()]);
+  const page = await getPageBySlug(`/services/${slug}`);
 
   if (slug === "property-agent-for-japanese") {
-    return <ExpatDeskPage desk="japanese" />;
+    return (
+      <>
+        <JsonLdScripts schemas={page?.schemas} />
+        <ExpatDeskPage desk="japanese" />
+        <PageSectionsRenderer
+          sections={page?.content.sections || []}
+          globalTestimonials={settings.global_testimonials}
+          globalFaqs={settings.global_faqs}
+          whatsappHref={settings.site_global.whatsappHref}
+          phoneDisplay={settings.site_global.phoneDisplay}
+        />
+      </>
+    );
   }
   if (slug === "property-agent-for-koreans") {
-    return <ExpatDeskPage desk="korean" />;
+    return (
+      <>
+        <JsonLdScripts schemas={page?.schemas} />
+        <ExpatDeskPage desk="korean" />
+        <PageSectionsRenderer
+          sections={page?.content.sections || []}
+          globalTestimonials={settings.global_testimonials}
+          globalFaqs={settings.global_faqs}
+          whatsappHref={settings.site_global.whatsappHref}
+          phoneDisplay={settings.site_global.phoneDisplay}
+        />
+      </>
+    );
   }
 
   const service = getServiceBySlug(slug);
@@ -379,6 +422,7 @@ export default async function ServiceDetailPage({
 
   return (
     <main id="top" className="flex-1">
+      <JsonLdScripts schemas={page?.schemas} />
       <section className="bg-light-surface border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-lg">
           <Link
@@ -497,6 +541,14 @@ export default async function ServiceDetailPage({
           </div>
         </div>
       </section>
+
+      <PageSectionsRenderer
+        sections={page?.content.sections || []}
+        globalTestimonials={settings.global_testimonials}
+        globalFaqs={settings.global_faqs}
+        whatsappHref={settings.site_global.whatsappHref}
+        phoneDisplay={settings.site_global.phoneDisplay}
+      />
 
       <VideoCallBooking id="contact" />
     </main>

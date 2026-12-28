@@ -39,9 +39,16 @@ export function BlogPostView({
             )}
             {post.publishDate && (
               <span className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
-                {formatDisplayDate(post.publishDate)}
+                Published {formatDisplayDate(post.publishDate)}
               </span>
             )}
+            {post.updatedAt &&
+              formatDisplayDate(post.updatedAt) !==
+                formatDisplayDate(post.publishDate) && (
+                <span className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                  · Updated {formatDisplayDate(post.updatedAt)}
+                </span>
+              )}
             {post.author && (
               <span className="font-body text-body-sm text-light-on-surface-variant">
                 By {post.author}
@@ -60,17 +67,22 @@ export function BlogPostView({
           )}
 
           {post.coverImage && (
-            <div className="mt-2 border border-light-outline-variant rounded-lg overflow-hidden bg-light-surface-container-low">
+            <figure className="mt-2 border border-light-outline-variant rounded-lg overflow-hidden bg-light-surface-container-low">
               <img
                 src={post.coverImage}
-                alt={post.title}
+                alt={post.featuredImageAlt || post.title}
                 width={1200}
                 height={675}
                 fetchPriority="high"
                 decoding="async"
                 className="w-full h-72 lg:h-[420px] object-cover"
               />
-            </div>
+              {post.featuredImageCaption && (
+                <figcaption className="px-4 py-2.5 bg-light-surface border-t border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">
+                  {post.featuredImageCaption}
+                </figcaption>
+              )}
+            </figure>
           )}
 
           {post.tags && post.tags.length > 0 && (

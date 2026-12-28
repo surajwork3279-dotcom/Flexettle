@@ -4,26 +4,49 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { SITE_INFO } from "@/data/flexettle";
+import type {
+  NavLinkItem,
+  NavigationSettings,
+  SiteGlobalSettings,
+} from "@/lib/cmsTypes";
 
-const NAV_ITEMS = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "Properties", href: "/properties" },
-  { label: "About Us", href: "/about-us" },
-  { label: "Blogs", href: "/blogs" },
+const DEFAULT_NAV_ITEMS: NavLinkItem[] = [
+  { id: "nav_home", label: "Home", href: "/", enabled: true },
+  { id: "nav_services", label: "Services", href: "/services", enabled: true },
+  { id: "nav_properties", label: "Properties", href: "/properties", enabled: true },
+  { id: "nav_about", label: "About Us", href: "/about-us", enabled: true },
+  { id: "nav_blogs", label: "Blogs", href: "/blogs", enabled: true },
 ];
 
-export function Header() {
+export function Header({
+  siteGlobal,
+  navigation,
+}: {
+  siteGlobal?: SiteGlobalSettings;
+  navigation?: NavigationSettings;
+}) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const navItems = (navigation?.headerLinks || DEFAULT_NAV_ITEMS).filter(
+    (item) => item.enabled
+  );
+
   const isPropertyDetail =
     pathname.startsWith("/properties/") && pathname !== "/properties";
+  const defaultCtaHref = navigation?.headerCtaHref || "/#contact";
   const ctaHref = isPropertyDetail
     ? "#property-cta"
-    : pathname === "/"
+    : pathname === "/" && defaultCtaHref === "/#contact"
       ? "#contact"
-      : "/#contact";
+      : defaultCtaHref;
+
+  const brandName = siteGlobal?.brandName || SITE_INFO.brandName;
+  const tagline = siteGlobal?.tagline || SITE_INFO.tagline;
+  const ctaLabel = navigation?.headerCtaLabel || "Schedule Consultation";
+  const ctaMobileLabel = navigation?.headerCtaMobileLabel || "Consult";
+  const whatsappHref = siteGlobal?.whatsappHref || SITE_INFO.whatsappHref;
+  const phoneDisplay = siteGlobal?.phoneDisplay || SITE_INFO.phoneDisplay;
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -44,10 +67,10 @@ export function Header() {
           </div>
           <div className="flex flex-col min-w-0">
             <span className="font-headline text-title-lg font-semibold tracking-tight leading-none text-light-on-surface">
-              {SITE_INFO.brandName}
+              {brandName}
             </span>
             <span className="hidden sm:block font-label text-label-sm text-light-on-surface-variant tracking-wider uppercase leading-tight mt-0.5">
-              {SITE_INFO.tagline}
+              {tagline}
             </span>
           </div>
         </Link>
@@ -56,18 +79,23 @@ export function Header() {
           aria-label="Primary Navigation"
           className="hidden lg:flex items-center gap-7 shrink-0"
         >
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const active = isActive(item.href);
-            return (
-              <Link
-                key={item.href}
+            const cls = active
+              ? "font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1"
+              : "font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change";
+            return item.openInNewTab ? (
+              <a
+                key={item.id}
                 href={item.href}
-                className={
-                  active
-                    ? "font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1"
-                    : "font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change"
-                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cls}
               >
+                {item.label}
+              </a>
+            ) : (
+              <Link key={item.id} href={item.href} className={cls}>
                 {item.label}
               </Link>
             );
@@ -79,8 +107,8 @@ export function Header() {
             href={ctaHref}
             className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-3.5 sm:px-5 py-2.5 min-h-11 sm:min-h-10 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
           >
-            <span className="sm:hidden">Consult</span>
-            <span className="hidden sm:inline">Schedule Consultation</span>
+            <span className="sm:hidden">{ctaMobileLabel}</span>
+            <span className="hidden sm:inline">{ctaLabel}</span>
           </Link>
 
           <button
@@ -108,18 +136,28 @@ export function Header() {
             aria-label="Mobile Navigation"
             className="max-w-7xl mx-auto flex flex-col gap-1.5"
           >
-            {NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const active = isActive(item.href);
-              return (
+              const cls = active
+                ? "px-3 py-2.5 min-h-11 flex items-center rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg"
+                : "px-3 py-2.5 min-h-11 flex items-center rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg";
+              return item.openInNewTab ? (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className={cls}
+                >
+                  {item.label}
+                </a>
+              ) : (
                 <Link
-                  key={item.href}
+                  key={item.id}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={
-                    active
-                      ? "px-3 py-2.5 min-h-11 flex items-center rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg"
-                      : "px-3 py-2.5 min-h-11 flex items-center rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg"
-                  }
+                  className={cls}
                 >
                   {item.label}
                 </Link>
@@ -128,7 +166,7 @@ export function Header() {
 
             <div className="pt-3 mt-2 border-t border-light-outline-variant">
               <a
-                href={SITE_INFO.whatsappHref}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 rounded bg-light-surface hover:border-light-primary hover:text-light-primary text-light-on-surface border border-light-outline-variant px-4 py-2.5 min-h-11 font-label text-label-lg tabular-nums transition-colors duration-state-change"
@@ -139,7 +177,7 @@ export function Header() {
                 >
                   chat
                 </span>
-                <span>WhatsApp Direct ({SITE_INFO.phoneDisplay})</span>
+                <span>WhatsApp Direct ({phoneDisplay})</span>
               </a>
             </div>
           </nav>

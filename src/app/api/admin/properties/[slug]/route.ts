@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/adminAuth";
+import { requirePermission } from "@/lib/adminAuth";
 import {
   deleteLiveProperty,
   getLiveProperties,
@@ -7,13 +7,14 @@ import {
   upsertLiveProperty,
 } from "@/lib/cmsStore";
 import { slugify } from "@/lib/cmsTypes";
+import { recordAuditLog, recordRevision } from "@/lib/db/repositories";
 import type { PropertyItem } from "@/data/flexettle";
 
 export async function GET(
   _request: Request,
   context: { params: Promise<{ slug: string }> }
 ) {
-  const auth = await requireAdminSession();
+  const auth = await requirePermission("properties.read");
   if (!auth.ok) return auth.response;
 
   const { slug } = await context.params;
@@ -31,7 +32,7 @@ export async function PUT(
   request: Request,
   context: { params: Promise<{ slug: string }> }
 ) {
-  const auth = await requireAdminSession();
+  const auth = await requirePermission("properties.write_content");
   if (!auth.ok) return auth.response;
 
   try {
@@ -62,15 +63,33 @@ export async function PUT(
 
     const saved = await upsertLiveProperty(
       { ...body, name: cleanName, slug: cleanSlug },
-      previousSlug
+      previousSlug,
+      { username: auth.username, role: auth.role }
     );
+
+    await recordRevision({
+      entityType: "property",
+      entityId: saved.slug,
+      snapshot: saved,
+      changeSummary: `Updated property "${saved.name}"`,
+      createdBy: auth.username,
+      createdByRole: auth.role,
+    });
+    await recordAuditLog({
+      userId: auth.user.id,
+      username: auth.username,
+      role: auth.role,
+      action: "property.update",
+      entityType: "property",
+      entityId: saved.slug,
+    });
+
     return NextResponse.json({ ok: true, property: saved });
   } catch (err) {
     return NextResponse.json(
       {
         ok: false,
-        error:
-          err instanceof Error ? err.message : "Failed to save property.",
+        error: err instanceof Error ? err.message : "Failed to save property.",
       },
       { status: 500 }
     );
@@ -81,11 +100,12 @@ export async function DELETE(
   _request: Request,
   context: { params: Promise<{ slug: string }> }
 ) {
-  const auth = await requireAdminSession();
+  const auth = await requirePermission("pages.delete");
   if (!auth.ok) return auth.response;
 
   try {
     const { slug } = await context.params;
+    const existing = await getLivePropertyBySlug(slug);
     const removed = await deleteLiveProperty(slug);
     if (!removed) {
       return NextResponse.json(
@@ -93,6 +113,24 @@ export async function DELETE(
         { status: 404 }
       );
     }
+    if (existing) {
+      await recordRevision({
+        entityType: "property",
+        entityId: slug,
+        snapshot: existing,
+        changeSummary: `Deleted property "${existing.name}"`,
+        createdBy: auth.username,
+        createdByRole: auth.role,
+      });
+    }
+    await recordAuditLog({
+      userId: auth.user.id,
+      username: auth.username,
+      role: auth.role,
+      action: "property.delete",
+      entityType: "property",
+      entityId: slug,
+    });
     return NextResponse.json({ ok: true, deletedSlug: slug });
   } catch (err) {
     return NextResponse.json(

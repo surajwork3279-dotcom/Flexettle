@@ -1,16 +1,35 @@
 import type { Metadata } from "next";
 import { ABOUT_CONTENT, SITE_INFO } from "@/data/flexettle";
 import { VideoCallBooking } from "@/components/VideoCallBooking";
+import { JsonLdScripts } from "@/components/seo/JsonLdScripts";
+import { PageSectionsRenderer } from "@/components/sections/PageSectionsRenderer";
+import { getAllSettings, getPageBySlug } from "@/lib/db/repositories";
+import { buildMetadataFromPageRecord } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Contact Us — Real Estate Consultant in Gurugram | Flexettle",
-  description:
-    "Connect with Flexettle (Gangaur Realtech and Relocations Pvt Ltd) in Gurugram for corporate office leasing, executive expat residences, and real estate investment advisory.",
-};
+export const dynamic = "force-dynamic";
 
-export default function ContactPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const [page, settings] = await Promise.all([
+    getPageBySlug("/contact"),
+    getAllSettings(),
+  ]);
+  if (page) {
+    return buildMetadataFromPageRecord(page, settings.site_global, settings.tracking);
+  }
+  return {
+    title: "Contact Us — Real Estate Consultant in Gurugram | Flexettle",
+  };
+}
+
+export default async function ContactPage() {
+  const [page, settings] = await Promise.all([
+    getPageBySlug("/contact"),
+    getAllSettings(),
+  ]);
+
   return (
     <main id="top" className="flex-1">
+      <JsonLdScripts schemas={page?.schemas} />
       {/* Header Band */}
       <section className="bg-light-surface border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-gutter-sm">
@@ -145,6 +164,14 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <PageSectionsRenderer
+        sections={page?.content.sections || []}
+        globalTestimonials={settings.global_testimonials}
+        globalFaqs={settings.global_faqs}
+        whatsappHref={settings.site_global.whatsappHref}
+        phoneDisplay={settings.site_global.phoneDisplay}
+      />
     </main>
   );
 }

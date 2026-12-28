@@ -2,16 +2,35 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ABOUT_CONTENT, SITE_INFO } from "@/data/flexettle";
 import { VideoCallBooking } from "@/components/VideoCallBooking";
+import { JsonLdScripts } from "@/components/seo/JsonLdScripts";
+import { PageSectionsRenderer } from "@/components/sections/PageSectionsRenderer";
+import { getAllSettings, getPageBySlug } from "@/lib/db/repositories";
+import { buildMetadataFromPageRecord } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "About Us — Corporate Real Estate Consultant in Gurugram | Flexettle",
-  description:
-    "Founded in 2022, Flexettle delivers institutional corporate office leasing, executive expat housing, asset monetization, and advisory across Gurugram and Delhi NCR.",
-};
+export const dynamic = "force-dynamic";
 
-export default function AboutUsPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const [page, settings] = await Promise.all([
+    getPageBySlug("/about-us"),
+    getAllSettings(),
+  ]);
+  if (page) {
+    return buildMetadataFromPageRecord(page, settings.site_global, settings.tracking);
+  }
+  return {
+    title: "About Us — Corporate Real Estate Consultant in Gurugram | Flexettle",
+  };
+}
+
+export default async function AboutUsPage() {
+  const [page, settings] = await Promise.all([
+    getPageBySlug("/about-us"),
+    getAllSettings(),
+  ]);
+
   return (
     <main id="top" className="flex-1">
+      <JsonLdScripts schemas={page?.schemas} />
       {/* Executive Intro */}
       <section className="bg-light-surface border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
@@ -286,6 +305,14 @@ export default function AboutUsPage() {
           </div>
         </div>
       </section>
+
+      <PageSectionsRenderer
+        sections={page?.content.sections || []}
+        globalTestimonials={settings.global_testimonials}
+        globalFaqs={settings.global_faqs}
+        whatsappHref={settings.site_global.whatsappHref}
+        phoneDisplay={settings.site_global.phoneDisplay}
+      />
 
       <VideoCallBooking id="contact" />
     </main>

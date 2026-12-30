@@ -1,10 +1,16 @@
 import { CalBookingEmbed } from "@/components/CalBookingEmbed";
 
-export function VideoCallBooking({ id = "contact" }: { id?: string }) {
+export function VideoCallBooking({
+  id = "contact",
+  className = "bg-light-surface",
+}: {
+  id?: string;
+  className?: string;
+}) {
   return (
-    <section id={id} className="bg-light-surface">
+    <section id={id} className={className}>
       <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg">
-        <div className="border border-light-outline-variant rounded-lg p-gutter-xl lg:p-12 flex flex-col gap-gutter-xl">
+        <div className="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-xl lg:p-12 flex flex-col gap-gutter-xl">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
             <div className="max-w-2xl flex flex-col gap-gutter-sm">
               <span className="font-label text-label-md text-light-primary uppercase tracking-wider">

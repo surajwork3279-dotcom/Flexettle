@@ -6,6 +6,7 @@ import {
   ServicesDirectorySection,
 } from "@/components/HomeInteractiveSections";
 import { HeroPropertyCarousel } from "@/components/HeroPropertyCarousel";
+import { PartnerInquiryTrigger } from "@/components/PartnerInquiryModal";
 import { VideoCallBooking } from "@/components/VideoCallBooking";
 import { JsonLdScripts } from "@/components/seo/JsonLdScripts";
 import { PageSectionsRenderer } from "@/components/sections/PageSectionsRenderer";
@@ -21,16 +22,29 @@ import { buildMetadataFromPageRecord } from "@/lib/seo/metadata";
 
 export const dynamic = "force-dynamic";
 
+const DEFAULT_HOME_H1 =
+  "Trusted Corporate Real Estate Advisory, Commercial Leasing & Housing Services in Gurgaon";
+const DEFAULT_HOME_EYEBROW =
+  "Trusted Corporate Real Estate Advisory, Office Leasing & Housing services";
+const DEFAULT_HOME_INTRO_TEXT =
+  "Welcome to Flexettle.com, your premier partner for corporate real estate advisory Gurgaon. Navigating the fast-paced commercial and residential property market in the Millennium City requires precision, local insight, and unwavering integrity. Whether you are a multinational enterprise setting up a new regional headquarters, a fast-growing startup scaling your team, or an expatriate relocating to NCR, our commercial leasing advisory Gurgaon team delivers seamless, transparent, and data-backed property solutions tailored to your exact operational goals.";
+
 export async function generateMetadata(): Promise<Metadata> {
   const [page, settings] = await Promise.all([
     getPageBySlug("/"),
     getAllSettings(),
   ]);
   if (page) {
-    return buildMetadataFromPageRecord(page, settings.site_global, settings.tracking);
+    return buildMetadataFromPageRecord(
+      page,
+      settings.site_global,
+      settings.tracking
+    );
   }
   return {
-    title: "Flexettle — Corporate Real Estate & Japanese / Korean Expat Advisory",
+    title: "Corporate Real Estate & Commercial Leasing Advisory Gurgaon",
+    description:
+      "Flexettle offers trusted corporate real estate advisory Gurgaon, commercial leasing services, managed workspaces, expat housing, and turnkey office solutions.",
   };
 }
 
@@ -45,17 +59,26 @@ export default async function HomePage() {
   const latestBlogs = blogs.slice(0, 3);
   const testimonials = settings.global_testimonials || [];
 
-  const heroEyebrow =
-    page?.content.heroEyebrow || "Gurugram & Delhi NCR · Est. 2022";
-  const heroH1 =
-    page?.content.h1 || "Trusted Corporate Real Estate & Expat Advisory";
+  const heroEyebrow = page?.content.heroEyebrow || DEFAULT_HOME_EYEBROW;
+  const heroH1 = page?.content.h1 || DEFAULT_HOME_H1;
   const heroIntro = page?.content.intro;
+  const useRichDefaultIntro =
+    !heroIntro || heroIntro.trim() === DEFAULT_HOME_INTRO_TEXT;
+
+  const flexespacesHref =
+    settings.navigation?.ecosystemLinks?.find((l) =>
+      l.id.toLowerCase().includes("flexespace")
+    )?.href || "https://flexespace.vercel.app/";
+  const flexewealthHref =
+    settings.navigation?.ecosystemLinks?.find((l) =>
+      l.id.toLowerCase().includes("flexewealth")
+    )?.href || "https://flexewealth.vercel.app/";
 
   return (
     <main id="top" className="flex-1">
       <JsonLdScripts schemas={page?.schemas} />
 
-      {/* Executive Hero Section */}
+      {/* 1. Banner Section */}
       <section className="bg-light-surface border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
@@ -74,20 +97,26 @@ export default async function HomePage() {
               </h1>
 
               <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-                {heroIntro || (
+                {useRichDefaultIntro ? (
                   <>
-                    Settle + Scale with Flexibility. We partner with multinational
-                    corporations, institutional investors, and dedicated{" "}
+                    Welcome to Flexettle.com, your premier partner for{" "}
                     <strong className="font-semibold text-light-on-surface">
-                      Japanese
-                    </strong>{" "}
-                    and{" "}
+                      corporate real estate advisory Gurgaon
+                    </strong>
+                    . Navigating the fast-paced commercial and residential
+                    property market in the Millennium City requires precision,
+                    local insight, and unwavering integrity. Whether you are a
+                    multinational enterprise setting up a new regional
+                    headquarters, a fast-growing startup scaling your team, or
+                    an expatriate relocating to NCR, our{" "}
                     <strong className="font-semibold text-light-on-surface">
-                      Korean
+                      commercial leasing advisory Gurgaon
                     </strong>{" "}
-                    corporate teams for Grade-A workspaces and executive residences
-                    across Gurugram.
+                    team delivers seamless, transparent, and data-backed
+                    property solutions tailored to your exact operational goals.
                   </>
+                ) : (
+                  heroIntro
                 )}
               </p>
 
@@ -149,19 +178,226 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Full Corporate Services Directory */}
+      {/* 2. End-to-End Corporate Real Estate Services (4 Pillars) */}
       <ServicesDirectorySection />
 
-      {/* Flagship Focus: Dedicated Japanese & Korean Advisory Desks */}
+      {/* 3. Property Agents for Japanese & Korean Companies & Individuals */}
       <ExpatDesksSection />
 
-      {/* Featured Properties & Gurugram Corridors */}
+      {/* 4. About Us – Meet your Corporate Real Estate Advisor */}
+      <section
+        id="about-advisor"
+        className="bg-light-surface-container-low border-b border-light-outline-variant"
+      >
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div className="lg:col-span-7 flex flex-col gap-gutter-md">
+              <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
+                About Us
+              </span>
+              <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+                About Us – Meet your Corporate Real Estate Advisor
+              </h2>
+
+              <div className="flex flex-col gap-4 font-body text-body-md text-light-on-surface-variant text-pretty">
+                <p>
+                  Flexettle was founded with a clear mission: to bring unmatched
+                  transparency, speed, and accountability to{" "}
+                  <strong className="font-semibold text-light-on-surface">
+                    corporate real estate advisory Gurgaon
+                  </strong>
+                  . In a market often crowded with fragmented brokers, we
+                  operate as strategic real estate consultants—aligning every
+                  square foot we lease, build, or manage with your long-term
+                  business objectives.
+                </p>
+                <p>
+                  With deep roots in the NCR property landscape, our leadership
+                  team combines years of institutional{" "}
+                  <strong className="font-semibold text-light-on-surface">
+                    commercial leasing advisory Gurgaon
+                  </strong>{" "}
+                  experience with hands-on execution capabilities. Whether you
+                  are evaluating a{" "}
+                  <strong className="font-semibold text-light-on-surface">
+                    commercial space for rent in Gurgaon
+                  </strong>
+                  , setting up{" "}
+                  <strong className="font-semibold text-light-on-surface">
+                    corporate workspaces Gurgaon
+                  </strong>
+                  , or housing international talent, our{" "}
+                  <strong className="font-semibold text-light-on-surface">
+                    corporate leasing advisory Gurgaon
+                  </strong>{" "}
+                  team treats your transaction like our own investment.
+                </p>
+                <p>
+                  <strong className="font-semibold text-light-on-surface">
+                    Ready to optimize your real estate strategy?
+                  </strong>{" "}
+                  Connect with Flexettle&apos;s{" "}
+                  <strong className="font-semibold text-light-on-surface">
+                    corporate real estate advisory Gurgaon
+                  </strong>{" "}
+                  specialists today to schedule a personalized consultation.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-gutter-md pt-2">
+                <a
+                  href="#contact"
+                  className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+                >
+                  <span>Book Consultation</span>
+                  <span
+                    className="material-symbols-outlined text-[18px]"
+                    aria-hidden="true"
+                  >
+                    arrow_forward
+                  </span>
+                </a>
+                <Link
+                  href="/about-us"
+                  className="inline-flex items-center justify-center gap-2 rounded bg-light-surface hover:bg-light-primary-container text-light-primary border border-light-primary px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+                >
+                  <span>Learn More About Flexettle</span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <figure className="rounded-lg border border-light-outline-variant bg-light-surface overflow-hidden">
+                <div className="aspect-[8/7] w-full bg-light-surface-container-low overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/about-profile.webp"
+                    alt="Flexettle Corporate Real Estate Advisor in Gurgaon"
+                    width={800}
+                    height={704}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <figcaption className="p-5 bg-light-surface border-t border-light-outline-variant flex items-center justify-between gap-4">
+                  <div className="flex flex-col gap-0.5">
+                    <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
+                      Corporate Real Estate Advisor
+                    </span>
+                    <span className="font-body text-body-sm text-light-on-surface-variant">
+                      Flexettle · Gurugram &amp; Delhi NCR
+                    </span>
+                  </div>
+                  <Link
+                    href="/about-us"
+                    className="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:text-light-primary-hover shrink-0"
+                  >
+                    <span>About Us</span>
+                    <span
+                      className="material-symbols-outlined text-[16px]"
+                      aria-hidden="true"
+                    >
+                      arrow_forward
+                    </span>
+                  </Link>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Other Ventures */}
+      <section
+        id="other-ventures"
+        className="bg-light-surface border-b border-light-outline-variant"
+      >
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
+          <div className="flex flex-col gap-gutter-sm max-w-2xl">
+            <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
+              Flexettle Ecosystem
+            </span>
+            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              Other Ventures
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <a
+              href={flexespacesHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-light-surface border border-light-outline-variant hover:border-light-primary rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md transition-colors duration-state-change"
+            >
+              <div className="flex items-start gap-gutter-md">
+                <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                  <span
+                    className="material-symbols-outlined text-[20px]"
+                    aria-hidden="true"
+                  >
+                    corporate_fare
+                  </span>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <h3 className="font-headline text-headline-sm text-light-on-surface">
+                    Flexespaces
+                  </h3>
+                  <p className="font-body text-body-md text-light-on-surface-variant">
+                    Coworking + Coliving
+                  </p>
+                </div>
+              </div>
+              <span
+                className="material-symbols-outlined text-[20px] text-light-primary shrink-0"
+                aria-hidden="true"
+              >
+                open_in_new
+              </span>
+            </a>
+
+            <a
+              href={flexewealthHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-light-surface border border-light-outline-variant hover:border-light-primary rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md transition-colors duration-state-change"
+            >
+              <div className="flex items-start gap-gutter-md">
+                <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                  <span
+                    className="material-symbols-outlined text-[20px]"
+                    aria-hidden="true"
+                  >
+                    account_balance
+                  </span>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <h3 className="font-headline text-headline-sm text-light-on-surface">
+                    Flexewealth
+                  </h3>
+                  <p className="font-body text-body-md text-light-on-surface-variant">
+                    Real estate portfolio management
+                  </p>
+                </div>
+              </div>
+              <span
+                className="material-symbols-outlined text-[20px] text-light-primary shrink-0"
+                aria-hidden="true"
+              >
+                open_in_new
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 6 & 7. Featured Commercial Hubs and Residences + Prime Gurgaon Corridors */}
       <FeaturedPropertiesSection
         properties={properties}
         corridors={corridors}
       />
 
-      {/* Client Testimonials (CMS Managed) */}
+      {/* 8. Testimonies */}
       {testimonials.length > 0 && (
         <section
           id="testimonials"
@@ -185,11 +421,17 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Latest from Flexettle Journal (Blogs) */}
+      {/* 9. Book a 15 mins Call (reordered above News, Blogs & Articles) */}
+      <VideoCallBooking
+        id="contact"
+        className="bg-light-surface-container-low border-b border-light-outline-variant"
+      />
+
+      {/* 10. News, Blogs & Articles */}
       {latestBlogs.length > 0 && (
         <section
           id="journal"
-          className="bg-light-surface-container-low border-b border-light-outline-variant"
+          className="bg-light-surface border-b border-light-outline-variant"
         >
           <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
@@ -198,7 +440,7 @@ export default async function HomePage() {
                   Flexettle Journal
                 </span>
                 <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
-                  Latest Market Insights &amp; Advisory Guides
+                  News, Blogs &amp; Articles
                 </h2>
                 <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
                   Research-backed perspectives on Grade-A commercial leasing,
@@ -285,8 +527,42 @@ export default async function HomePage() {
         phoneDisplay={settings.site_global.phoneDisplay}
       />
 
-      {/* Book a 15-Minute Video Call Section */}
-      <VideoCallBooking id="contact" />
+      {/* 11. Partnerships & Collaborations */}
+      <section
+        id="partnerships"
+        className="bg-light-surface-container-low"
+      >
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg">
+          <div className="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-xl lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-xl">
+            <div className="flex flex-col gap-gutter-sm max-w-2xl">
+              <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
+                Associate With Us
+              </span>
+              <h2 className="font-headline text-headline-lg-mobile lg:text-headline-md text-light-on-surface text-balance">
+                Partnerships &amp; Collaborations
+              </h2>
+              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                We collaborate with Developers, Flex Space Operators, Property
+                Owners, and Realtors / Channel Partners across Gurgaon and Delhi
+                NCR on institutional mandates, asset monetization, and joint
+                ventures.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-gutter-md shrink-0">
+              <PartnerInquiryTrigger
+                label="Partner With Us"
+                className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              />
+              <Link
+                href="/services"
+                className="inline-flex items-center justify-center gap-2 rounded bg-light-surface hover:bg-light-primary-container text-light-primary border border-light-primary px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              >
+                <span>Explore Services</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

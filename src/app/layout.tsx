@@ -52,7 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
     {
       slugPath: "/",
       fallbackTitle:
-        "Flexettle — Corporate Real Estate & Japanese / Korean Expat Advisory",
+        "Corporate Real Estate & Commercial Leasing Advisory Gurgaon",
       fallbackDescription: settings.site_global.defaultMetaDescription,
       fallbackImage: settings.site_global.defaultOgImage,
     },

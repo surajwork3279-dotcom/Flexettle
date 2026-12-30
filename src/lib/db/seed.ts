@@ -111,7 +111,7 @@ export function buildDefaultSettings(): SiteSettingsBundle {
       siteUrl: DEFAULT_SITE_URL,
       defaultMetaTitleSuffix: "| Flexettle",
       defaultMetaDescription:
-        "Corporate real estate advisory in Gurugram & Delhi NCR — Grade-A offices, luxury expat residences, and dedicated Japanese & Korean advisory desks.",
+        "Flexettle offers trusted corporate real estate advisory Gurgaon, commercial leasing services, managed workspaces, expat housing, and turnkey office solutions.",
       defaultOgImage: "/images/hero-cyber-city.webp",
       phoneDisplay: SITE_INFO.phoneDisplay,
       phoneHref: SITE_INFO.phoneHref,
@@ -390,15 +390,16 @@ export function buildSeedPages(): PageRecord[] {
       status: "published",
       sortOrder: 1,
       content: {
-        heroEyebrow: "Gurugram & Delhi NCR · Est. 2022",
-        h1: "Trusted Corporate Real Estate & Expat Advisory",
+        heroEyebrow:
+          "Trusted Corporate Real Estate Advisory, Office Leasing & Housing services",
+        h1: "Trusted Corporate Real Estate Advisory, Commercial Leasing & Housing Services in Gurgaon",
         intro:
-          "Settle + Scale with Flexibility. We partner with multinational corporations, institutional investors, and dedicated Japanese and Korean corporate teams for Grade-A workspaces and executive residences across Gurugram.",
+          "Welcome to Flexettle.com, your premier partner for corporate real estate advisory Gurgaon. Navigating the fast-paced commercial and residential property market in the Millennium City requires precision, local insight, and unwavering integrity. Whether you are a multinational enterprise setting up a new regional headquarters, a fast-growing startup scaling your team, or an expatriate relocating to NCR, our commercial leasing advisory Gurgaon team delivers seamless, transparent, and data-backed property solutions tailored to your exact operational goals.",
         sections: [],
       },
       seo: createDefaultSeo(
-        "Flexettle — Corporate Real Estate & Japanese / Korean Expat Advisory",
-        "Corporate real estate advisory in Gurugram & Delhi NCR — Grade-A offices, luxury expat residences, and dedicated Japanese & Korean advisory desks.",
+        "Corporate Real Estate & Commercial Leasing Advisory Gurgaon",
+        "Flexettle offers trusted corporate real estate advisory Gurgaon, commercial leasing services, managed workspaces, expat housing, and turnkey office solutions.",
         "/",
         "website",
         "/images/hero-cyber-city.webp"
@@ -409,8 +410,8 @@ export function buildSeedPages(): PageRecord[] {
         makeWebPageSchema(
           siteUrl,
           "/",
-          "Flexettle — Corporate Real Estate & Expat Advisory",
-          "Corporate real estate advisory in Gurugram & Delhi NCR."
+          "Corporate Real Estate & Commercial Leasing Advisory Gurgaon",
+          "Flexettle offers trusted corporate real estate advisory Gurgaon, commercial leasing services, managed workspaces, expat housing, and turnkey office solutions."
         ),
       ],
       customHead: "",
@@ -437,12 +438,12 @@ export function buildSeedPages(): PageRecord[] {
         heroEyebrow: "Institutional Advisory · 13 Specialized Services",
         h1: "Services Offered by Flexettle",
         intro:
-          "At Flexettle, we collaborate with Owners, Corporates, Developers, Flex Space Operators, and Realtors across Gurugram, Delhi, and the NCR region.",
+          "Flexettle Services deliver data-driven, end-to-end real estate solutions across Gurugram, Delhi, and NCR, built for owners, corporates, developers, flex space operators, and realtors. From spatial optimization to long-term wealth creation, every engagement is structured to protect downside risk and maximize yields.",
         sections: [],
       },
       seo: createDefaultSeo(
-        "Corporate Real Estate Services in Gurugram | Flexettle",
-        "Explore all 13 corporate real estate, workspace advisory, corporate housing, asset monetization, and dedicated Japanese & Korean property services offered by Flexettle.",
+        "Commercial Leasing & Asset Management in Delhi NCR | Flexettle",
+        "Flexettle offers institutional-grade commercial leasing, corporate housing, portfolio management, and turnkey flex space solutions across Gurgaon, Delhi & NCR.",
         "/services",
         "website"
       ),
@@ -450,8 +451,8 @@ export function buildSeedPages(): PageRecord[] {
         makeWebPageSchema(
           siteUrl,
           "/services",
-          "Corporate Real Estate Services in Gurugram",
-          "13 corporate real estate and expat advisory services across Gurugram & Delhi NCR."
+          "Commercial Leasing & Asset Management in Delhi NCR | Flexettle",
+          "Flexettle offers institutional-grade commercial leasing, corporate housing, portfolio management, and turnkey flex space solutions across Gurgaon, Delhi & NCR."
         ),
         makeBreadcrumbSchema(siteUrl, [
           { name: "Home", path: "/" },
@@ -530,8 +531,8 @@ export function buildSeedPages(): PageRecord[] {
         sections: [],
       },
       seo: createDefaultSeo(
-        "About Us — Corporate Real Estate Consultant in Gurugram | Flexettle",
-        "Founded in 2022, Flexettle delivers institutional corporate office leasing, executive expat housing, asset monetization, and advisory across Gurugram and Delhi NCR.",
+        "Corporate Property Consultant Gurgaon | Commercial & Housing",
+        "Looking for Corporate Property Experts in Gurgaon? Flexettle simplifies commercial office leasing, buy/sell investments, and corporate housing in Delhi NCR.",
         "/about-us",
         "website",
         "/images/about-profile.webp"
@@ -540,8 +541,8 @@ export function buildSeedPages(): PageRecord[] {
         makeWebPageSchema(
           siteUrl,
           "/about-us",
-          "About Us — Flexettle",
-          "Corporate real estate consultancy operated by Gangaur Realtech and Relocations Pvt Ltd."
+          "Corporate Property Consultant Gurgaon | Commercial & Housing",
+          "Looking for Corporate Property Experts in Gurgaon? Flexettle simplifies commercial office leasing, buy/sell investments, and corporate housing in Delhi NCR."
         ),
         makeBreadcrumbSchema(siteUrl, [
           { name: "Home", path: "/" },

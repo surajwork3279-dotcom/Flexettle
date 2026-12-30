@@ -1253,88 +1253,106 @@ export const KOREAN_DESK_CONTENT = {
 };
 
 export const ABOUT_CONTENT = {
+  whoWeAreSubheading:
+    "Premier Corporate Property Consultant Gurgaon: Commercial Leasing & Executive Housing",
   whoWeAre:
-    'Founded in 2022, FLEXETTLE: Your Hospitality + Real Estate Partner is built on a name that fuses "Flexibility" and "Settle-in," perfectly expressing our guiding spirit: "Settle + Scale with Flexibility." As a premier Corporate Real Estate Consultant in Gurugram, we bridge the gap between business ambitions and physical workspaces with tailor-made property strategies. Our team of Corporate Property Experts in Delhi NCR provides data-driven advice for every Commercial Lease, Executive Relocation, and Investment Portfolio. Our full-lifecycle capabilities allow us to Acquire Real Estate, Transform the Infrastructure, Manage Daily Operations, and Market the Asset to convert traditional properties into high-yield, flexible managed solutions.',
+    'Founded in 2022, FLEXETTLE: Your Hospitality + Real Estate Partner is built on a name that fuses "Flexibility" and "Settle-in," perfectly expressing our guiding spirit: ‘Settle + Scale with Flexibility’. As a premier Corporate Real Estate Consultant Gurgaon, we bridge the gap between your business ambitions and physical workspaces through tailor-made property strategies.',
+  whoWeAreParagraph2:
+    "Our team of dedicated Corporate Property Experts Gurgaon and the wider Delhi NCR region provides data-driven advice for every commercial lease, executive relocation, and investment portfolio. Unlike a traditional Real Estate Agent in Gurgaon, our full-lifecycle capabilities allow us to acquire real estate, transform the infrastructure, manage daily operations, and market the asset—converting traditional properties into high-yield, flexible managed solutions.",
+  whoWeArePillarsIntro:
+    "As your trusted Corporate Property Consultant Gurgaon, we drive client success by being:",
   whoWeArePillars: [
     {
       title: "Empathic",
-      description: "Aligned closely with your business goals and employee relocation priorities.",
+      description: "toward your unique business goals and team culture.",
     },
     {
       title: "Adaptable",
-      description: "Culturally fluent across multinational, Japanese, Korean, and Indian corporate expectations.",
+      description: "to diverse corporate environments and evolving market situations.",
     },
     {
       title: "Proactive",
-      description: "Sharp problem-solving acumen from scouting through lease registration and operations.",
+      description: "with sharp problem-solving acumen at every stage of your transaction.",
     },
   ],
   whatWeDoIntro:
-    "Whether you are a scaling startup, enterprise, or institutional investor, we act as your trusted Real Estate Advisor in Gurugram—simplifying Commercial Property Acquisition, Leasing, and Portfolio Management.",
+    "Whether you are a scaling startup, an established enterprise, or an institutional investor, we act as your strategic Real Estate Consultant in Gurgaon. We simplify the complexities of commercial property acquisition, leasing, and portfolio management so you never have to navigate the market alone.",
+  whatWeDoSubIntro:
+    "As a full-service Corporate Property Consultant Gurgaon, we deliver specialized solutions across every sector:",
   whatWeDoItems: [
     {
       title: "Office Space Leasing",
-      description: "End-to-end sourcing, benchmarking, compliance checks, and final lease negotiations.",
+      description: "End-to-end support from initial workspace sourcing to final lease negotiations.",
     },
     {
       title: "Investment Advisory",
-      description: "High-yield commercial assets, pre-leased properties, and strategic space monetization.",
+      description: "Curated access to high-yield commercial assets and portfolio growth strategies.",
     },
     {
       title: "Tenant Representation",
-      description: "Conflict-free corporate advocacy ensuring optimal commercial terms and legal clarity.",
+      description: "Conflict-free advocacy designed exclusively to protect your company's bottom line.",
     },
   ],
   whatWeDoValues:
-    "Guided by Continuous Innovation and Unwavering Commitment, we redefine Real Estate Advisory by delivering Enterprise Leasing, Corporate Housing, Asset Investments, and Monetization for everyone from freelancers to Fortune 500 MNCs.",
+    "Guided by our core values of continuous innovation and unwavering commitment, our Corporate Property Experts Gurgaon redefine real estate advisory by delivering enterprise leasing, corporate housing, asset investments, and monetization to everyone from freelancers to Fortune 500 MNCs.",
   whyChooseIntro:
-    "The Gurugram commercial market moves fast. Businesses need strategic advisors who look beyond immediate transactions. Flexettle stands out through our client-centric methodology:",
+    "The Gurgaon commercial market moves fast, and businesses need a strategic Corporate Real Estate Consultant Gurgaon who looks far beyond immediate transactions. Flexettle stands out among Property Experts in Gurgaon because of our transparent, client-centric approach:",
   whyChooseItems: [
     {
       icon: "analytics",
       title: "Local Market Intel",
-      description: "Deep hyper-local intelligence on micro-market developments, rents, and zoning laws.",
+      description: "Deep, actionable intelligence on upcoming developments, micro-markets, and zoning laws.",
     },
     {
       icon: "handshake",
       title: "Favourable Terms",
-      description: "Strong landlord and developer networks securing optimal lease structures and fit-out periods.",
+      description: "Strong developer and landlord networks that ensure optimal lease structures and cost savings.",
     },
     {
       icon: "verified_user",
       title: "Transparent Process",
-      description: "Strict adherence to regulatory compliance, NOC audits, and complete legal clarity.",
+      description: "Strict adherence to regulatory compliance, clear documentation, and legal clarity.",
     },
     {
       icon: "tune",
       title: "Tailored Solutions",
-      description: "Workspaces and executive residences matched precisely to your culture, timeline, and budget.",
+      description: "Workspaces and residences matched specifically to your corporate culture and budget.",
     },
   ],
+  whyChooseClosing:
+    "Working alongside a dedicated Property Consultant in Gurgaon means gaining a partner who unites owners, corporates, developers, and realtors to streamline premium Delhi-NCR transactions through trust and performance. As your Corporate Property Consultant Gurgaon, we handle every property complexity so you can focus entirely on scaling your business operations.",
+  howWeCanHelpIntro:
+    "Ready to make your next strategic move? Connect with a Corporate Real Estate Consultant Gurgaon today to explore how our team can support your growth:",
   howWeCanHelp: [
     {
       title: "Book a Property Consultation Gurugram",
-      description: "Schedule a strategic session aligning commercial or residential goals with verified market opportunities.",
+      description:
+        "Schedule a strategic session with a Property Agent in Gurgaon to align your commercial or residential goals with verified market opportunities.",
     },
     {
       title: "Talk to a Property Consultant Gurugram",
-      description: "Connect directly with a local specialist for immediate market trends, rental benchmarks, and high-yield corridors.",
+      description:
+        "Connect directly with our Corporate Property Experts Gurgaon for immediate market trends, rental benchmarks, and high-yield investment corridors.",
     },
     {
       title: "Buy & Sell Property Services in Gurugram",
-      description: "Navigate institutional transactions with verified listings, legal due diligence, and accurate market valuations.",
+      description:
+        "Navigate institutional transactions and Buy Sell Property in Gurgaon with verified listings, thorough legal due diligence, and accurate market valuations.",
     },
     {
       title: "Lease & Rent Property Services in Gurugram",
-      description: "Secure Grade-A corporate offices or luxury executive residences tailored to MNC teams and families.",
+      description:
+        "Secure Grade-A corporate offices or Lease Rent Property in Gurgaon featuring luxury executive residences tailored to MNC teams and families.",
     },
     {
       title: "Get a Real Estate Quote Gurugram",
-      description: "Receive transparent financial breakdowns, competitive project comparisons, and investment yield estimates.",
+      description:
+        "Receive transparent financial breakdowns, competitive project comparisons, and reliable investment yield estimates from a leading Corporate Real Estate Consultant Gurgaon.",
     },
     {
       title: "Schedule a Site Visit Gurugram",
-      description: "Arrange guided executive tours of Gurugram's top commercial towers and gated residential estates.",
+      description:
+        "Arrange guided executive tours of Gurugram's top commercial towers and gated residential estates with our Property Experts in Gurgaon.",
     },
   ],
 };

@@ -162,6 +162,44 @@ async function initializeStorage(): Promise<void> {
           ]
         );
       }
+    } else {
+      // Idempotent content refresh: if core pages still have the legacy initial seed metadata,
+      // upgrade them to the updated SEO copy without overwriting any admin-customized pages.
+      const seedPages = buildSeedPages();
+      const legacyTitles: Record<string, string> = {
+        page_home:
+          "Flexettle — Corporate Real Estate & Japanese / Korean Expat Advisory",
+        page_about:
+          "About Us — Corporate Real Estate Consultant in Gurugram | Flexettle",
+        page_services:
+          "Corporate Real Estate Services in Gurugram | Flexettle",
+      };
+      for (const [pageId, oldTitle] of Object.entries(legacyTitles)) {
+        const fresh = seedPages.find((p) => p.id === pageId);
+        if (!fresh) continue;
+        await pgQuery(
+          `UPDATE flexettle_pages
+           SET content = jsonb_set(
+                 jsonb_set(
+                   jsonb_set(content, '{heroEyebrow}', to_jsonb($2::text)),
+                   '{h1}', to_jsonb($3::text)
+                 ),
+                 '{intro}', to_jsonb($4::text)
+               ),
+               seo = $5::jsonb,
+               updated_at = NOW()
+           WHERE id = $1
+             AND seo->>'metaTitle' = $6`,
+          [
+            pageId,
+            fresh.content.heroEyebrow ?? "",
+            fresh.content.h1,
+            fresh.content.intro ?? "",
+            JSON.stringify(fresh.seo),
+            oldTitle,
+          ]
+        );
+      }
     }
 
     // Seed blogs

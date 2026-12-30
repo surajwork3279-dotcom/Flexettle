@@ -11,6 +11,10 @@ import {
   SITE_INFO,
 } from "@/data/flexettle";
 import {
+  DEFAULT_BLOG_FAQS,
+  SEEDED_BLOG_FAQS_BY_SLUG,
+} from "@/lib/blogFaqs";
+import {
   BLOG_CATEGORIES,
   createDefaultSeo,
   slugify,
@@ -945,7 +949,7 @@ export function buildInitialBlogs(): BlogPost[] {
       comparisonRows: isFeaturedPost
         ? FEATURED_BLOG_POST.comparisonRows
         : undefined,
-      faqs: isFeaturedPost ? FEATURED_BLOG_POST.faqs : undefined,
+      faqs: SEEDED_BLOG_FAQS_BY_SLUG[b.slug] ?? DEFAULT_BLOG_FAQS,
       updatedAt: "2026-12-09T00:00:00.000Z",
     };
   });

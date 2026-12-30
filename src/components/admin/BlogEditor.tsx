@@ -509,6 +509,155 @@ export function BlogEditor({
               onChange={(contentHtml) => setDraft({ ...draft, contentHtml })}
             />
           </div>
+
+          {/* FAQ Accordion Manager */}
+          <div className="rounded-lg bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="font-headline text-title-md text-light-on-surface">
+                  FAQ Accordion Items ({(draft.faqs || []).length})
+                </h3>
+                <p className="font-body text-body-sm text-light-on-surface-variant">
+                  Every blog post renders an interactive FAQ accordion and auto-emits{" "}
+                  <code>FAQPage</code> JSON-LD. Add post-specific questions below
+                  (if left empty, default Flexettle advisory FAQs are shown).
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setDraft((prev) => ({
+                    ...prev,
+                    faqs: [
+                      ...(prev.faqs || []),
+                      { question: "", answer: "" },
+                    ],
+                  }))
+                }
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-primary text-light-primary hover:bg-light-primary-container font-label text-label-sm shrink-0"
+              >
+                <span className="material-symbols-outlined text-[16px]">
+                  add
+                </span>
+                <span>Add FAQ Item</span>
+              </button>
+            </div>
+
+            {(draft.faqs || []).length === 0 ? (
+              <div className="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4 font-body text-body-sm text-light-on-surface-variant">
+                No custom FAQs added yet. Click <strong>Add FAQ Item</strong> to
+                author custom questions for this post, or leave empty to display
+                the default Flexettle FAQ accordion.
+              </div>
+            ) : (
+              <div className="flex flex-col gap-3">
+                {(draft.faqs || []).map((faq, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-label-sm text-light-primary">
+                        FAQ #{idx + 1}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          disabled={idx === 0}
+                          aria-label={`Move FAQ ${idx + 1} up`}
+                          onClick={() => {
+                            setDraft((prev) => {
+                              const next = [...(prev.faqs || [])];
+                              if (idx <= 0) return prev;
+                              [next[idx - 1], next[idx]] = [
+                                next[idx],
+                                next[idx - 1],
+                              ];
+                              return { ...prev, faqs: next };
+                            });
+                          }}
+                          className="p-1 rounded border border-light-outline-variant bg-light-surface disabled:opacity-40 hover:border-light-primary"
+                        >
+                          <span className="material-symbols-outlined text-[16px]">
+                            arrow_upward
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          disabled={idx === (draft.faqs || []).length - 1}
+                          aria-label={`Move FAQ ${idx + 1} down`}
+                          onClick={() => {
+                            setDraft((prev) => {
+                              const next = [...(prev.faqs || [])];
+                              if (idx >= next.length - 1) return prev;
+                              [next[idx + 1], next[idx]] = [
+                                next[idx],
+                                next[idx + 1],
+                              ];
+                              return { ...prev, faqs: next };
+                            });
+                          }}
+                          className="p-1 rounded border border-light-outline-variant bg-light-surface disabled:opacity-40 hover:border-light-primary"
+                        >
+                          <span className="material-symbols-outlined text-[16px]">
+                            arrow_downward
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          aria-label={`Remove FAQ ${idx + 1}`}
+                          onClick={() => {
+                            setDraft((prev) => ({
+                              ...prev,
+                              faqs: (prev.faqs || []).filter(
+                                (_, i) => i !== idx
+                              ),
+                            }));
+                          }}
+                          className="p-1 rounded border border-light-outline-variant bg-light-surface text-light-error hover:border-light-error"
+                        >
+                          <span className="material-symbols-outlined text-[16px]">
+                            delete
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <input
+                      type="text"
+                      value={faq.question}
+                      onChange={(e) => {
+                        const question = e.target.value;
+                        setDraft((prev) => ({
+                          ...prev,
+                          faqs: (prev.faqs || []).map((item, i) =>
+                            i === idx ? { ...item, question } : item
+                          ),
+                        }));
+                      }}
+                      placeholder="Question (e.g., What lease lock-in terms are typical in Gurugram?)"
+                      className="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-body-sm"
+                    />
+                    <textarea
+                      rows={3}
+                      value={faq.answer}
+                      onChange={(e) => {
+                        const answer = e.target.value;
+                        setDraft((prev) => ({
+                          ...prev,
+                          faqs: (prev.faqs || []).map((item, i) =>
+                            i === idx ? { ...item, answer } : item
+                          ),
+                        }));
+                      }}
+                      placeholder="Clear, concise answer shown when the accordion item expands..."
+                      className="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-body-sm"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       )}
 
@@ -557,9 +706,10 @@ export function BlogEditor({
               }
             />
             <span>
-              Auto-generate valid <code>BlogPosting</code> &amp;{" "}
-              <code>BreadcrumbList</code> JSON-LD (automatically overridden if
-              you add a custom schema of the same type)
+              Auto-generate valid <code>BlogPosting</code>,{" "}
+              <code>BreadcrumbList</code> &amp; <code>FAQPage</code> JSON-LD
+              (automatically overridden if you add a custom schema of the same
+              type)
             </span>
           </label>
           <SchemaEntityEditor

@@ -44,6 +44,7 @@ function createEmptyBlog(): BlogPost {
     seo: createDefaultSeo("", "", "/blogs/new-post", "article"),
     schemas: [],
     disableAutoSchema: false,
+    faqs: [],
     updatedAt: new Date().toISOString(),
   };
 }

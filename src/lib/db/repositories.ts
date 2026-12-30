@@ -222,6 +222,18 @@ async function initializeStorage(): Promise<void> {
           ]
         );
       }
+    } else {
+      // Backfill topic-specific FAQs on seeded blogs that have no FAQs saved yet
+      for (const b of buildInitialBlogs()) {
+        if (!b.faqs || b.faqs.length === 0) continue;
+        await pgQuery(
+          `UPDATE flexettle_blogs
+           SET data = jsonb_set(data, '{faqs}', $2::jsonb, true)
+           WHERE slug = $1
+             AND (data->'faqs' IS NULL OR jsonb_typeof(data->'faqs') <> 'array' OR jsonb_array_length(data->'faqs') = 0)`,
+          [b.slug, JSON.stringify(b.faqs)]
+        );
+      }
     }
 
     // Seed taxonomies

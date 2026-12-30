@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { resolveBlogFaqs } from "@/lib/blogFaqs";
 import { formatDisplayDate, type BlogPost } from "@/lib/cmsTypes";
+import { FaqAccordionList } from "@/components/sections/InteractiveSections";
 import { VideoCallBooking } from "@/components/VideoCallBooking";
 
 export function BlogPostView({
@@ -9,6 +11,8 @@ export function BlogPostView({
   post: BlogPost;
   isPreview?: boolean;
 }) {
+  const faqItems = resolveBlogFaqs(post);
+  const hasComparison = Boolean(post.comparisonRows && post.comparisonRows.length > 0);
   return (
     <article className="flex-1">
       <section className="bg-light-surface border-b border-light-outline-variant">
@@ -163,33 +167,36 @@ export function BlogPostView({
         </section>
       )}
 
-      {/* Optional FAQs */}
-      {post.faqs && post.faqs.length > 0 && (
-        <section className="bg-light-surface border-b border-light-outline-variant">
-          <div className="max-w-5xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-gutter-md">
-            <h2 className="font-headline text-headline-md text-light-on-surface">
-              Frequently Asked Questions
-            </h2>
-            <div className="flex flex-col gap-gutter-md">
-              {post.faqs.map((faq, idx) => (
-                <div
-                  key={`${faq.question}-${idx}`}
-                  className="border border-light-outline-variant rounded-md p-6 flex flex-col gap-2"
-                >
-                  <h3 className="font-title text-title-md text-light-on-surface">
-                    {faq.question}
-                  </h3>
-                  <p className="font-body text-body-sm text-light-on-surface-variant">
-                    {faq.answer}
-                  </p>
-                </div>
-              ))}
+      {/* FAQ Accordion (Rendered on every blog post) */}
+      {faqItems.length > 0 && (
+        <section
+          id="faqs"
+          className={`${
+            hasComparison ? "bg-light-surface" : "bg-light-surface-container-low"
+          } border-b border-light-outline-variant`}
+        >
+          <div className="max-w-5xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-gutter-lg">
+            <div className="flex flex-col gap-gutter-xs">
+              <span className="font-label text-label-md text-light-primary uppercase tracking-wider">
+                Common Questions
+              </span>
+              <h2 className="font-headline text-headline-md text-light-on-surface">
+                Frequently Asked Questions
+              </h2>
             </div>
+            <FaqAccordionList items={faqItems} />
           </div>
         </section>
       )}
 
-      {!isPreview && <VideoCallBooking id="contact" />}
+      {!isPreview && (
+        <VideoCallBooking
+          id="contact"
+          className={
+            hasComparison ? "bg-light-surface-container-low" : "bg-light-surface"
+          }
+        />
+      )}
     </article>
   );
 }

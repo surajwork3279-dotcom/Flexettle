@@ -1,4 +1,5 @@
 import { SITE_INFO } from "@/data/flexettle";
+import { resolveBlogFaqs } from "@/lib/blogFaqs";
 import {
   normalizePagePath,
   type BlogPost,
@@ -521,7 +522,8 @@ export function buildAutoBlogSchemas(
     ),
   };
 
-  return [blogPosting, breadcrumbs];
+  const faqSchema = buildAutoFaqSchema(resolveBlogFaqs(post));
+  return faqSchema ? [blogPosting, breadcrumbs, faqSchema] : [blogPosting, breadcrumbs];
 }
 
 export function buildAutoFaqSchema(faqs: FaqSectionItem[]): SchemaEntity | null {

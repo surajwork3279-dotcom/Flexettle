@@ -20,8 +20,6 @@ export function Footer({
     siteGlobal?.corporateOffice || SITE_INFO.corporateOfficeFull;
   const registeredOffice =
     siteGlobal?.registeredOffice || SITE_INFO.registeredOfficeFull;
-  const whatsappHref = siteGlobal?.whatsappHref || SITE_INFO.whatsappHref;
-  const phoneDisplay = siteGlobal?.phoneDisplay || SITE_INFO.phoneDisplay;
   const copyright =
     navigation?.footerCopyright ||
     `© 2026 Flexettle (${siteGlobal?.legalEntity || SITE_INFO.legalEntity}). All rights reserved.`;
@@ -180,23 +178,13 @@ export function Footer({
                   Instagram
                 </a>
               )}
-              {socials.twitter && (
-                <a
-                  href={socials.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
-                >
-                  X
-                </a>
-              )}
             </div>
           </div>
 
-          {/* Column 4: Office Addresses & Contact */}
+          {/* Column 4: Office Addresses */}
           <div className="flex flex-col gap-3.5">
             <h3 className="font-label text-label-md tracking-wider uppercase text-light-on-surface">
-              OFFICE ADDRESSES &amp; CONTACT
+              OFFICE ADDRESSES
             </h3>
             <p className="font-body text-body-sm text-light-on-surface-variant leading-relaxed">
               <strong className="font-semibold text-light-on-surface">
@@ -210,14 +198,6 @@ export function Footer({
               </strong>{" "}
               {registeredOffice}
             </p>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-label text-label-md text-light-primary hover:text-light-primary-hover hover:underline tabular-nums w-fit pt-1 transition-colors duration-state-change"
-            >
-              WhatsApp: {phoneDisplay}
-            </a>
           </div>
         </div>
 

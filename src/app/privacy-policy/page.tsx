@@ -107,14 +107,14 @@ export default async function PrivacyPolicyPage() {
               rel="noopener noreferrer"
               className="text-light-primary hover:underline font-medium"
             >
-              WhatsApp ({SITE_INFO.phoneDisplay})
+              WhatsApp
             </a>{" "}
-            or email{" "}
+            or schedule a consultation on our{" "}
             <a
-              href={`mailto:${SITE_INFO.email}`}
+              href="/contact"
               className="text-light-primary hover:underline font-medium"
             >
-              {SITE_INFO.email}
+              Contact page
             </a>
             .
           </p>

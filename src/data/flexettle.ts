@@ -115,7 +115,6 @@ export const SITE_INFO = {
     linkedin: "https://www.linkedin.com/company/flexettle",
     facebook: "https://www.facebook.com/flexettle",
     instagram: "https://www.instagram.com/flexettle",
-    twitter: "https://www.twitter.com/flexettle",
   },
 };
 

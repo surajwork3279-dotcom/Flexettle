@@ -117,9 +117,9 @@ function ExpatDeskPage({ desk }: { desk: "japanese" | "korean" }) {
                 className="inline-flex items-center justify-center gap-2 rounded bg-light-surface hover:bg-light-primary-container text-light-primary border border-light-primary px-6 py-3 min-h-11 font-label text-label-lg tabular-nums transition-colors duration-state-change ease-state-change"
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                  call
+                  chat
                 </span>
-                <span>WhatsApp {SITE_INFO.phoneDisplay}</span>
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
           </div>

@@ -1,9 +1,7 @@
 import { Fragment } from "react";
-import { SITE_INFO } from "@/data/flexettle";
 import type { NavigationSettings, SiteGlobalSettings } from "@/lib/cmsTypes";
 
 export function EcosystemBar({
-  siteGlobal,
   navigation,
 }: {
   siteGlobal?: SiteGlobalSettings;
@@ -26,9 +24,6 @@ export function EcosystemBar({
       openInNewTab: true,
     },
   ]).filter((l) => l.enabled);
-
-  const whatsappHref = siteGlobal?.whatsappHref || SITE_INFO.whatsappHref;
-  const phoneDisplay = siteGlobal?.phoneDisplay || SITE_INFO.phoneDisplay;
 
   return (
     <div className="bg-light-surface-container-low border-b border-light-outline-variant">
@@ -70,21 +65,6 @@ export function EcosystemBar({
             </Fragment>
           ))}
         </div>
-
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-mono text-label-sm font-semibold uppercase tracking-wider text-light-primary hover:text-light-primary-hover tabular-nums transition-colors duration-state-change shrink-0"
-        >
-          <span
-            className="material-symbols-outlined text-[14px]"
-            aria-hidden="true"
-          >
-            chat
-          </span>
-          <span>WHATSAPP: {phoneDisplay}</span>
-        </a>
       </div>
     </div>
   );

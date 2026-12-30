@@ -269,7 +269,6 @@ export function createSchemaTemplate(
       legalName: SITE_INFO.legalEntity,
       url: siteUrl,
       logo: `${siteUrl}/icon.svg`,
-      telephone: SITE_INFO.phoneDisplay,
       address: {
         "@type": "PostalAddress",
         streetAddress: "1st Floor, Plot No 44, Sector 44, near HUDA City Centre",
@@ -278,7 +277,7 @@ export function createSchemaTemplate(
         postalCode: "122003",
         addressCountry: "IN",
       },
-      sameAs: Object.values(SITE_INFO.socials),
+      sameAs: Object.values(SITE_INFO.socials).filter(Boolean),
     },
     WebSite: {
       "@context": "https://schema.org",
@@ -309,7 +308,6 @@ export function createSchemaTemplate(
       description: desc,
       url: fullUrl,
       image,
-      telephone: SITE_INFO.phoneDisplay,
       priceRange: "₹₹₹",
       areaServed: "Gurugram, Delhi NCR",
       address: {

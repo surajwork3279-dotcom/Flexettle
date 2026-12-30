@@ -18,7 +18,7 @@ export const DEFAULT_BLOG_FAQS: FaqItem[] = [
     question:
       "How can we schedule a consultation or request current availability and rental benchmarks?",
     answer:
-      "You can book a 15-minute advisory video call directly through the booking calendar below or reach our Gurugram advisory desk on WhatsApp at +91 98995 57876 for verified listings and current market benchmarks.",
+      "You can book a 15-minute advisory video call directly through the booking calendar below or reach our Gurugram advisory desk on WhatsApp for verified listings and current market benchmarks.",
   },
 ];
 

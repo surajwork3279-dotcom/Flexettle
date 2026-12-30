@@ -260,6 +260,13 @@ async function initializeStorage(): Promise<void> {
       );
     }
 
+    // Remove legacy Twitter/X link from stored site_global socials if still present
+    await pgQuery(
+      `UPDATE flexettle_settings
+       SET value = value #- '{socials,twitter}', updated_at = NOW()
+       WHERE key = 'site_global' AND value->'socials' ? 'twitter'`
+    );
+
     // Index media if empty
     const mediaCount = await pgQuery<{ c: string }>(
       "SELECT COUNT(*)::text AS c FROM flexettle_media"

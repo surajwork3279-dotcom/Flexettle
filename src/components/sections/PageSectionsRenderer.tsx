@@ -575,7 +575,7 @@ export function PageSectionsRenderer({
                             >
                               chat
                             </span>
-                            <span>WhatsApp {phoneDisplay}</span>
+                            <span>Chat on WhatsApp</span>
                           </a>
                         )}
                       </div>

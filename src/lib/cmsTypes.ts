@@ -469,7 +469,7 @@ export interface SiteGlobalSettings {
     linkedin: string;
     facebook: string;
     instagram: string;
-    twitter: string;
+    twitter?: string;
   };
   discourageSearchEngines: boolean;
   allowSeoManagerCustomCode: boolean;

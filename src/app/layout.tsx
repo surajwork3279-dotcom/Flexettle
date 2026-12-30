@@ -110,6 +110,18 @@ export default async function RootLayout({
     ? { customHead: "", customFooter: "" }
     : await resolveRouteCustomCode(pathname);
 
+  const publicSiteGlobal = {
+    ...settings.site_global,
+    phoneDisplay: "",
+    phoneHref: "",
+    email: "",
+    socials: {
+      linkedin: settings.site_global.socials?.linkedin || "",
+      facebook: settings.site_global.socials?.facebook || "",
+      instagram: settings.site_global.socials?.instagram || "",
+    },
+  };
+
   return (
     <html
       lang="en"
@@ -133,7 +145,7 @@ export default async function RootLayout({
         {!isAdminRoute && <TrackingBodyStart tracking={settings.tracking} />}
         <CurrencyProvider initialFx={initialFx}>
           <SiteChrome
-            siteGlobal={settings.site_global}
+            siteGlobal={publicSiteGlobal}
             navigation={settings.navigation}
           >
             {children}

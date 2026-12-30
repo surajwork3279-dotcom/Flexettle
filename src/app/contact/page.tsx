@@ -108,21 +108,12 @@ export default async function ContactPage() {
                 href={SITE_INFO.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-label text-label-lg text-light-on-surface hover:text-light-primary tabular-nums"
+                className="inline-flex items-center gap-2 font-label text-label-lg text-light-on-surface hover:text-light-primary"
               >
                 <span className="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">
-                  call
+                  chat
                 </span>
-                <span>WhatsApp: {SITE_INFO.phoneDisplay}</span>
-              </a>
-              <a
-                href={`mailto:${SITE_INFO.email}`}
-                className="inline-flex items-center gap-2 font-label text-label-md text-light-on-surface-variant hover:text-light-primary"
-              >
-                <span className="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">
-                  mail
-                </span>
-                <span>{SITE_INFO.email}</span>
+                <span>Chat on WhatsApp</span>
               </a>
               <div className="flex flex-wrap items-center gap-3 pt-1 font-label text-label-md text-light-primary">
                 <a href={SITE_INFO.socials.linkedin} target="_blank" rel="noopener noreferrer" className="hover:underline">
@@ -133,9 +124,6 @@ export default async function ContactPage() {
                 </a>
                 <a href={SITE_INFO.socials.instagram} target="_blank" rel="noopener noreferrer" className="hover:underline">
                   Instagram
-                </a>
-                <a href={SITE_INFO.socials.twitter} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                  X
                 </a>
               </div>
             </div>

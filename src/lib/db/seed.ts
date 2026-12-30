@@ -347,7 +347,6 @@ export function buildSeedPages(): PageRecord[] {
         legalName: SITE_INFO.legalEntity,
         url: siteUrl,
         logo: `${siteUrl}/icon.svg`,
-        telephone: SITE_INFO.phoneDisplay,
         address: {
           "@type": "PostalAddress",
           streetAddress: "1st Floor, Plot No 44, Sector 44, near HUDA City Centre",
@@ -829,7 +828,6 @@ export function buildSeedPages(): PageRecord[] {
           image: prop.heroImage.src.startsWith("http")
             ? prop.heroImage.src
             : `${siteUrl}${prop.heroImage.src}`,
-          telephone: SITE_INFO.phoneDisplay,
           address: {
             "@type": "PostalAddress",
             streetAddress: prop.location,

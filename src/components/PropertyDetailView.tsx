@@ -427,29 +427,18 @@ export function PropertyDetailView({ property }: { property: PropertyItem }) {
               </Link>
 
               <a
-                href={`mailto:${SITE_INFO.email}?subject=${encodeURIComponent(`${property.name} Inquiry`)}`}
+                href={SITE_INFO.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded bg-light-surface hover:bg-light-primary-container text-light-primary border border-light-primary px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change"
               >
                 <span
                   className="material-symbols-outlined text-[18px]"
                   aria-hidden="true"
                 >
-                  mail
+                  chat
                 </span>
-                <span>Email Advisory</span>
-              </a>
-
-              <a
-                href={SITE_INFO.phoneHref}
-                className="inline-flex items-center justify-center gap-2 rounded bg-light-surface hover:border-light-primary hover:text-light-primary text-light-on-surface border border-light-outline-variant px-4 py-2.5 min-h-11 font-label text-label-lg tabular-nums transition-colors duration-state-change ease-state-change"
-              >
-                <span
-                  className="material-symbols-outlined text-[18px] text-light-primary"
-                  aria-hidden="true"
-                >
-                  call
-                </span>
-                <span>{SITE_INFO.phoneDisplay}</span>
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
           </div>

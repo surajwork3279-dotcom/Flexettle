@@ -5,7 +5,6 @@ import {
   FeaturedPropertiesSection,
   ServicesDirectorySection,
 } from "@/components/HomeInteractiveSections";
-import { HeroPropertyCarousel } from "@/components/HeroPropertyCarousel";
 import { PartnerInquiryTrigger } from "@/components/PartnerInquiryModal";
 import { VideoCallBooking } from "@/components/VideoCallBooking";
 import { JsonLdScripts } from "@/components/seo/JsonLdScripts";
@@ -78,29 +77,64 @@ export default async function HomePage() {
     <main id="top" className="flex-1">
       <JsonLdScripts schemas={page?.schemas} />
 
-      {/* 1. Banner Section */}
-      <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-            <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
-              <div className="flex items-center gap-gutter-sm">
+      {/* 1. Banner Section — Full-Bleed Split Executive Navy & Static Advisory Photo */}
+      <section className="bg-[#0B1C30] border-b border-light-outline-variant overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-2">
+          {/* Left Panel: Deep Executive Navy Content */}
+          <div className="relative bg-[#0B1C30] text-white px-5 py-12 sm:px-8 lg:py-16 xl:py-20 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-12 xl:pr-16 flex flex-col justify-center overflow-hidden">
+            {/* Subtle Architectural Geometric Accents (Top-Right & Bottom-Left) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute top-0 right-0"
+            >
+              <div className="grid grid-cols-3">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/[0.04]" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-transparent" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/[0.05]" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-transparent" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/[0.06]" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-transparent" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-transparent" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-transparent" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/[0.04]" />
+              </div>
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute bottom-0 left-0"
+            >
+              <div className="grid grid-cols-3">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/[0.04]" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-transparent" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-transparent" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-transparent" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/[0.05]" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-transparent" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/[0.03]" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-transparent" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/[0.04]" />
+              </div>
+            </div>
+
+            <div className="relative z-10 flex flex-col gap-6 max-w-xl">
+              <div className="flex items-center">
                 <span
                   role="status"
-                  className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container"
+                  className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/[0.07] border border-white/15 text-[#C8DCFA]"
                 >
                   <span className="font-label text-label-md">{heroEyebrow}</span>
                 </span>
               </div>
 
-              <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+              <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-white text-balance">
                 {heroH1}
               </h1>
 
-              <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              <p className="font-body text-body-md lg:text-body-lg text-[#CBD5E1] text-pretty">
                 {useRichDefaultIntro ? (
                   <>
                     Welcome to Flexettle.com, your premier partner for{" "}
-                    <strong className="font-semibold text-light-on-surface">
+                    <strong className="font-semibold text-white">
                       corporate real estate advisory Gurgaon
                     </strong>
                     . Navigating the fast-paced commercial and residential
@@ -109,7 +143,7 @@ export default async function HomePage() {
                     multinational enterprise setting up a new regional
                     headquarters, a fast-growing startup scaling your team, or
                     an expatriate relocating to NCR, our{" "}
-                    <strong className="font-semibold text-light-on-surface">
+                    <strong className="font-semibold text-white">
                       commercial leasing advisory Gurgaon
                     </strong>{" "}
                     team delivers seamless, transparent, and data-backed
@@ -120,60 +154,70 @@ export default async function HomePage() {
                 )}
               </p>
 
-              <div className="flex flex-wrap items-center gap-gutter-md pt-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-1">
                 <a
                   href="#expat-desks"
-                  className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+                  className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-white px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
+                  <span>Explore Japan &amp; Korea Desks</span>
                   <span
                     className="material-symbols-outlined text-[18px]"
                     aria-hidden="true"
                   >
-                    public
+                    arrow_forward
                   </span>
-                  <span>Explore Japan &amp; Korea Desks</span>
                 </a>
 
                 <a
-                  href="#properties"
-                  className="inline-flex items-center justify-center gap-2 rounded bg-light-surface hover:bg-light-primary-container text-light-primary border border-light-primary px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+                  href="#services"
+                  className="inline-flex items-center justify-center gap-2 rounded bg-transparent hover:bg-white/10 text-white border border-white/25 hover:border-white/50 px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  <span>View Verified Properties</span>
+                  <span>Explore Advisory Pillars</span>
                 </a>
               </div>
 
               {/* Key Institutional Metrics */}
-              <div className="grid grid-cols-3 gap-gutter-lg pt-gutter-lg border-t border-light-outline-variant max-w-xl">
+              <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/15 max-w-md">
                 <div className="flex flex-col gap-1">
-                  <span className="font-headline text-headline-md text-light-primary tabular-nums">
+                  <span className="font-headline text-headline-sm sm:text-headline-md text-white tabular-nums">
                     2
                   </span>
-                  <span className="font-body text-body-sm text-light-on-surface-variant">
-                    Dedicated Japan &amp; Korea Desks
+                  <span className="font-body text-body-sm text-[#94A3B8]">
+                    Dedicated Desks
                   </span>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <span className="font-headline text-headline-md text-light-on-surface tabular-nums">
+                  <span className="font-headline text-headline-sm sm:text-headline-md text-white tabular-nums">
                     {properties.length}+
                   </span>
-                  <span className="font-body text-body-sm text-light-on-surface-variant">
-                    Verified Commercial &amp; Living Hubs
+                  <span className="font-body text-body-sm text-[#94A3B8]">
+                    Business Hubs
                   </span>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <span className="font-headline text-headline-md text-light-on-surface tabular-nums">
+                  <span className="font-headline text-headline-sm sm:text-headline-md text-white tabular-nums">
                     13
                   </span>
-                  <span className="font-body text-body-sm text-light-on-surface-variant">
-                    End-to-End Advisory Pillars
+                  <span className="font-body text-body-sm text-[#94A3B8]">
+                    Advisory Pillars
                   </span>
                 </div>
               </div>
             </div>
+          </div>
 
-            <div className="lg:col-span-5">
-              <HeroPropertyCarousel properties={properties} />
-            </div>
+          {/* Right Panel: Full-Bleed Static Advisory Photo */}
+          <div className="relative min-h-[340px] sm:min-h-[440px] lg:min-h-[580px] bg-light-surface-container-low">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/hero-advisory-team.webp"
+              alt="Flexettle corporate real estate advisory team reviewing workspace plans with international clients in Gurugram"
+              width={864}
+              height={899}
+              fetchPriority="high"
+              decoding="async"
+              className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
+            />
           </div>
         </div>
       </section>

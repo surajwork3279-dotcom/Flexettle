@@ -94,7 +94,7 @@ export default async function TermsPage() {
             rel="noopener noreferrer"
             className="text-light-primary hover:underline font-medium"
           >
-            WhatsApp ({SITE_INFO.phoneDisplay})
+            WhatsApp
           </a>
           .
         </p>

@@ -46,7 +46,6 @@ export function Header({
   const ctaLabel = navigation?.headerCtaLabel || "Schedule Consultation";
   const ctaMobileLabel = navigation?.headerCtaMobileLabel || "Consult";
   const whatsappHref = siteGlobal?.whatsappHref || SITE_INFO.whatsappHref;
-  const phoneDisplay = siteGlobal?.phoneDisplay || SITE_INFO.phoneDisplay;
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -177,7 +176,7 @@ export function Header({
                 >
                   chat
                 </span>
-                <span>WhatsApp Direct ({phoneDisplay})</span>
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
           </nav>
